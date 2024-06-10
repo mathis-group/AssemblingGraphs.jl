@@ -1,6 +1,6 @@
 name = "AssemblingGraphs"
 uuid = "91df2e9b-46b3-47ed-b5b1-a824e178933b"
-authors = ["hbsmith <hbs@asu.edu>"]
+authors = ["hbsmith <hbs@asu.edu>", "colemathis <cole.mathis.ool@gmail.com>"]
 version = "0.1.0"
 
 [deps]
