@@ -1,3 +1,6 @@
+module AssemblingGraphs
+
+using Random
 using Graphs
 using StatsBase
 
@@ -56,7 +59,7 @@ Join two random graphs by merging a specified number of nodes from each graph.
 # Returns
 A new graph obtained by joining the input graphs on random nodes from each graph.
 """
-function join_random_graphs(gs; n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
+function join_random_graphs(gs; n_nodes_to_merge = 1, rng::AbstractRNG = Random.default_rng())
 
     g1, g2 = sample(rng, gs, 2, replace=false)
 
@@ -86,8 +89,10 @@ An array of graphs after performing the iterative joining.
 function join_iteratively(gs; iterations = 1000, n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
     gs_joined = deepcopy(gs)
     for i in 1:iterations
-        push!(gs_joined, join_random_graphs(gs_joined, n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng()))
+        push!(gs_joined, join_random_graphs(gs_joined, n_nodes_to_merge, rng))
     end
 
     gs_joined
+end
+
 end
