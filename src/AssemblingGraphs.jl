@@ -89,7 +89,7 @@ An array of graphs after performing the iterative joining.
 function join_iteratively(gs; iterations = 1000, n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
     gs_joined = deepcopy(gs)
     for i in 1:iterations
-        push!(gs_joined, join_random_graphs(gs_joined, n_nodes_to_merge, rng))
+        push!(gs_joined, join_random_graphs(gs_joined, n_nodes_to_merge=n_nodes_to_merge, rng=rng))
     end
 
     gs_joined
