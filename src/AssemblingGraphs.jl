@@ -5,9 +5,6 @@ export join_on_nodes,
        join_random_graphs,
        join_iteratively
 
-
-
-
 """
     combine_on_nodes(g1, g2, join_node_tuples)
 
