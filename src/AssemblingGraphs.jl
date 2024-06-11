@@ -5,8 +5,10 @@ using Graphs
 using StatsBase
 
 export join_on_nodes,
-       join_random_graphs,
-       join_iteratively
+    join_random_graphs,
+    join_iteratively,
+    write_to_assembly_file,
+    read_from_assembly_file
 
 """
     combine_on_nodes(g1, g2, join_node_tuples)
@@ -59,7 +61,7 @@ Join two random graphs by merging a specified number of nodes from each graph.
 # Returns
 A new graph obtained by joining the input graphs on random nodes from each graph.
 """
-function join_random_graphs(gs; n_nodes_to_merge = 1, rng::AbstractRNG = Random.default_rng())
+function join_random_graphs(gs; n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
 
     g1, g2 = sample(rng, gs, 2, replace=false)
 
@@ -67,7 +69,7 @@ function join_random_graphs(gs; n_nodes_to_merge = 1, rng::AbstractRNG = Random.
     g2_join_nodes = sample(rng, 1:nv(g2), n_nodes_to_merge, replace=false)
 
     join_node_tuples = [(g1_join_nodes[j], g2_join_nodes[j]) for j in 1:n_nodes_to_merge]
-    
+
     join_on_nodes(g1, g2, join_node_tuples)
 end
 
@@ -86,7 +88,7 @@ Join graphs iteratively by randomly merging nodes.
 An array of graphs after performing the iterative joining.
 
 """
-function join_iteratively(gs; iterations = 1000, n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
+function join_iteratively(gs; iterations=1000, n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
     gs_joined = deepcopy(gs)
     for i in 1:iterations
         push!(gs_joined, join_random_graphs(gs_joined, n_nodes_to_merge=n_nodes_to_merge, rng=rng))
@@ -95,4 +97,98 @@ function join_iteratively(gs; iterations = 1000, n_nodes_to_merge=1, rng::Abstra
     gs_joined
 end
 
+end
+
+"""
+    write_to_assembly_file(graph::SimpleGraph, filename::String)
+
+Writes the details of a `SimpleGraph` object to a specified file in a custom assembly format. The file format includes:
+- A unique identifier for the graph generated from its hash (first line).
+- A list of vertex identifiers (second line).
+- A list of edges, where each edge is represented by two integers (third line).
+- Arbitrary color labels for vertices (fourth line), and for edges (fifth line), used for potential future extensions.
+
+The function is designed to handle basic graph structures and does not currently utilize vertex or edge colors beyond placeholder values.
+
+# Arguments
+- `graph::SimpleGraph`: The graph to be written to the file.
+- `filename::String`: The path to the file where the graph data will be written.
+
+# Example
+```julia
+g = SimpleGraph(3)
+add_edge!(g, 1, 2)
+add_edge!(g, 2, 3)
+write_to_assembly_file(g, "graph_output.txt")
+"""
+function write_to_assembly_file(graph::SimpleGraph, filename::String)
+    # Generate an arbitray name for the graph (first line can be anything)
+    name_str = string(hash(graph))
+    # Generate a string that has vertex names seperated by a space
+    node_str = join(vertices(graph), " ")
+    # Generate a string that has edges seperated by a space
+    edge_arr = [[src(e), dst(e)] for e in edges(graph)]
+    edge_list = vcat(edge_arr...)
+    edge_str = join(edge_list, " ")
+    # We're not using node colors so just write an arbitray letter for all of them
+    node_colors = ["A" for n in vertices(graph)]
+    node_color_str = join(node_colors, " ")
+    # We're not using edge colors so just write an arbitray letter for all of them
+    edge_colors = ["B" for b in edge_arr]
+    edge_colors_str = join(edge_colors, " ")
+    # Combine the above strings as their own lines
+    combined_lines = join([name_str, node_str, edge_str, node_color_str, edge_colors_str], "\n")
+    # Open file and write
+    open(filename, "w") do file
+        write(file, combined_lines)
+    end
+end
+
+
+"""
+    read_from_assembly_file(filename::String) -> Vector{Tuple{Int, Int}}
+
+Reads an graph file specified by `filename` to construct a graph.
+
+The function expects the file to have a specific format:
+- The second line contains space-separated integers representing node identifiers.
+- The third line contains space-separated integers representing edges in a flat sequence.
+
+# Arguments
+- `filename::String`: The path to the file from which data will be read.
+
+# Returns
+- `Vector{Tuple{Int, Int}}`: A vector of tuples where each tuple represents an edge between two nodes as specified in the file.
+
+# Example
+```julia
+# Assuming the file "graph_data.txt" is formatted correctly:
+edges = read_from_assembly_file("graph_data.txt")
+"""
+function read_from_assembly_file(filename::String)
+    lines = readlines(filename)
+    g = SimpleGraph()
+    # Get nodes
+    node_strs = split(lines[2], " ")
+    nodes = [parse(Int32, n) for n in node_strs]
+    node_dict = Dict{Int,Int}()
+    node_count = 0
+    for n in nodes
+        add_vertex!(g)
+        node_count += 1
+        node_dict[n] = node_count
+    end
+    # Edges 
+    edge_strs = split(lines[3], " ")
+    edge_vec = [parse(Int32, e) for e in edge_strs]
+    # ChatGPT take the wheel
+    # Transpose the matrix to match the desired output
+    matrix = transpose(reshape(edge_vec, 2, :))
+    # Convert the matrix into a vector of tuples
+    edge_list = [tuple(row...) for row in eachrow(matrix)]
+    for e in edge_list
+        add_edge!(g, node_dict[e[1]], node_dict[e[2]])
+    end
+    # Make graph
+    return g
 end
