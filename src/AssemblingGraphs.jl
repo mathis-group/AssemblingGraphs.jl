@@ -1,5 +1,7 @@
 module AssemblingGraphs
 
+include("visualizations.jl")
+
 using Random
 using Graphs
 using StatsBase
@@ -88,7 +90,7 @@ Join graphs iteratively by randomly merging nodes.
 An array of graphs after performing the iterative joining.
 
 """
-function join_iteratively(gs; iterations=1000, n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
+function join_iteratively(gs, n_nodes_to_merge::Int = 1; iterations = 1000, rng::AbstractRNG = Random.default_rng())
     gs_joined = deepcopy(gs)
     for i in 1:iterations
         push!(gs_joined, join_random_graphs(gs_joined, n_nodes_to_merge=n_nodes_to_merge, rng=rng))
@@ -97,6 +99,18 @@ function join_iteratively(gs; iterations=1000, n_nodes_to_merge=1, rng::Abstract
     gs_joined
 end
 
+"""
+    join_iteratively(gs; iterations = 1000, n_nodes_to_merge::Vector=[1], rng::AbstractRNG = Random.default_rng())
+
+Join graphs iteratively by randomly merging nodes from amongst values in `n_nodes_to_merge`
+"""
+function join_iteratively(gs, n_nodes_to_merge::Vector; iterations = 1000, rng::AbstractRNG = Random.default_rng())
+    gs_joined = deepcopy(gs)
+    for i in 1:iterations
+        push!(gs_joined, join_random_graphs(gs_joined, n_nodes_to_merge=sample(rng, n_nodes_to_merge), rng=rng))
+    end
+
+    gs_joined
 end
 
 """
@@ -146,7 +160,7 @@ end
 
 
 """
-    read_from_assembly_file(filename::String) -> Vector{Tuple{Int, Int}}
+    read_from_assembly_file(filename::String) -> SimpleGraph
 
 Reads an graph file specified by `filename` to construct a graph.
 
@@ -191,4 +205,6 @@ function read_from_assembly_file(filename::String)
     end
     # Make graph
     return g
+end
+
 end
