@@ -5,6 +5,7 @@ include("visualizations.jl")
 using Random
 using Graphs
 using StatsBase
+using ProgressMeter
 
 export join_on_nodes,
     largest_graphs,
@@ -127,7 +128,7 @@ An array of graphs after performing the iterative joining.
 """
 function join_iteratively(gs, n_nodes_to_merge::Int=1; join_by=:random, iterations=1000, rng::AbstractRNG=Random.default_rng())
     gs_joined = deepcopy(gs)
-    for i in 1:iterations
+    @showprogress for i in 1:iterations
         push!(gs_joined, join_random_graphs(gs_joined, join_by=join_by, n_nodes_to_merge=n_nodes_to_merge, rng=rng))
     end
 
