@@ -7,6 +7,7 @@ using Graphs
 using StatsBase
 
 export join_on_nodes,
+    largest_graphs,
     join_on_random_nodes,
     join_random_graphs,
     join_iteratively,
@@ -85,6 +86,7 @@ Join two random graphs (replace=false) by merging a specified number of nodes fr
 
 # Arguments
 - `gs`: An array of graphs to choose from.
+- `join_by`: Either `:random` or `:largest`
 - `n_nodes_to_merge`: The number of nodes to merge from each graph. Default is 1.
 - `rng`: The random number generator to use. Default is `Random.default_rng()`.
 
@@ -93,99 +95,76 @@ A new graph obtained by joining the input graphs on random nodes from each graph
 """
 function join_random_graphs(gs; join_by=:random, n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
 
-    join_by == :random && g1, g2 = sample(rng, gs, 2, replace=false)
-    if join_by == :largest
-        max_nv = maximum(map(nv, gs))
-        largest_gs = filter(x -> nv(x)==max_nv, gs)
-        g1 = sample(rng, largest_gs, 1)[1]
+    if join_by == :random
+        g1, g2 = sample(rng, gs, 2, replace=false)
+    elseif join_by == :largest
+        g1 = sample(rng, largest_graphs(gs), 1)[1]
         g2 = sample(rng, gs, 1)[1]
+    else
+        throw(DomainError(join_by, "Not a valid `join_by` value"))
     end
 
     join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
 
 end
 
-# """
-#     join_largest_to_random_graph(gs; n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
+"""
+    join_iteratively(gs, n_nodes_to_merge=1; join_by = :random, iterations = 1000, rng::AbstractRNG = Random.default_rng())
 
-# Join the largest graph in gs to a random graph (including itself) by merging a specified number of nodes from each graph.
+Join graphs iteratively by randomly merging nodes.
+
+# Arguments
+- `gs`: A vector of graphs to be joined.
+- `n_nodes_to_merge`: The number of nodes to merge in each iteration. Default is 1.
+- `iterations`: The number of iterations to perform the merging. Default is 1000.
+- `rng`: The random number generator to use. Default is `Random.default_rng()`.
+
+# Returns
+An array of graphs after performing the iterative joining.
+
+"""
+function join_iteratively(gs, n_nodes_to_merge::Int=1; join_by=:random, iterations=1000, rng::AbstractRNG=Random.default_rng())
+    gs_joined = deepcopy(gs)
+    for i in 1:iterations
+        push!(gs_joined, join_random_graphs(gs_joined, join_by=join_by, n_nodes_to_merge=n_nodes_to_merge, rng=rng))
+    end
+
+    gs_joined
+end
+
+# """
+#     join_largest_iteratively(gs, n_nodes_to_merge=1; iterations = 1000, rng::AbstractRNG = Random.default_rng())
+
+# Join graphs iteratively by randomly merging nodes.
 
 # # Arguments
-# - `gs`: An array of graphs to choose from.
-# - `n_nodes_to_merge`: The number of nodes to merge from each graph. Default is 1.
+# - `gs`: A vector of graphs to be joined.
+# - `n_nodes_to_merge`: The number of nodes to merge in each iteration. Default is 1.
+# - `iterations`: The number of iterations to perform the merging. Default is 1000.
 # - `rng`: The random number generator to use. Default is `Random.default_rng()`.
 
 # # Returns
-# A new graph obtained by joining the input graphs on random nodes from each graph.
+# An array of graphs after performing the iterative joining.
+
 # """
-# function join_largest_to_random_graph(gs; n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
+# function join_largest_iteratively(gs, n_nodes_to_merge::Int=1; iterations=1000, rng::AbstractRNG=Random.default_rng())
+#     gs_joined = deepcopy(gs)
+#     for i in 1:iterations
+#         push!(gs_joined, join_largest_to_random_graph(gs_joined, n_nodes_to_merge=n_nodes_to_merge, rng=rng))
+#     end
 
-#     max_nv = maximum(map(nv, gs))
-#     largest_gs = filter(x -> nv(x)==max_nv, gs)
-#     g1 = sample(rng, largest_gs, 1, replace=true)[1]
-#     g2 = sample(rng, gs, 1, replace=false)[1]
-
-#     join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
-
+#     gs_joined
 # end
-
-"""
-    join_iteratively(gs, n_nodes_to_merge=1; iterations = 1000, rng::AbstractRNG = Random.default_rng())
-
-Join graphs iteratively by randomly merging nodes.
-
-# Arguments
-- `gs`: A vector of graphs to be joined.
-- `n_nodes_to_merge`: The number of nodes to merge in each iteration. Default is 1.
-- `iterations`: The number of iterations to perform the merging. Default is 1000.
-- `rng`: The random number generator to use. Default is `Random.default_rng()`.
-
-# Returns
-An array of graphs after performing the iterative joining.
-
-"""
-function join_iteratively(gs, n_nodes_to_merge::Int=1; iterations=1000, rng::AbstractRNG=Random.default_rng())
-    gs_joined = deepcopy(gs)
-    for i in 1:iterations
-        push!(gs_joined, join_random_graphs(gs_joined, n_nodes_to_merge=n_nodes_to_merge, rng=rng))
-    end
-
-    gs_joined
-end
-
-"""
-    join_largest_iteratively(gs, n_nodes_to_merge=1; iterations = 1000, rng::AbstractRNG = Random.default_rng())
-
-Join graphs iteratively by randomly merging nodes.
-
-# Arguments
-- `gs`: A vector of graphs to be joined.
-- `n_nodes_to_merge`: The number of nodes to merge in each iteration. Default is 1.
-- `iterations`: The number of iterations to perform the merging. Default is 1000.
-- `rng`: The random number generator to use. Default is `Random.default_rng()`.
-
-# Returns
-An array of graphs after performing the iterative joining.
-
-"""
-function join_largest_iteratively(gs, n_nodes_to_merge::Int=1; iterations=1000, rng::AbstractRNG=Random.default_rng())
-    gs_joined = deepcopy(gs)
-    for i in 1:iterations
-        push!(gs_joined, join_largest_to_random_graph(gs_joined, n_nodes_to_merge=n_nodes_to_merge, rng=rng))
-    end
-
-    gs_joined
-end
 
 """
     join_iteratively(gs; iterations = 1000, n_nodes_to_merge::Vector=[1], rng::AbstractRNG = Random.default_rng())
 
 Join graphs iteratively by randomly merging nodes from amongst values in `n_nodes_to_merge`
 """
-function join_iteratively(gs, n_nodes_to_merge::Vector; iterations=1000, rng::AbstractRNG=Random.default_rng())
+function join_iteratively(gs, n_nodes_to_merge::Vector; join_by=:random, iterations=1000, rng::AbstractRNG=Random.default_rng())
     gs_joined = deepcopy(gs)
     for i in 1:iterations
-        push!(gs_joined, join_random_graphs(gs_joined, n_nodes_to_merge=sample(rng, n_nodes_to_merge), rng=rng))
+        push!(gs_joined, join_random_graphs(gs_joined, join_by=join_by, n_nodes_to_merge=sample(rng, n_nodes_to_merge), rng=rng))
     end
 
     gs_joined
