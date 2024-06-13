@@ -98,7 +98,7 @@ function join_random_graphs(gs; join_by=:random, n_nodes_to_merge=1, rng::Abstra
     if join_by == :random
         g1, g2 = sample(rng, gs, 2, replace=false)
     elseif join_by == :largest
-        g1 = sample(rng, largest_graphs(gs), 1)[1]
+        g1 = gs[end]
         g2 = sample(rng, gs, 1)[1]
     else
         throw(DomainError(join_by, "Not a valid `join_by` value"))
@@ -125,6 +125,9 @@ An array of graphs after performing the iterative joining.
 """
 function join_iteratively(gs, n_nodes_to_merge::Int=1; join_by=:random, iterations=50, rng::AbstractRNG=Random.default_rng())
     gs_joined = deepcopy(gs)
+    if join_by == :largest
+        sort!(gs_joined, by=x -> nv(x))
+    end
     for i in 1:iterations
         push!(gs_joined, join_random_graphs(gs_joined, join_by=join_by, n_nodes_to_merge=n_nodes_to_merge, rng=rng))
     end
