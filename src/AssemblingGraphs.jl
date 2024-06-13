@@ -12,8 +12,6 @@ export join_on_nodes,
     join_on_random_nodes,
     join_random_graphs,
     join_iteratively,
-    join_largest_iteratively,
-    join_largest_to_random_graph,
     write_to_assembly_file,
     read_from_assembly_file
 
