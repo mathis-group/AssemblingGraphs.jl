@@ -52,6 +52,17 @@ function join_on_nodes(g1, g2, join_node_tuples)
 
 end
 
+function join_on_random_nodes(g1, g2; n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
+
+    g1_join_nodes = sample(rng, 1:nv(g1), n_nodes_to_merge, replace=false)
+    g2_join_nodes = sample(rng, 1:nv(g2), n_nodes_to_merge, replace=false)
+
+    join_node_tuples = [(g1_join_nodes[j], g2_join_nodes[j]) for j in 1:n_nodes_to_merge]
+
+    join_on_nodes(g1, g2, join_node_tuples)
+
+end
+
 """
     join_random_graphs(gs, n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
 
@@ -69,12 +80,8 @@ function join_random_graphs(gs; n_nodes_to_merge=1, rng::AbstractRNG=Random.defa
 
     g1, g2 = sample(rng, gs, 2, replace=false)
 
-    g1_join_nodes = sample(rng, 1:nv(g1), n_nodes_to_merge, replace=false)
-    g2_join_nodes = sample(rng, 1:nv(g2), n_nodes_to_merge, replace=false)
+    join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
 
-    join_node_tuples = [(g1_join_nodes[j], g2_join_nodes[j]) for j in 1:n_nodes_to_merge]
-
-    join_on_nodes(g1, g2, join_node_tuples)
 end
 
 """
@@ -92,16 +99,13 @@ A new graph obtained by joining the input graphs on random nodes from each graph
 """
 function join_largest_to_random_graph(gs; n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
 
-    sort!(gs, by=x -> nv(x), rev=true)
-    g1 = gs[1]
+    max_nv = maximum(map(nv, gs))
+    largest_gs = filter(x -> nv(x)==max_nv, gs)
+    g1 = sample(rng, largest_gs, 1, replace=true)[1]
     g2 = sample(rng, gs, 1, replace=false)[1]
 
-    g1_join_nodes = sample(rng, 1:nv(g1), n_nodes_to_merge, replace=false)
-    g2_join_nodes = sample(rng, 1:nv(g2), n_nodes_to_merge, replace=false)
+    join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
 
-    join_node_tuples = [(g1_join_nodes[j], g2_join_nodes[j]) for j in 1:n_nodes_to_merge]
-
-    join_on_nodes(g1, g2, join_node_tuples)
 end
 
 """
