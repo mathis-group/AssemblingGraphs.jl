@@ -77,6 +77,7 @@ function join_on_random_nodes(g1, g2; n_nodes_to_merge=1, rng::AbstractRNG=Rando
 
 end
 
+largest_graphs(gs) = filter(x -> nv(x) == maximum(map(nv, gs)), gs)
 """
     join_random_graphs(gs, n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
 
@@ -90,37 +91,43 @@ Join two random graphs (replace=false) by merging a specified number of nodes fr
 # Returns
 A new graph obtained by joining the input graphs on random nodes from each graph.
 """
-function join_random_graphs(gs; n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
+function join_random_graphs(gs; join_by=:random, n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
 
-    g1, g2 = sample(rng, gs, 2, replace=false)
-
-    join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
-
-end
-
-"""
-    join_largest_to_random_graph(gs; n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
-
-Join the largest graph in gs to a random graph (including itself) by merging a specified number of nodes from each graph.
-
-# Arguments
-- `gs`: An array of graphs to choose from.
-- `n_nodes_to_merge`: The number of nodes to merge from each graph. Default is 1.
-- `rng`: The random number generator to use. Default is `Random.default_rng()`.
-
-# Returns
-A new graph obtained by joining the input graphs on random nodes from each graph.
-"""
-function join_largest_to_random_graph(gs; n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
-
-    max_nv = maximum(map(nv, gs))
-    largest_gs = filter(x -> nv(x)==max_nv, gs)
-    g1 = sample(rng, largest_gs, 1, replace=true)[1]
-    g2 = sample(rng, gs, 1, replace=false)[1]
+    join_by == :random && g1, g2 = sample(rng, gs, 2, replace=false)
+    if join_by == :largest
+        max_nv = maximum(map(nv, gs))
+        largest_gs = filter(x -> nv(x)==max_nv, gs)
+        g1 = sample(rng, largest_gs, 1)[1]
+        g2 = sample(rng, gs, 1)[1]
+    end
 
     join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
 
 end
+
+# """
+#     join_largest_to_random_graph(gs; n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
+
+# Join the largest graph in gs to a random graph (including itself) by merging a specified number of nodes from each graph.
+
+# # Arguments
+# - `gs`: An array of graphs to choose from.
+# - `n_nodes_to_merge`: The number of nodes to merge from each graph. Default is 1.
+# - `rng`: The random number generator to use. Default is `Random.default_rng()`.
+
+# # Returns
+# A new graph obtained by joining the input graphs on random nodes from each graph.
+# """
+# function join_largest_to_random_graph(gs; n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
+
+#     max_nv = maximum(map(nv, gs))
+#     largest_gs = filter(x -> nv(x)==max_nv, gs)
+#     g1 = sample(rng, largest_gs, 1, replace=true)[1]
+#     g2 = sample(rng, gs, 1, replace=false)[1]
+
+#     join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
+
+# end
 
 """
     join_iteratively(gs, n_nodes_to_merge=1; iterations = 1000, rng::AbstractRNG = Random.default_rng())
