@@ -7,6 +7,7 @@ using Graphs
 using StatsBase
 
 export join_on_nodes,
+    join_on_random_nodes,
     join_random_graphs,
     join_iteratively,
     join_largest_iteratively,
@@ -26,8 +27,6 @@ Combine two graphs `g1` and `g2` by merging nodes based on the `node_merges` vec
 
 # Returns
 A new combined graph.
-
-# Examples
 """
 function join_on_nodes(g1, g2, join_node_tuples)
 
@@ -52,6 +51,21 @@ function join_on_nodes(g1, g2, join_node_tuples)
 
 end
 
+
+"""
+    join_on_random_nodes(g1, g2; n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
+
+Join two graphs `g1` and `g2` by randomly selecting nodes from each graph and merging them.
+
+# Arguments
+- `g1`: The first graph to join.
+- `g2`: The second graph to join.
+- `n_nodes_to_merge`: The number of nodes to randomly select and merge from each graph. Default is 1.
+- `rng::AbstractRNG`: The random number generator to use for node selection. Default is `Random.default_rng()`.
+
+# Returns
+A new combined graph.
+"""
 function join_on_random_nodes(g1, g2; n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
 
     g1_join_nodes = sample(rng, 1:nv(g1), n_nodes_to_merge, replace=false)
@@ -66,7 +80,7 @@ end
 """
     join_random_graphs(gs, n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
 
-Join two random graphs by merging a specified number of nodes from each graph.
+Join two random graphs (replace=false) by merging a specified number of nodes from each graph.
 
 # Arguments
 - `gs`: An array of graphs to choose from.
@@ -85,9 +99,9 @@ function join_random_graphs(gs; n_nodes_to_merge=1, rng::AbstractRNG=Random.defa
 end
 
 """
-    join_largest_to_random_graph(gs, n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
+    join_largest_to_random_graph(gs; n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
 
-Join the largest graph in gs to a random graph by merging a specified number of nodes from each graph.
+Join the largest graph in gs to a random graph (including itself) by merging a specified number of nodes from each graph.
 
 # Arguments
 - `gs`: An array of graphs to choose from.
@@ -109,14 +123,14 @@ function join_largest_to_random_graph(gs; n_nodes_to_merge=1, rng::AbstractRNG=R
 end
 
 """
-    join_iteratively(gs; iterations = 1000, n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
+    join_iteratively(gs, n_nodes_to_merge=1; iterations = 1000, rng::AbstractRNG = Random.default_rng())
 
 Join graphs iteratively by randomly merging nodes.
 
 # Arguments
 - `gs`: A vector of graphs to be joined.
-- `iterations`: The number of iterations to perform the merging. Default is 1000.
 - `n_nodes_to_merge`: The number of nodes to merge in each iteration. Default is 1.
+- `iterations`: The number of iterations to perform the merging. Default is 1000.
 - `rng`: The random number generator to use. Default is `Random.default_rng()`.
 
 # Returns
@@ -139,8 +153,8 @@ Join graphs iteratively by randomly merging nodes.
 
 # Arguments
 - `gs`: A vector of graphs to be joined.
-- `iterations`: The number of iterations to perform the merging. Default is 1000.
 - `n_nodes_to_merge`: The number of nodes to merge in each iteration. Default is 1.
+- `iterations`: The number of iterations to perform the merging. Default is 1000.
 - `rng`: The random number generator to use. Default is `Random.default_rng()`.
 
 # Returns
