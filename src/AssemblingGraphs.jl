@@ -8,6 +8,8 @@ using StatsBase
 
 export join_on_nodes,
     largest_graphs,
+    pick_two_random_graphs,
+    both_node_pairs_are_neighbors,
     join_on_random_nodes,
     join_random_graphs,
     join_iteratively,
