@@ -7,7 +7,7 @@ directory="../graph_data/"
 executable="./assembly"
 
 # Maximum allowed time in seconds before killing the executable
-timeout_duration=1.0
+timeout_duration=60.0
 
 # Log file to record outputs
 log_file="execution_log.txt"
@@ -25,7 +25,7 @@ do
     
     # Check if the executable was killed due to timeout
     if [ $? -eq 124 ]; then
-        echo "Execution of $executable was killed after $timeout_duration seconds for file $file" >> "$log_file"
+        echo "Timeout after $timeout_duration : $file" >> "$log_file"
     fi
 done
 

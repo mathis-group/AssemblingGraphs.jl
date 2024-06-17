@@ -9,7 +9,7 @@ for i in 1:repeat_sims
     fnames = "..\\graph_data\\" .* string.(hash.(joined_graphs)) .* ".txt"
     write_to_assembly_file.(joined_graphs, fnames)
     join_counts = collect(1:length(joined_graphs))
-    this_data = DataFrame(fnames=fnames, join_counts=join_counts)
+    this_data = DataFrame(filename=fnames, join_counts=join_counts)
     push!(all_dfs, this_data)
 end
 
