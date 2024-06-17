@@ -50,6 +50,9 @@ function join_on_nodes(g1, g2, join_node_tuples)
 
 end
 
+two_nodes_are_neighbors(g, (n1, n2)) = n2 in neighbors(g, n1)
+## This function only makes sense for joining on two pairs of nodes, not less, not more
+both_node_pairs_are_neighbors(g1, g2, g1_join_nodes, g2_join_nodes) = two_nodes_are_neighbors(g1, g1_join_nodes) && two_nodes_are_neighbors(g2, g2_join_nodes)
 
 """
     join_on_random_nodes(g1, g2; n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
