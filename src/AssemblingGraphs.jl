@@ -83,6 +83,33 @@ end
     Return a copy of gs with only the largest graphs (by number of nodes)
 """
 largest_graphs(gs) = filter(x -> nv(x) == maximum(map(nv, gs)), gs)
+
+"""
+    pick_two_random_graphs(gs; join_by=:random, n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
+
+Given a collection of graphs `gs`, this function selects two random graphs from the collection and returns them as a tuple `(g1, g2)`. The selection of graphs can be controlled by the `join_by` argument, which determines the strategy for selecting the graphs. The available options for `join_by` are `:random` and `:largest`. If `join_by=:random`, two graphs are randomly selected from `gs`. If `join_by=:largest`, one graph is randomly selected from the largest graphs in `gs`, and the other graph is randomly selected from `gs`. The number of nodes to merge can be specified using the `n_nodes_to_merge` argument. The random number generator used for the selection can be specified using the `rng` argument.
+
+# Arguments
+- `gs`: A collection of graphs.
+- `join_by`: The strategy for selecting the graphs. Default is `:random`.
+- `n_nodes_to_merge`: The number of nodes to merge. Default is `1`.
+- `rng`: The random number generator. Default is `Random.default_rng()`.
+
+# Returns
+A tuple `(g1, g2)` containing two randomly selected graphs from `gs`, where g1 is always at least as large as g2
+"""
+function pick_two_random_graphs(gs; join_by=:random, n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
+    if join_by == :random
+        g1, g2 = sample(rng, gs, 2, replace=false)
+    elseif join_by == :largest
+        g1 = sample(rng, largest_graphs(gs), 1)[1]
+        g2 = sample(rng, gs, 1)[1]
+    else
+        throw(DomainError(join_by, "Not a valid `join_by` value"))
+    end
+    g1, g2
+end
+
 """
     join_random_graphs(gs, n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
 
@@ -99,14 +126,7 @@ A new graph obtained by joining the input graphs on random nodes from each graph
 """
 function join_random_graphs(gs; join_by=:random, n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
 
-    if join_by == :random
-        g1, g2 = sample(rng, gs, 2, replace=false)
-    elseif join_by == :largest
-        g1 = sample(rng, largest_graphs(gs), 1)[1]
-        g2 = sample(rng, gs, 1)[1]
-    else
-        throw(DomainError(join_by, "Not a valid `join_by` value"))
-    end
+    g1, g2 = pick_two_random_graphs(gs, join_by=join_by, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
 
     join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
 
