@@ -95,64 +95,66 @@ function join_sweep(
     results
 end
 
-function get_markershape(jg)
-    if jg.n_nodes_to_merge == 1
-        return :circle
-    elseif jg.n_nodes_to_merge == 2
-        return :diamond
-    elseif jg.n_nodes_to_merge == [1,2]
-        return :cross
-    end
-end
+## Plotting helper functions, currenly in the notebook only
 
-# function make_rng_seed_color_dict(jg)
-#     sorted_rngs = sort(collect(Set([jg.rng_seed for jg in results])))
-#     mycolors = distinguishable_colors(length(sorted_rngs))
-#     rng_seed_2_color = Dict()
-#     for (j, rng_seed) in enumerate(sorted_rngs)
-#         rng_seed_2_color[rng_seed] = mycolors[j]
+# function get_markershape(jg)
+#     if jg.n_nodes_to_merge == 1
+#         return :circle
+#     elseif jg.n_nodes_to_merge == 2
+#         return :diamond
+#     elseif jg.n_nodes_to_merge == [1,2]
+#         return :cross
 #     end
-#     rng_seed_2_color
 # end
 
-function get_color(jg)
-    if jg.join_by==:largest
-        largest_colors = cgrad(:berlin,7,categorical=true)[5:7]
-    elseif jg.join_by == :random
-        largest_colors = reverse(cgrad(:berlin,7,categorical=true)[1:3])
-    end 
+# # function make_rng_seed_color_dict(jg)
+# #     sorted_rngs = sort(collect(Set([jg.rng_seed for jg in results])))
+# #     mycolors = distinguishable_colors(length(sorted_rngs))
+# #     rng_seed_2_color = Dict()
+# #     for (j, rng_seed) in enumerate(sorted_rngs)
+# #         rng_seed_2_color[rng_seed] = mycolors[j]
+# #     end
+# #     rng_seed_2_color
+# # end
 
-    if jg.n_nodes_to_merge == 1
-        return largest_colors[1]
-    elseif jg.n_nodes_to_merge == 2
-        return largest_colors[2]
-    elseif jg.n_nodes_to_merge == [1,2]
-        return largest_colors[3]
-    end
+# function get_color(jg)
+#     if jg.join_by==:largest
+#         largest_colors = cgrad(:berlin,7,categorical=true)[5:7]
+#     elseif jg.join_by == :random
+#         largest_colors = reverse(cgrad(:berlin,7,categorical=true)[1:3])
+#     end 
 
-end
+#     if jg.n_nodes_to_merge == 1
+#         return largest_colors[1]
+#     elseif jg.n_nodes_to_merge == 2
+#         return largest_colors[2]
+#     elseif jg.n_nodes_to_merge == [1,2]
+#         return largest_colors[3]
+#     end
 
-function get_mean_degrees_by_iteration(results)
-    id_2_mean_deg = Dict()
-    for jg in results
-        id_2_mean_deg[jg.id] = [mean(degree(g)) for g in jg.gs_largest_by_iteration]
-    end
-    id_2_mean_deg
-end
+# end
 
-function get_mean_degrees_of_gs_joined_iteration(results)
-    id_2_mean_deg = Dict()
-    for jg in results
-        id_2_mean_deg[jg.id] = [mean([mean(degree(g)) for g in reverse(jg.gs_joined)[1:i]]) for i in 1:length(jg.gs_joined)]
-    end
-    id_2_mean_deg
-end
+# function get_mean_degrees_by_iteration(results)
+#     id_2_mean_deg = Dict()
+#     for jg in results
+#         id_2_mean_deg[jg.id] = [mean(degree(g)) for g in jg.gs_largest_by_iteration]
+#     end
+#     id_2_mean_deg
+# end
 
-function get_label(jg, all_labels)
-    label = "n_nodes_to_merge=$(jg.n_nodes_to_merge), join_by=$(jg.join_by)"
-    if label in Set(all_labels)
-        return ""
-    else
-        return label
-    end
-end
+# function get_mean_degrees_of_gs_joined_iteration(results)
+#     id_2_mean_deg = Dict()
+#     for jg in results
+#         id_2_mean_deg[jg.id] = [mean([mean(degree(g)) for g in reverse(jg.gs_joined)[1:i]]) for i in 1:length(jg.gs_joined)]
+#     end
+#     id_2_mean_deg
+# end
+
+# function get_label(jg, all_labels)
+#     label = "n_nodes_to_merge=$(jg.n_nodes_to_merge), join_by=$(jg.join_by)"
+#     if label in Set(all_labels)
+#         return ""
+#     else
+#         return label
+#     end
+# end
