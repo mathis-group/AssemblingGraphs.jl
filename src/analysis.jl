@@ -1,6 +1,6 @@
-# using Random
-# using Graphs
-# using StatsBase
+using Random
+using Graphs
+using StatsBase
 using DrWatson
 
 @kwdef mutable struct JoinedGraphs
@@ -87,7 +87,7 @@ function join_sweep(
             gs_joined = gs_joined, 
             gs_largest_by_iteration = gs_largest_by_iteration,
             parents_by_iteration = parents_by_iteration,
-            parents_are_neighbors = parents_are_neighbors
+            parents_are_neighbors = parents_are_neighbors,
             run_time = run_time
             )
         )
