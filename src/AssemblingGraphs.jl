@@ -15,6 +15,7 @@ export join_on_nodes,
     join_on_random_nodes,
     join_random_graphs,
     join_iteratively,
+    join_until,
     write_to_assembly_file,
     read_from_assembly_file
 
@@ -114,7 +115,7 @@ end
 
 choose_n_nodes_to_merge_range(g1, g2, max_nodes::Nothing) = 1:minimum([nv(g1), nv(g2)])
 
-function choose_n_nodes_to_merge_range(g1,g2,max_nodes::Integer)
+function choose_n_nodes_to_merge_range(g1, g2, max_nodes::Integer)
     nv1, nv2 = nv(g1), nv(g2)
     max_m = minimum([nv1, nv2])
     max_nodes <= 0 ? throw(DomainError(max_nodes, "Can't join on 0 nodes")) : (min_m = maximum([1, nv2 + nv1 - max_nodes]))
@@ -146,7 +147,7 @@ function join_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.default
     g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
     # Decide the number of nodes to merge
     if isnothing(n_nodes_to_merge)
-        n_nodes_to_merge = sample(collect(choose_n_nodes_to_merge_range(g1, g2, max_nodes)))
+        n_nodes_to_merge = sample(choose_n_nodes_to_merge_range(g1, g2, max_nodes))
     end
 
     join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
@@ -168,24 +169,25 @@ Join graphs iteratively by randomly merging nodes.
 An array of graphs after performing the iterative joining.
 
 """
-function join_iteratively(gs, iterations::Int64=50; n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, join_by=:random, rng::AbstractRNG=Random.default_rng())
+function join_iteratively(gs, iterations::Integer=50; n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, join_by=:random, rng::AbstractRNG=Random.default_rng())
     gs_joined = deepcopy(gs)
 
-    join_node_count_vector = generate_join_counts(n_nodes_to_merge, interations)
-
     for i in 1:iterations
-        push!(gs_joined, join_random_graphs(gs_joined, join_by=join_by, n_nodes_to_merge=join_node_count_vector[i], rng=rng))
+        join_node_arg = choose_n_nodes_to_merge(n_nodes_to_merge, rng=rng)
+        push!(gs_joined, join_random_graphs(gs_joined, join_by=join_by, n_nodes_to_merge=join_node_arg, rng=rng))
     end
 
     gs_joined
 end
 
 """
-    generate_join_counts(n_nodes_to_merge, iterations; rng)
+    join_until(gs, n_nodes_to_merge::Union{Vector,Integer}=1; join_by = :random, iterations = 50, rng::AbstractRNG = Random.default_rng())
 
-Generate a vector of node counts that will determine how many nodes are joined in an iterative step
+Join graphs by randomly merging nodes until a desired size is reached.
 
 # Arguments
+- `gs`: A vector of graphs to be joined.
+- `max_nodes`: An Integer representing the maximum number of nodes in the final graph
 - `n_nodes_to_merge`: The number of nodes to merge in each iteration. Default is 1. If vector is provided, value is chosen at random.
 - `iterations`: The number of iterations to perform the merging. Default is 50.
 - `rng`: The random number generator to use. Default is `Random.default_rng()`.
@@ -194,16 +196,39 @@ Generate a vector of node counts that will determine how many nodes are joined i
 An array of graphs after performing the iterative joining.
 
 """
-function generate_join_counts(n_nodes_to_merge::Union{Int64,Vector{Int64},Nothing}, iterations::Int64; rng::AbstractRNG=Random.default_rng())
+function join_until(gs, max_nodes::Integer=100; join_by=:random, rng::AbstractRNG=Random.default_rng())
+    gs_joined = deepcopy(gs)
+    current_max_nodes = maximum(nv.(gs))
+
+    while current_max_nodes < max_nodes
+        push!(gs_joined, join_random_graphs(gs_joined, join_by=join_by, max_nodes=max_nodes, rng=rng))
+        current_max_nodes = maximum(nv.(gs_joined))
+    end
+    gs_joined
+end
+
+"""
+    generate_join_counts(n_nodes_to_merge; rng)
+
+Generate a vector of node counts that will determine how many nodes are joined in an iterative step
+
+# Arguments
+- `n_nodes_to_merge`: The number of nodes to merge in each iteration. Default is 1. If vector is provided, value is chosen at random.
+- `rng`: The random number generator to use. Default is `Random.default_rng()`.
+
+# Returns
+
+
+"""
+function choose_n_nodes_to_merge(n_nodes_to_merge::Union{Integer,Vector{Integer},Nothing}; rng::AbstractRNG=Random.default_rng())
 
     if isnothing(n_nodes_to_merge)
-        join_vec = repeat([nothing], iterations)
-    elseif n_nodes_to_merge isa Int64
-        join_vec = repeat([n_nodes_to_merge], iterations)
-    elseif n_nodes_to_merge isa Vector{Int64}
-        join_vec = sample(n_nodes_to_merge, iterations, replace=true)
+        return nothing
+    elseif n_nodes_to_merge isa Integer
+        return n_nodes_to_merge
+    elseif n_nodes_to_merge isa Vector{Integer}
+        return sample(rng, n_nodes_to_merge)
     end
-    return join_vec
 end
 
 
