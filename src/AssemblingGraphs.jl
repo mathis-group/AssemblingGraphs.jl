@@ -112,7 +112,7 @@ function pick_two_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.def
     g1, g2
 end
 
-choose_n_nodes_to_merge_range(g1, g2) = 1:minimum([nv(g1), nv(g2)])
+choose_n_nodes_to_merge_range(g1, g2, max_nodes::Nothing) = 1:minimum([nv(g1), nv(g2)])
 
 function choose_n_nodes_to_merge_range(g1,g2,max_nodes::Integer)
     nv1, nv2 = nv(g1), nv(g2)
@@ -135,21 +135,11 @@ Join two random graphs (replace=false) by merging a specified number of nodes fr
 # Returns
 A new graph obtained by joining the input graphs on random nodes from each graph.
 """
-function join_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.default_rng(), max_nodes::Int64=-1)
+function join_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.default_rng(), max_nodes::Union{Integer,Nothing})
 
     g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
-    # Decide the number of nodes to merge
-    ng1 = nv(g1)
-    ng2 = nv(g2)
-    max_m = minimum([ng1, ng2])
-    # If you specified a target number of nodes to make through the iterative process 
-    if max_nodes < 0
-        min_m = 1
-    elseif max_nodes > 0
-        min_m = maximum([1, ng2 + ng1 - max_nodes])
-    end
-    # The number of nodes to merge will be sampled here
-    n_nodes_to_merge = sample(collect(min_m:max_m))
+
+    n_nodes_to_merge = sample(collect(choose_n_nodes_to_merge_range(g1,g2,max_nodes))
 
     join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
 
