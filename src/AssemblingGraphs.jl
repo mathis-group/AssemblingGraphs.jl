@@ -9,13 +9,15 @@ using StatsBase
 using Combinatorics
 
 export join_on_nodes,
-    largest_graphs,
-    pick_two_random_graphs,
     both_node_pairs_are_neighbors,
     join_on_random_nodes,
+    largest_graphs,
+    pick_two_random_graphs,
+    choose_n_nodes_to_merge_range,
     join_on_random_graphs,
     join_iteratively,
     join_until,
+    choose_n_nodes_to_merge,
     write_to_assembly_file,
     read_from_assembly_file
 
@@ -136,8 +138,6 @@ end
 If max_nodes==`nothing`, the range will be from 1 to the minimum number of nodes between `g1` and `g2`.
 """
 choose_n_nodes_to_merge_range(g1, g2, max_nodes::Nothing) = 1:minimum([nv(g1), nv(g2)])
-
-
 
 """
     join_on_random_graphs(
@@ -273,7 +273,11 @@ Choose the number of nodes to merge.
 - If `n_nodes_to_merge` is a Vector{Integer}, returns a random sample from the vector.
 
 """
-function choose_n_nodes_to_merge(n_nodes_to_merge::Union{Integer,Vector{Integer},Nothing}; rng::AbstractRNG=Random.default_rng())
+function choose_n_nodes_to_merge(
+    n_nodes_to_merge::Union{Integer,Vector{Integer},Nothing}; 
+    rng::AbstractRNG=Random.default_rng()
+    )
+
     if isnothing(n_nodes_to_merge)
         return nothing
     elseif n_nodes_to_merge isa Integer
@@ -282,7 +286,6 @@ function choose_n_nodes_to_merge(n_nodes_to_merge::Union{Integer,Vector{Integer}
         return sample(rng, n_nodes_to_merge)
     end
 end
-
 
 """
     write_to_assembly_file(graph::SimpleGraph, filename::String)
