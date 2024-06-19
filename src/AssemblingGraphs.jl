@@ -5,6 +5,7 @@ include("visualizations.jl")
 using Random
 using Graphs
 using StatsBase
+using Combinatorics
 
 export join_on_nodes,
     largest_graphs,
@@ -67,7 +68,6 @@ A new combined graph.
 """
 function join_on_random_nodes(g1, g2; n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
 
-    @show rng, g1, n_nodes_to_merge
     g1_join_nodes = sample(rng, 1:nv(g1), n_nodes_to_merge, replace=false)
     g2_join_nodes = sample(rng, 1:nv(g2), n_nodes_to_merge, replace=false)
 
@@ -87,20 +87,34 @@ Join two random graphs (replace=false) by merging a specified number of nodes fr
 
 # Arguments
 - `gs`: An array of graphs to choose from.
-- `join_by`: Either `:random` or `:largest`
+- `join_by`: One of `:random`, `:largest`, or `:weighted`
 - `n_nodes_to_merge`: The number of nodes to merge from each graph. Default is 1.
 - `rng`: The random number generator to use. Default is `Random.default_rng()`.
+- `beta1`: A weighting factor that controls the preference for smaller or larger graphs to join
+- `beta2`: A weighting factor that controls the preference for lower or higher degree nodes to join
+- `mean_d`: The expected mean degree
 
 # Returns
 A new graph obtained by joining the input graphs on random nodes from each graph.
 """
-function join_random_graphs(gs; join_by=:random, n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
+function join_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.default_rng(), n_nodes::Int64=100, beta1::Float64=1.0)
 
     if join_by == :random
         g1, g2 = sample(rng, gs, 2, replace=false)
     elseif join_by == :largest
         g1 = sample(rng, largest_graphs(gs), 1)[1]
         g2 = sample(rng, gs, 1)[1]
+    elseif join_by == :weighted
+        g1, g2 = sample(rng, gs, 2)
+        ng1 = nv(g1)
+        ng2 = nv(g2)
+        max_m = minimum([ng1, ng2])
+        min_m = maximum([1, ng2 + ng1 - n_nodes])
+        exp_term = -beta1 .* collect(min_m:max_m)
+        weight_terms = exp.(exp_term) #/ sum(exp.(exp_term))
+        weights = Weights(weight_terms)
+
+        n_nodes_to_merge = sample(collect(min_m:max_m), weights)
     else
         throw(DomainError(join_by, "Not a valid `join_by` value"))
     end
@@ -124,7 +138,7 @@ Join graphs iteratively by randomly merging nodes.
 An array of graphs after performing the iterative joining.
 
 """
-function join_iteratively(gs, n_nodes_to_merge::Union{Integer,Vector} = 1; join_by=:random, iterations=50, rng::AbstractRNG=Random.default_rng())
+function join_iteratively(gs, n_nodes_to_merge::Union{Integer,Vector}=1; join_by=:random, iterations=50, rng::AbstractRNG=Random.default_rng())
     gs_joined = deepcopy(gs)
     for i in 1:iterations
         # n_nodes_to_merge isa Integer ? n_nodes_to_merge = n_nodes_to_merge : n_nodes_to_merge isa Vector && (n_nodes_to_merge = sample(rng, n_nodes_to_merge))
