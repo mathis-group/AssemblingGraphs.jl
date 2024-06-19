@@ -13,24 +13,24 @@ export join_on_nodes,
     pick_two_random_graphs,
     both_node_pairs_are_neighbors,
     join_on_random_nodes,
-    join_random_graphs,
+    join_on_random_graphs,
     join_iteratively,
     join_until,
     write_to_assembly_file,
     read_from_assembly_file
 
 """
-    combine_on_nodes(g1, g2, join_node_tuples)
+    join_on_nodes(g1, g2, join_node_tuples)
 
-Combine two graphs `g1` and `g2` by merging nodes based on the `node_merges` vector of 2-tuples.
+Join two graphs `g1` and `g2` on specified nodes.
 
 # Arguments
-- `g1`: The first graph to be combined.
-- `g2`: The second graph to be combined.
-- `join_node_tuples`: A vector specifying the node tuples to merge.
+- `g1`: The first graph to join.
+- `g2`: The second graph to join.
+- `join_node_tuples`: A list of tuples specifying the nodes to join on.
 
 # Returns
-A new combined graph.
+A new graph resulting from the join operation.
 """
 function join_on_nodes(g1, g2, join_node_tuples)
 
@@ -95,7 +95,7 @@ Given a collection of graphs `gs`, this function selects two random graphs from 
 
 # Arguments
 - `gs`: A collection of graphs.
-- `join_by`: The strategy for selecting the graphs. Default is `:random`.
+- `join_by`: The strategy for selecting the graphs. Valid inputs are :largest and :random.
 - `rng`: The random number generator. Default is `Random.default_rng()`.
 
 # Returns
@@ -113,32 +113,63 @@ function pick_two_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.def
     g1, g2
 end
 
-choose_n_nodes_to_merge_range(g1, g2, max_nodes::Nothing) = 1:minimum([nv(g1), nv(g2)])
+"""
+    choose_n_nodes_to_merge_range(g1, g2, max_nodes::Integer)
 
+Returns a range of possible number of nodes to merge when combining two graphs `g1` and `g2`. 
+
+# Arguments
+- `g1`: The first graph.
+- `g2`: The second graph.
+- `max_nodes::Integer`: The maximum number of nodes to merge. 
+
+# Returns
+A range of possible number of nodes to merge.
+"""
 function choose_n_nodes_to_merge_range(g1, g2, max_nodes::Integer)
     nv1, nv2 = nv(g1), nv(g2)
     max_m = minimum([nv1, nv2])
     max_nodes <= 0 ? throw(DomainError(max_nodes, "Can't join on 0 nodes")) : (min_m = maximum([1, nv2 + nv1 - max_nodes]))
     min_m:max_m
 end
+"""
+If max_nodes==`nothing`, the range will be from 1 to the minimum number of nodes between `g1` and `g2`.
+"""
+choose_n_nodes_to_merge_range(g1, g2, max_nodes::Nothing) = 1:minimum([nv(g1), nv(g2)])
+
+
 
 """
-    join_random_graphs(gs, n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
+    join_on_random_graphs(
+        gs; 
+        join_by=:random, 
+        rng::AbstractRNG=Random.default_rng(),
+        max_nodes::Union{Integer,Nothing}=nothing, 
+        n_nodes_to_merge::Union{Integer,Nothing}=nothing
+        )
 
-Join two random graphs (replace=false) by merging a specified number of nodes from each graph.
+Join two random graphs from the given collection of graphs.
 
 # Arguments
-- `gs`: An array of graphs to choose from.
-- `join_by`: One of `:random`, `:largest`, or `:weighted`
-- `max_nodes`: The largest number nodes in the joinned graph.
+- `gs`: A collection of graphs.
+- `join_by`: The method used to select the graphs to join.  Valid inputs are :largest and :random.
 - `rng`: The random number generator to use. Default is `Random.default_rng()`.
+- `max_nodes`: The maximum number of nodes allowed in the merged graph. Default is `nothing`, implying no constraints (random).
+- `n_nodes_to_merge`: The number of nodes to merge from the two selected graphs. Default is `nothing` (random).
 
 # Returns
-A new graph obtained by joining the input graphs on random nodes from each graph.
-"""
+The merged graph.
 
-function join_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.default_rng(),
-    max_nodes::Union{Integer,Nothing}=nothing, n_nodes_to_merge::Union{Integer,Nothing}=nothing)
+# Throws
+- `DomainError`: If both `max_nodes` and `n_nodes_to_merge` are specified.
+"""
+function join_on_random_graphs(
+    gs; 
+    join_by=:random, 
+    rng::AbstractRNG=Random.default_rng(),
+    max_nodes::Union{Integer,Nothing}=nothing, 
+    n_nodes_to_merge::Union{Integer,Nothing}=nothing
+    )
     # Validate max_nodes and n_nodes_to_merge
     if !isnothing(max_nodes) && !isnothing(n_nodes_to_merge)
         throw(DomainError(max_nodes, "max_nodes and n_nodes_to_merge cannot both be specified"))
@@ -155,34 +186,52 @@ function join_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.default
 end
 
 """
-    join_iteratively(gs, n_nodes_to_merge::Union{Vector,Integer}=1; join_by = :random, iterations = 50, rng::AbstractRNG = Random.default_rng())
+    join_iteratively(
+        gs, 
+        iterations::Integer=50; 
+        n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, 
+        join_by=:random, 
+        rng::AbstractRNG=Random.default_rng()
+        )
 
-Join graphs iteratively by randomly merging nodes.
+Join graphs iteratively.
 
-# Arguments
-- `gs`: A vector of graphs to be joined.
-- `n_nodes_to_merge`: The number of nodes to merge in each iteration. Default is 1. If vector is provided, value is chosen at random.
-- `join_by`: One of `:random`, `:largest`, or `:weighted`
-- `iterations`: The number of iterations to perform the merging. Default is 50.
+This function joins graphs iteratively by merging nodes based on the specified criteria. It takes the following arguments:
+
+# Arguments 
+- `gs`: An array of graphs to be joined.
+- `iterations`: The number of iterations to perform the join operation. Default is 50.
+- `n_nodes_to_merge`: The number of nodes to merge from the two selected graphs. Default is `nothing` (random).
+- `join_by`: The method used to select the graphs to join.  Valid inputs are :largest and :random.
 - `rng`: The random number generator to use. Default is `Random.default_rng()`.
 
 # Returns
-An array of graphs after performing the iterative joining.
-
+The collection of graphs accumulated during the join iterations.
 """
-function join_iteratively(gs, iterations::Integer=50; n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, join_by=:random, rng::AbstractRNG=Random.default_rng())
+function join_iteratively(
+    gs, 
+    iterations::Integer=50; 
+    n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, 
+    join_by=:random, 
+    rng::AbstractRNG=Random.default_rng()
+    )
+
     gs_joined = deepcopy(gs)
 
     for i in 1:iterations
         join_node_arg = choose_n_nodes_to_merge(n_nodes_to_merge, rng=rng)
-        push!(gs_joined, join_random_graphs(gs_joined, join_by=join_by, n_nodes_to_merge=join_node_arg, rng=rng))
+        push!(gs_joined, join_on_random_graphs(gs_joined, join_by=join_by, n_nodes_to_merge=join_node_arg, rng=rng))
     end
-
     gs_joined
 end
 
 """
-    join_until(gs, max_nodes; join_by = :random, rng::AbstractRNG = Random.default_rng())
+    join_until(
+        gs, 
+        max_nodes; 
+        join_by = :random, 
+        rng::AbstractRNG = Random.default_rng()
+        )
 
 Join graphs by randomly merging nodes until a desired size is reached.
 
@@ -194,34 +243,37 @@ Join graphs by randomly merging nodes until a desired size is reached.
 
 # Returns
 An array of graphs after performing the iterative joining.
-
 """
 function join_until(gs, max_nodes::Integer=100; join_by=:random, rng::AbstractRNG=Random.default_rng())
     gs_joined = deepcopy(gs)
     current_max_nodes = maximum(nv.(gs))
 
     while current_max_nodes < max_nodes
-        push!(gs_joined, join_random_graphs(gs_joined, join_by=join_by, max_nodes=max_nodes, rng=rng))
+        push!(gs_joined, join_on_random_graphs(gs_joined, join_by=join_by, max_nodes=max_nodes, rng=rng))
         current_max_nodes = maximum(nv.(gs_joined))
     end
     gs_joined
 end
 
 """
-    generate_join_counts(n_nodes_to_merge; rng)
+    choose_n_nodes_to_merge(
+        n_nodes_to_merge::Union{Integer,Vector{Integer},Nothing}; 
+        rng::AbstractRNG=Random.default_rng()
+        )
 
-Generate a vector of node counts that will determine how many nodes are joined in an iterative step
+Choose the number of nodes to merge.
 
 # Arguments
-- `n_nodes_to_merge`: The number of nodes to merge in each iteration. Default is 1. If vector is provided, value is chosen at random.
-- `rng`: The random number generator to use. Default is `Random.default_rng()`.
+- `n_nodes_to_merge`: The number of nodes to merge. It can be an Integer, a Vector{Integer}, or Nothing.
+- `rng`: The random number generator to use. Defaults to `Random.default_rng()`.
 
 # Returns
-
+- If `n_nodes_to_merge` is Nothing, returns nothing.
+- If `n_nodes_to_merge` is an Integer, returns the same integer.
+- If `n_nodes_to_merge` is a Vector{Integer}, returns a random sample from the vector.
 
 """
 function choose_n_nodes_to_merge(n_nodes_to_merge::Union{Integer,Vector{Integer},Nothing}; rng::AbstractRNG=Random.default_rng())
-
     if isnothing(n_nodes_to_merge)
         return nothing
     elseif n_nodes_to_merge isa Integer
