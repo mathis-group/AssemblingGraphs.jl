@@ -162,6 +162,7 @@ Join graphs iteratively by randomly merging nodes.
 # Arguments
 - `gs`: A vector of graphs to be joined.
 - `n_nodes_to_merge`: The number of nodes to merge in each iteration. Default is 1. If vector is provided, value is chosen at random.
+- `join_by`: One of `:random`, `:largest`, or `:weighted`
 - `iterations`: The number of iterations to perform the merging. Default is 50.
 - `rng`: The random number generator to use. Default is `Random.default_rng()`.
 
@@ -181,15 +182,14 @@ function join_iteratively(gs, iterations::Integer=50; n_nodes_to_merge::Union{In
 end
 
 """
-    join_until(gs, n_nodes_to_merge::Union{Vector,Integer}=1; join_by = :random, iterations = 50, rng::AbstractRNG = Random.default_rng())
+    join_until(gs, max_nodes; join_by = :random, rng::AbstractRNG = Random.default_rng())
 
 Join graphs by randomly merging nodes until a desired size is reached.
 
 # Arguments
 - `gs`: A vector of graphs to be joined.
 - `max_nodes`: An Integer representing the maximum number of nodes in the final graph
-- `n_nodes_to_merge`: The number of nodes to merge in each iteration. Default is 1. If vector is provided, value is chosen at random.
-- `iterations`: The number of iterations to perform the merging. Default is 50.
+- `join_by`: One of `:random`, `:largest`, or `:weighted`
 - `rng`: The random number generator to use. Default is `Random.default_rng()`.
 
 # Returns
