@@ -117,7 +117,7 @@ choose_n_nodes_to_merge_range(g1, g2, max_nodes::Nothing) = 1:minimum([nv(g1), n
 function choose_n_nodes_to_merge_range(g1,g2,max_nodes::Integer)
     nv1, nv2 = nv(g1), nv(g2)
     max_m = minimum([nv1, nv2])
-    max_nodes == 0 ? throw(DomainError(max_nodes, "Can't join on 0 nodes")) : min_m = maximum([1, nv2 + nv1 - max_nodes])
+    max_nodes <= 0 ? throw(DomainError(max_nodes, "Can't join on 0 nodes")) : (min_m = maximum([1, nv2 + nv1 - max_nodes]))
     min_m:max_m
 end
 
