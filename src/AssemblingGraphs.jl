@@ -161,9 +161,9 @@ Join graphs iteratively by randomly merging nodes.
 An array of graphs after performing the iterative joining.
 
 """
-function join_iteratively(gs, n_nodes_to_merge::Union{Integer,Vector}=1; join_by=:random, iterations=50, rng::AbstractRNG=Random.default_rng())
+function join_iteratively(gs, iterations::Int64=50; n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, join_by=:random, rng::AbstractRNG=Random.default_rng())
     gs_joined = deepcopy(gs)
-
+    join_node_count_vector = generate_join_counts(n_nodes_to_merge, interations)
     for i in 1:iterations
         n_nodes_to_merge isa Vector && (chosen_n_nodes = sample(rng, n_nodes_to_merge))
         n_nodes_to_merge isa Integer && (chosen_n_nodes = copy(n_nodes_to_merge))
@@ -173,6 +173,33 @@ function join_iteratively(gs, n_nodes_to_merge::Union{Integer,Vector}=1; join_by
 
     gs_joined
 end
+
+"""
+    generate_join_counts(n_nodes_to_merge, iterations; rng)
+
+Generate a vector of node counts that will determine how many nodes are joined in an iterative step
+
+# Arguments
+- `n_nodes_to_merge`: The number of nodes to merge in each iteration. Default is 1. If vector is provided, value is chosen at random.
+- `iterations`: The number of iterations to perform the merging. Default is 50.
+- `rng`: The random number generator to use. Default is `Random.default_rng()`.
+
+# Returns
+An array of graphs after performing the iterative joining.
+
+"""
+function generate_join_counts(n_nodes_to_merge::Union{Int64,Vector{Int64},Nothing}, iterations::Int64; rng::AbstractRNG=Random.default_rng())
+
+    if n_nodes_to_merge == nothing
+
+    elseif n_nodes_to_merge isa Int64
+
+    elseif n_nodes_to_merge isa Vector{Int64}
+
+    end
+
+end
+
 
 """
     write_to_assembly_file(graph::SimpleGraph, filename::String)
