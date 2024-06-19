@@ -139,7 +139,7 @@ function join_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.default
 
     g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
 
-    n_nodes_to_merge = sample(collect(choose_n_nodes_to_merge_range(g1,g2,max_nodes))
+    n_nodes_to_merge = sample(collect(choose_n_nodes_to_merge_range(g1,g2,max_nodes)))
 
     join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
 
