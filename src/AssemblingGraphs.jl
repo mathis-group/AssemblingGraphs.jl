@@ -6,6 +6,7 @@ include("analysis.jl")
 using Random
 using Graphs
 using StatsBase
+using Combinatorics
 
 export join_on_nodes,
     largest_graphs,
@@ -118,17 +119,32 @@ Join two random graphs (replace=false) by merging a specified number of nodes fr
 
 # Arguments
 - `gs`: An array of graphs to choose from.
-- `join_by`: Either `:random` or `:largest`
+- `join_by`: One of `:random`, `:largest`, or `:weighted`
 - `n_nodes_to_merge`: The number of nodes to merge from each graph. Default is 1.
 - `rng`: The random number generator to use. Default is `Random.default_rng()`.
+- `beta1`: A weighting factor that controls the preference for smaller or larger graphs to join
+- `beta2`: A weighting factor that controls the preference for lower or higher degree nodes to join
+- `mean_d`: The expected mean degree
 
 # Returns
 A new graph obtained by joining the input graphs on random nodes from each graph.
 """
-function join_random_graphs(gs; join_by=:random, n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
+function join_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.default_rng(), n_nodes::Int64=-1)
 
     g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
+    
+    ng1 = nv(g1)
+    ng2 = nv(g2)
+    max_m = minimum([ng1, ng2])
 
+    if n_nodes < 0 
+      min_m = 1
+    elseif n_nodes > 0
+      min_m = maximum([1, ng2 + ng1 - n_nodes])
+    end
+
+    n_nodes_to_merge = sample(collect(min_m:max_m))
+        
     join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
 
 end
@@ -148,7 +164,7 @@ Join graphs iteratively by randomly merging nodes.
 An array of graphs after performing the iterative joining.
 
 """
-function join_iteratively(gs, n_nodes_to_merge::Union{Integer,Vector} = 1; join_by=:random, iterations=50, rng::AbstractRNG=Random.default_rng())
+function join_iteratively(gs, n_nodes_to_merge::Union{Integer,Vector}=1; join_by=:random, iterations=50, rng::AbstractRNG=Random.default_rng())
     gs_joined = deepcopy(gs)
     for i in 1:iterations
         # n_nodes_to_merge isa Integer ? n_nodes_to_merge = n_nodes_to_merge : n_nodes_to_merge isa Vector && (n_nodes_to_merge = sample(rng, n_nodes_to_merge))
