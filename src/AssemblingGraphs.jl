@@ -112,6 +112,15 @@ function pick_two_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.def
     g1, g2
 end
 
+choose_n_nodes_to_merge_range(g1, g2) = 1:minimum([nv(g1), nv(g2)])
+
+function choose_n_nodes_to_merge_range(g1,g2,max_nodes::Integer)
+    nv1, nv2 = nv(g1), nv(g2)
+    max_m = minimum([nv1, nv2])
+    max_nodes == 0 ? throw(DomainError(max_nodes, "Can't join on 0 nodes")) : min_m = maximum([1, nv2 + nv1 - max_nodes])
+    min_m:max_m
+end
+
 """
     join_random_graphs(gs, n_nodes_to_merge=1, rng::AbstractRNG = Random.default_rng())
 
