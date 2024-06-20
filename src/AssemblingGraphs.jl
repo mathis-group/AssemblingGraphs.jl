@@ -79,8 +79,6 @@ A new combined graph.
 """
 function join_on_random_nodes(g1, g2; n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
 
-    @show n_nodes_to_merge
-    @show nv(g1), nv(g2)
     g1_join_nodes = sample(rng, 1:nv(g1), n_nodes_to_merge, replace=false)
     g2_join_nodes = sample(rng, 1:nv(g2), n_nodes_to_merge, replace=false)
 
