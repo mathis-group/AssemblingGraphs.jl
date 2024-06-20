@@ -57,9 +57,11 @@ function join_on_nodes(g1, g2, join_node_tuples)
 
 end
 
-two_nodes_are_neighbors(g, nodes) = length(nodes) == 2 ? nodes[2] in neighbors(g, nodes[1]) : false
+# two_nodes_are_neighbors(g, nodes) = length(nodes) == 2 ? nodes[2] in neighbors(g, nodes[1]) : false
 ## This function only makes sense for joining on two pairs of nodes, not less, not more
-both_node_pairs_are_neighbors(g1, g2, g1_join_nodes, g2_join_nodes) = two_nodes_are_neighbors(g1, g1_join_nodes) && two_nodes_are_neighbors(g2, g2_join_nodes)
+# both_node_pairs_are_neighbors(g1, g2, g1_join_nodes, g2_join_nodes) = two_nodes_are_neighbors(g1, g1_join_nodes) && two_nodes_are_neighbors(g2, g2_join_nodes)
+
+n_edges_lost(g1, g2, g_joined) = ne(g1) + ne(g2) - ne(g_joined)
 
 """
     join_on_random_nodes(g1, g2; n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
