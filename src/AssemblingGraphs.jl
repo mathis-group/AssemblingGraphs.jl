@@ -79,6 +79,8 @@ A new combined graph.
 """
 function join_on_random_nodes(g1, g2; n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
 
+    @show n_nodes_to_merge
+    @show nv(g1), nv(g2)
     g1_join_nodes = sample(rng, 1:nv(g1), n_nodes_to_merge, replace=false)
     g2_join_nodes = sample(rng, 1:nv(g2), n_nodes_to_merge, replace=false)
 
@@ -180,7 +182,7 @@ function join_on_random_graphs(
     g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
     # Decide the number of nodes to merge
     if isnothing(n_nodes_to_merge)
-        n_nodes_to_merge = sample(choose_n_nodes_to_merge_range(g1, g2, max_nodes))
+        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, max_nodes))
     end
 
     join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
