@@ -137,7 +137,7 @@ Join two random graphs (replace=false) by merging a specified number of nodes fr
 A new graph obtained by joining the input graphs on random nodes from each graph.
 """
 
-function join_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.default_rng(),
+function join_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.default_rng(), beta::Float64=0.0,
     max_nodes::Union{Integer,Nothing}=nothing, n_nodes_to_merge::Union{Integer,Nothing}=nothing)
     # Validate max_nodes and n_nodes_to_merge
     if !isnothing(max_nodes) && !isnothing(n_nodes_to_merge)
@@ -147,7 +147,10 @@ function join_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.default
     g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
     # Decide the number of nodes to merge
     if isnothing(n_nodes_to_merge)
-        n_nodes_to_merge = sample(choose_n_nodes_to_merge_range(g1, g2, max_nodes))
+        node_range = choose_n_nodes_to_merge_range(g1, g2, max_nodes)
+        weights = Weights(exp.(-beta .* node_range))
+        n_nodes_to_merge = sample(node_range, weights)
+        # @show n_nodes_to_merge
     end
 
     join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
@@ -170,7 +173,9 @@ Join graphs iteratively by randomly merging nodes.
 An array of graphs after performing the iterative joining.
 
 """
-function join_iteratively(gs, iterations::Integer=50; n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, join_by=:random, rng::AbstractRNG=Random.default_rng())
+function join_iteratively(gs, iterations::Integer=50; n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing,
+    join_by=:random, rng::AbstractRNG=Random.default_rng(), beta::Float64=0.0)
+
     gs_joined = deepcopy(gs)
 
     for i in 1:iterations
@@ -196,12 +201,13 @@ Join graphs by randomly merging nodes until a desired size is reached.
 An array of graphs after performing the iterative joining.
 
 """
-function join_until(gs, max_nodes::Integer=100; join_by=:random, rng::AbstractRNG=Random.default_rng())
+function join_until(gs, max_nodes::Integer=100; join_by=:random, rng::AbstractRNG=Random.default_rng(), beta::Float64=0.0)
     gs_joined = deepcopy(gs)
     current_max_nodes = maximum(nv.(gs))
 
     while current_max_nodes < max_nodes
-        push!(gs_joined, join_random_graphs(gs_joined, join_by=join_by, max_nodes=max_nodes, rng=rng))
+        new_graph = join_random_graphs(gs_joined, join_by=join_by, max_nodes=max_nodes, rng=rng, beta=beta)
+        push!(gs_joined, new_graph)
         current_max_nodes = maximum(nv.(gs_joined))
     end
     gs_joined
