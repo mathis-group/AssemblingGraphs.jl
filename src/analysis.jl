@@ -5,21 +5,24 @@ using DrWatson
 
 @kwdef mutable struct JoinedGraphs
     id::Integer
-    gs::Vector{SimpleGraph{Int64}}
-    n_nodes_to_merge::Union{Int,Vector{Int}}
+    gs::Vector{SimpleGraph{<:Integer}}
+    n_nodes_to_merge::Union{Integer,Vector{Int},Nothing}
+    max_nodes::Union{Integer,Nothing}
     join_by::Symbol
-    iterations::Int
-    rng_seed::Int
-    gs_joined::Vector{SimpleGraph{Int64}}
-    gs_largest_by_iteration::Vector{SimpleGraph{Int64}}
-    parents_by_iteration::Vector{Tuple{SimpleGraph{Int64}, SimpleGraph{Int64}}} ## This is the little graph that's
-    parents_are_neighbors::Vector{Bool}
+    iterations::Union{Integer,Nothing}
+    rng_seed::Integer
+    gs_joined::Vector{SimpleGraph{<:Integer}}
+    gs_largest_by_iteration::Vector{SimpleGraph{<:Integer}}
+    parents_by_iteration::Vector{Tuple{SimpleGraph{<:Integer}, SimpleGraph{<:Integer}}} ## This is the little graph that's
+    n_edges_lost_by_iteration::Vector{Integer}
+    n_nodes_to_merge_by_iteration::Vector{Integer}
     run_time = nothing
 end
 
-function join_iteratively_save_largest(
-    gs, 
-    n_nodes_to_merge::Union{Integer,Vector} = 1; 
+function join_iteratively_data_collection(
+    gs;
+    n_nodes_to_merge::Union{Integer,Vector,Nothing} = 1,
+    max_nodes::Union{Integer,Nothing}=nothing,
     join_by=:random, 
     iterations = 50, 
     rng::AbstractRNG = Random.default_rng()
@@ -28,49 +31,54 @@ function join_iteratively_save_largest(
     gs_joined = deepcopy(gs)
     gs_largest_by_iteration = []
     parents_by_iteration = []
-    parents_are_neighbors = []
+    n_edges_lost_by_iteration = []
+    n_nodes_to_merge_by_iteration = []
 
     for i in 1:iterations
-        n_nodes_to_merge isa Vector && (chosen_n_nodes = sample(rng, n_nodes_to_merge))
-        n_nodes_to_merge isa Integer && (chosen_n_nodes = copy(n_nodes_to_merge))
         g1, g2 = pick_two_random_graphs(gs_joined, join_by=join_by, rng=rng)
-        g1_join_nodes = sample(rng, 1:nv(g1), chosen_n_nodes, replace=false)
-        g2_join_nodes = sample(rng, 1:nv(g2), chosen_n_nodes, replace=false)
-        join_node_tuples = [(g1_join_nodes[j], g2_join_nodes[j]) for j in 1:chosen_n_nodes]
-
-        push!(gs_joined, join_on_nodes(g1, g2, join_node_tuples))
+        join_node_arg = choose_n_nodes_to_merge(n_nodes_to_merge, rng=rng)
+        if isnothing(join_node_arg)
+            join_node_arg = sample(rng, choose_n_nodes_to_merge_range(g1, g2, max_nodes))
+        end
+        g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=join_node_arg, rng=rng)
+        push!(gs_joined, g_joined)
         push!(gs_largest_by_iteration, sort!(gs_joined, by = x -> nv(x), rev = true)[1])
         push!(parents_by_iteration, (g1,g2))
-        push!(parents_are_neighbors, both_node_pairs_are_neighbors(g1, g2, g1_join_nodes, g2_join_nodes))
+        push!(n_edges_lost_by_iteration, n_edges_lost(g1, g2, g_joined))
+        push!(n_nodes_to_merge_by_iteration, join_node_arg)
     end
 
-    gs_joined, gs_largest_by_iteration, parents_by_iteration, parents_are_neighbors
+    gs_joined, gs_largest_by_iteration, parents_by_iteration, n_edges_lost_by_iteration, n_nodes_to_merge_by_iteration
 end
 
-function join_sweep(
+function join_iteratively_sweep(;
     gs = [[path_graph(2), path_graph(3)]],
     n_nodes_to_merge = [1,2,[1,2]],
+    max_nodes = nothing,
     join_by = [:largest,:random],
     iterations = 50,
     rng_seed = [i for i in 3141:3150],
     time_sweep = false
 )
     
-    parameters = @dict gs n_nodes_to_merge join_by iterations rng_seed
+    parameters = @dict gs n_nodes_to_merge max_nodes join_by iterations rng_seed
+    @show parameters
     results = JoinedGraphs[]
     for (id, myrun) in enumerate(dict_list(parameters))
 
         if time_sweep
-            run_time = @elapsed join_iteratively_save_largest(
+            run_time = @elapsed join_iteratively_data_collection(
                         myrun[:gs],
-                        myrun[:n_nodes_to_merge],
+                        n_nodes_to_merge=myrun[:n_nodes_to_merge],
+                        max_nodes=myrun[:max_nodes],
                         join_by=myrun[:join_by],
                         iterations=myrun[:iterations],
                         rng=MersenneTwister(myrun[:rng_seed]))
         else
-            gs_joined, gs_largest_by_iteration, parents_by_iteration, parents_are_neighbors = join_iteratively_save_largest(
+            gs_joined, gs_largest_by_iteration, parents_by_iteration, n_edges_lost_by_iteration, n_nodes_to_merge_by_iteration = join_iteratively_data_collection(
                         myrun[:gs],
-                        myrun[:n_nodes_to_merge],
+                        n_nodes_to_merge=myrun[:n_nodes_to_merge],
+                        max_nodes=myrun[:max_nodes],
                         join_by=myrun[:join_by],
                         iterations=myrun[:iterations],
                         rng=MersenneTwister(myrun[:rng_seed]))
@@ -81,13 +89,15 @@ function join_sweep(
             id = id,
             gs = myrun[:gs], 
             n_nodes_to_merge = myrun[:n_nodes_to_merge], 
+            max_nodes = myrun[:max_nodes],
             join_by = myrun[:join_by], 
             iterations = myrun[:iterations],
             rng_seed = myrun[:rng_seed], 
             gs_joined = gs_joined, 
             gs_largest_by_iteration = gs_largest_by_iteration,
             parents_by_iteration = parents_by_iteration,
-            parents_are_neighbors = parents_are_neighbors,
+            n_edges_lost_by_iteration = n_edges_lost_by_iteration,
+            n_nodes_to_merge_by_iteration = n_nodes_to_merge_by_iteration,
             run_time = run_time
             )
         )
