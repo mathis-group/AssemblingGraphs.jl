@@ -105,6 +105,57 @@ function join_iteratively_sweep(;
     results
 end
 
+function calculate_common_measures(
+    results
+    )
+
+    calculated_results = []
+    for (j, jg) in enumerate(results)
+
+        # deg_distribution_of_gs_largest_at_last_iteration = degree(jg.gs_largest_by_iteration[end])
+        # cc_distribution_of_gs_largest_at_last_iteration = local_clustering_coefficient(jg.gs_largest_by_iteration[end])
+    
+        for (iter, g_largest) in enumerate(jg.gs_largest_by_iteration)
+            d = Dict{Symbol,Any}()
+            d[:id] =  jg.id
+
+            d[:iter] = iter
+            d[:nv_of_gs_largest_by_iteration] = nv(g_largest)
+            d[:ne_of_gs_largest_by_iteration] = ne(g_largest)
+            
+            d[:mean_degree_of_gs_largest_by_iteration] = mean(degree(g_largest))
+            d[:mean_of_mean_degrees_of_gs_joined_by_iteration] = mean([mean(degree(g)) for g in reverse(jg.gs_joined)[1:iter+2]]) # ignore starting graphs so that it's the same length as the number of iterations
+            # d[:deg_distribution_of_gs_largest_at_last_iteration] = deg_distribution_of_gs_largest_at_last_iteration
+
+            d[:global_cc_of_gs_largest_by_iteration] = global_clustering_coefficient(g_largest)
+            d[:mean_of_global_cc_of_gs_joined_by_iteration] = mean([global_clustering_coefficient(g) for g in reverse(jg.gs_joined)[1:iter+2]]) # ignore starting graphs so that it's the same length as the number of iterations
+            # d[:cc_distribution_of_gs_largest_at_last_iteration] = cc_distribution_of_gs_largest_at_last_iteration
+
+            push!(calculated_results, d)
+
+        end
+    end
+    calculated_results
+end
+
+function calculate_last_iteration_distributions(
+    results
+    )
+
+    calculated_results = []
+    for (j, jg) in enumerate(results)
+        d = Dict{Symbol,Any}()
+        degrees = degree(jg.gs_largest_by_iteration[end])
+        d[:id] =  jg.id
+        d[:node] = collect(1:length(degrees))
+        d[:deg_distribution_of_gs_largest_at_last_iteration] = degrees
+        d[:cc_distribution_of_gs_largest_at_last_iteration] = local_clustering_coefficient(jg.gs_largest_by_iteration[end])
+        push!(calculated_results, d)
+    end
+    calculated_results
+end
+    
+
 ## Plotting helper functions, currenly in the notebook only
 
 # function get_markershape(jg)
