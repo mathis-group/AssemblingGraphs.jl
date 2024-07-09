@@ -26,3 +26,5 @@ Manifest.toml
 # OS X stuff
 *.DS_Store
 
+# Any file in one of the output directories
+notebooks/output*
