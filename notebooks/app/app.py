@@ -107,6 +107,32 @@ def copy_largest():
     
     return jsonify(graph_to_json(G))
 
+# Function to calculate graph properties
+def graph_properties(graph):
+    num_nodes = graph.number_of_nodes()
+    num_edges = graph.number_of_edges()
+    clustering_coefficient = nx.average_clustering(graph)
+    degrees = [degree for node, degree in graph.degree()]
+    mean_degree = sum(degrees) / len(degrees) if degrees else 0
+    
+    return {
+        "num_nodes": num_nodes,
+        "num_edges": num_edges,
+        "clustering_coefficient": clustering_coefficient,
+        "mean_degree": mean_degree
+    }
+
+@app.route('/properties')
+def get_properties():
+    global G
+    largest_cc_nodes = max(nx.connected_components(G), key=len)
+    largest_cc_subgraph = G.subgraph(largest_cc_nodes)
+    properties = {
+        "graph": graph_properties(G),
+        "largest_component": graph_properties(largest_cc_subgraph)
+    }
+    return jsonify(properties)
+
 if __name__ == '__main__':
     app.run(debug=True)
 

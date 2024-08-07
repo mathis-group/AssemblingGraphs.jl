@@ -6,14 +6,14 @@
     <title>Network Graph</title>
     <script src="https://d3js.org/d3.v6.min.js"></script>
     <style>
+        body {
+            display: flex;
+        }
         .node {
             cursor: pointer;
             fill: #1f77b4;
             stroke: #fff;
             stroke-width: 1.5px;
-        }
-        .node.fixed {
-            fill: #f00;
         }
         .link {
             fill: none;
@@ -27,17 +27,43 @@
             pointer-events: none;
             fill: #000;
         }
+        table {
+            margin-left: 20px;
+            border-collapse: collapse;
+            width: 300px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
     </style>
 </head>
 <body>
-    <!-- <button onclick="addNode()">Add Node</button> -->
-    <!-- <button onclick="addEdge()">Add Edge</button> -->
-    <button onclick="addTwoNodes()">Add Two Nodes</button>
-    <button onclick="copyLargest()">Add Copy of Largest</button>
-    <button onclick="undo()">Undo</button>
-    <button onclick="reset()">Reset</button>
-    <button onclick="update()">Update</button>
-    <svg width="960" height="600"></svg>
+    <div>
+        <button onclick="addTwoNodes()">Add Two Nodes</button>
+        <button onclick="copyLargest()">Add Copy of Largest</button>
+        <button onclick="undo()">Undo</button>
+        <button onclick="reset()">Reset</button>
+        <button onclick="update()">Update</button>
+        <svg width="960" height="600"></svg>
+    </div>
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Property</th>
+                    <th>Graph</th>
+                    <th>Largest Component</th>
+                </tr>
+            </thead>
+            <tbody id="properties-table-body">
+                <!-- Rows will be added here dynamically -->
+            </tbody>
+        </table>
+    </div>
     <script>
         const width = 960;
         const height = 600;
@@ -50,19 +76,6 @@
         let graph;
         let history = [];
         let draggedNode = null;
-
-        // function dblclick(event, d) {
-        //     d.fixed = !d.fixed; // Toggle fixed state
-        //     if (d.fixed) {
-        //         d.fx = d.x;
-        //         d.fy = d.y;
-        //     } else {
-        //         d.fx = null;
-        //         d.fy = null;
-        //     }
-        //     d3.select(this).classed("fixed", d.fixed);
-        // }
-
 
         function update() {
             // Select all link elements and bind data
@@ -90,22 +103,14 @@
             nodeEnter.append("circle")
                 .attr("class", "node")
                 .attr("r", 10)
-                // .on("dblclick", dblclick)
                 .call(d3.drag()
                     .on("start", dragstarted)
                     .on("drag", dragged)
                     .on("end", dragended));
 
-            // nodeEnter.append("text")
-            //     .attr("class", "label")
-            //     .attr("dy", 4)
-            //     .attr("text-anchor", "middle")
-            //     .text(d => d.id);
-
             nodeEnter.merge(node);
 
             // Bind the updated data to the simulation
-            // simulation.nodes(graph.nodes).on("tick", ticked);
             simulation.nodes(graph.nodes)
                 .on("tick", ticked)
                 .on("end", () => {
@@ -118,6 +123,8 @@
                 });
             simulation.force("link").links(graph.links);
             simulation.alpha(1).restart();
+
+            fetchProperties();
         }
 
         function ticked() {
@@ -131,9 +138,6 @@
                 .attr("cx", d => d.x = Math.max(10, Math.min(width - 10, d.x))) // Bound x
                 .attr("cy", d => d.y = Math.max(10, Math.min(height - 10, d.y))); // Bound y
             
-            // svg.selectAll(".node")
-            //     .attr("transform", d => `translate(${d.x},${d.y})`);
-
             svg.selectAll(".label")
                 .attr("x", d => d.x)
                 .attr("y", d => d.y);
@@ -189,41 +193,44 @@
                 });
         }
 
-        // function addNode() {
-        //     history.push(JSON.stringify(graph)); // Save state before modification
-        //     fetch('/add_node', { method: 'POST' })
-        //         .then(response => response.json())
-        //         .then(data => {
-        //             graph = data;
-        //             update();
-        //         });
-        // }
+        function fetchProperties() {
+            fetch('/properties')
+                .then(response => response.json())
+                .then(data => {
+                    updatePropertiesTable(data);
+                });
+        }
 
-        // function addEdge() {
-        //     history.push(JSON.stringify(graph)); // Save state before modification
-        //     const source = prompt("Enter source node ID:");
-        //     const target = prompt("Enter target node ID:");
-        //     fetch('/add_edge', {
-        //         method: 'POST',
-        //         headers: { 'Content-Type': 'application/json' },
-        //         body: JSON.stringify({ source: parseInt(source), target: parseInt(target) })
-        //     })
-        //         .then(response => response.json())
-        //         .then(data => {
-        //             graph = data;
-        //             update();
-        //         });
-        // }
+        function updatePropertiesTable(properties) {
+            const tbody = document.getElementById("properties-table-body");
+            tbody.innerHTML = ""; // Clear previous rows
 
+            const rows = [
+                ["Number of Nodes", properties.graph.num_nodes, properties.largest_component.num_nodes],
+                ["Number of Edges", properties.graph.num_edges, properties.largest_component.num_edges],
+                ["Clustering Coefficient", properties.graph.clustering_coefficient.toFixed(2), properties.largest_component.clustering_coefficient.toFixed(2)],
+                ["Mean Degree", properties.graph.mean_degree.toFixed(2), properties.largest_component.mean_degree.toFixed(2)]
+            ];
+
+            rows.forEach(row => {
+                const tr = document.createElement("tr");
+                row.forEach(cellText => {
+                    const td = document.createElement("td");
+                    td.textContent = cellText;
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Event handlers for buttons here...
         function addTwoNodes() {
-            // freezeNodes();
             history.push(JSON.stringify(graph)); // Save state before modification
             fetch('/add_two_nodes', { method: 'POST' })
                 .then(response => response.json())
                 .then(data => {
                     graph = data;
                     update();
-                    // unfreezeNodes();
                 });
         }
 
@@ -237,36 +244,22 @@
                 });
         }
 
-        function mergeNodes(nodeA, nodeB) {
-            history.push(JSON.stringify(graph)); // Save state before modification
-            fetch('/merge_nodes', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ nodeA: nodeA, nodeB: nodeB })
-            })
-                .then(response => response.json())
-                .then(data => {
-                    graph = data;
-                    update();
-                });
-        }
-
         function undo() {
-        if (history.length > 0) {
-            graph = JSON.parse(history.pop()); // Restore the previous state
+            if (history.length > 0) {
+                graph = JSON.parse(history.pop()); // Restore the previous state
 
-            // Clear the current simulation and reinitialize
-            svg.selectAll(".link").remove();
-            svg.selectAll(".node").remove();
+                // Clear the current simulation and reinitialize
+                svg.selectAll(".link").remove();
+                svg.selectAll(".node").remove();
 
-            // Reinitialize simulation and update graph
-            simulation.nodes(graph.nodes).on("tick", ticked);
-            simulation.force("link").links(graph.links);
-            simulation.alpha(1).restart();
+                // Reinitialize simulation and update graph
+                simulation.nodes(graph.nodes).on("tick", ticked);
+                simulation.force("link").links(graph.links);
+                simulation.alpha(1).restart();
 
-            // Update the graph with the restored state
-            update();
-        }
+                // Update the graph with the restored state
+                update();
+            }
         }
 
         function reset() {
