@@ -8,6 +8,12 @@ app = Flask(__name__)
 G = nx.Graph()
 G.add_edge(1, 2)
 
+# Save initial state
+initial_state = json.dumps({
+    "nodes": [{"id": 1}, {"id": 2}],
+    "links": [{"source": 1, "target": 2}]
+})
+
 # Function to convert NetworkX graph to JSON
 def graph_to_json(graph):
     data = {
@@ -56,6 +62,17 @@ def merge_nodes():
             G.add_edge(nodeA, edge[0])
     G.remove_node(nodeB)
     
+    return jsonify(graph_to_json(G))
+
+@app.route('/reset', methods=['POST'])
+def reset():
+    global G
+    G.clear()
+    initial_data = json.loads(initial_state)
+    for node in initial_data['nodes']:
+        G.add_node(node['id'])
+    for link in initial_data['links']:
+        G.add_edge(link['source'], link['target'])
     return jsonify(graph_to_json(G))
 
 if __name__ == '__main__':
