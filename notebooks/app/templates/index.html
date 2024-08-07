@@ -29,6 +29,8 @@
 <body>
     <button onclick="addNode()">Add Node</button>
     <button onclick="addEdge()">Add Edge</button>
+    <button onclick="addTwoNodes()">Add Two Nodes</button>
+    <button onclick="copyLargest()">Add Copy of Largest</button>
     <button onclick="undo()">Undo</button>
     <button onclick="reset()">Reset</button>
     <svg width="960" height="600"></svg>
@@ -163,6 +165,26 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ source: parseInt(source), target: parseInt(target) })
             })
+                .then(response => response.json())
+                .then(data => {
+                    graph = data;
+                    update();
+                });
+        }
+
+        function addTwoNodes() {
+            history.push(JSON.stringify(graph)); // Save state before modification
+            fetch('/add_two_nodes', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    graph = data;
+                    update();
+                });
+        }
+
+        function copyLargest() {
+            history.push(JSON.stringify(graph)); // Save state before modification
+            fetch('/copy_largest', { method: 'POST' })
                 .then(response => response.json())
                 .then(data => {
                     graph = data;

@@ -75,5 +75,39 @@ def reset():
         G.add_edge(link['source'], link['target'])
     return jsonify(graph_to_json(G))
 
+@app.route('/add_two_nodes', methods=['POST'])
+def add_two_nodes():
+    global G
+    # Determine new node IDs
+    node_ids = list(G.nodes)
+    new_node1 = max(node_ids) + 1 if node_ids else 1
+    new_node2 = new_node1 + 1
+
+    # Add new nodes and edge
+    G.add_node(new_node1)
+    G.add_node(new_node2)
+    G.add_edge(new_node1, new_node2)
+    
+    return jsonify(graph_to_json(G))
+
+@app.route('/copy_largest', methods=['POST'])
+def copy_largest():
+    global G
+    # Determine new node IDs
+    node_ids = list(G.nodes)
+    first_new_node = max(node_ids) + 1
+
+    # make a new graph identical to the largest subgraph in G
+    largest_cc = max(nx.connected_components(G), key=len)
+    largest_cc_subgraph = G.subgraph(largest_cc)
+    largest_cc_subgraph = nx.relabel_nodes(largest_cc_subgraph, {old_node:first_new_node+i for i, old_node in enumerate(largest_cc_subgraph)})
+
+    # Add new nodes and edge
+    G.update(edges=largest_cc_subgraph.edges, nodes=largest_cc_subgraph.nodes)
+    
+    return jsonify(graph_to_json(G))
+
 if __name__ == '__main__':
     app.run(debug=True)
+
+    
