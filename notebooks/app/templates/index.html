@@ -122,7 +122,7 @@
                     });
                 });
             simulation.force("link").links(graph.links);
-            simulation.alpha(1).restart();
+            simulation.alpha(1).restart(); // Ensure the simulation is restarted
 
             fetchProperties();
         }
