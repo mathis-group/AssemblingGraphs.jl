@@ -20,8 +20,9 @@
         }
         text {
             font-family: Arial, sans-serif;
-            font-size: 10px;
+            font-size: 12px;
             pointer-events: none;
+            fill: #000;
         }
     </style>
 </head>
@@ -59,7 +60,9 @@
 
             node.exit().remove();
 
-            const nodeEnter = node.enter().append("circle")
+            const nodeEnter = node.enter().append("g");
+
+            nodeEnter.append("circle")
                 .attr("class", "node")
                 .attr("r", 10)
                 .call(d3.drag()
@@ -67,11 +70,9 @@
                     .on("drag", dragged)
                     .on("end", dragended));
 
-            nodeEnter.append("title")
-                .text(d => d.id);
-
             nodeEnter.append("text")
-                .attr("dy", 3)
+                .attr("class", "label")
+                .attr("dy", 4)
                 .attr("text-anchor", "middle")
                 .text(d => d.id);
 
@@ -93,7 +94,7 @@
                 .attr("cx", d => d.x = Math.max(10, Math.min(width - 10, d.x))) // Bound x
                 .attr("cy", d => d.y = Math.max(10, Math.min(height - 10, d.y))); // Bound y
 
-            svg.selectAll("text")
+            svg.selectAll(".label")
                 .attr("x", d => d.x)
                 .attr("y", d => d.y);
         }
