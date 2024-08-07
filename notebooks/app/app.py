@@ -27,7 +27,7 @@ def get_graph():
 @app.route('/add_node', methods=['POST'])
 def add_node():
     global G
-    node = max(G.nodes()) + 1
+    node = max(G.nodes()) + 1 if G.nodes() else 1
     G.add_node(node)
     return jsonify(graph_to_json(G))
 
@@ -38,6 +38,24 @@ def add_edge():
     source = data['source']
     target = data['target']
     G.add_edge(source, target)
+    return jsonify(graph_to_json(G))
+
+@app.route('/merge_nodes', methods=['POST'])
+def merge_nodes():
+    global G
+    data = request.get_json()
+    nodeA = data['nodeA']
+    nodeB = data['nodeB']
+    
+    # Redirect all edges from nodeB to nodeA and remove nodeB
+    edges = list(G.edges(nodeB))
+    for edge in edges:
+        if edge[0] == nodeB:
+            G.add_edge(nodeA, edge[1])
+        else:
+            G.add_edge(nodeA, edge[0])
+    G.remove_node(nodeB)
+    
     return jsonify(graph_to_json(G))
 
 if __name__ == '__main__':
