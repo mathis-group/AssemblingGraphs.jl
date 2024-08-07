@@ -14,6 +14,9 @@ initial_state = json.dumps({
     "links": [{"source": 1, "target": 2}]
 })
 
+# Global counter for node merges
+node_merge_count = 0
+
 # Function to convert NetworkX graph to JSON
 def graph_to_json(graph):
     data = {
@@ -48,7 +51,7 @@ def add_edge():
 
 @app.route('/merge_nodes', methods=['POST'])
 def merge_nodes():
-    global G
+    global G, node_merge_count
     data = request.get_json()
     nodeA = data['nodeA']
     nodeB = data['nodeB']
@@ -61,18 +64,25 @@ def merge_nodes():
         else:
             G.add_edge(nodeA, edge[0])
     G.remove_node(nodeB)
+
+    # Increment the node merge counter
+    node_merge_count += 1
     
     return jsonify(graph_to_json(G))
 
 @app.route('/reset', methods=['POST'])
 def reset():
-    global G
+    global G, node_merge_count, initial_state
     G.clear()
     initial_data = json.loads(initial_state)
     for node in initial_data['nodes']:
         G.add_node(node['id'])
     for link in initial_data['links']:
         G.add_edge(link['source'], link['target'])
+
+    # Reset the node merge counter
+    node_merge_count = 0
+
     return jsonify(graph_to_json(G))
 
 @app.route('/add_two_nodes', methods=['POST'])
@@ -119,17 +129,18 @@ def graph_properties(graph):
         "num_nodes": num_nodes,
         "num_edges": num_edges,
         "clustering_coefficient": clustering_coefficient,
-        "mean_degree": mean_degree
+        "mean_degree": mean_degree,
     }
 
 @app.route('/properties')
 def get_properties():
-    global G
+    global G, node_merge_count
     largest_cc_nodes = max(nx.connected_components(G), key=len)
     largest_cc_subgraph = G.subgraph(largest_cc_nodes)
     properties = {
         "graph": graph_properties(G),
-        "largest_component": graph_properties(largest_cc_subgraph)
+        "largest_component": graph_properties(largest_cc_subgraph),
+        "node_merges": node_merge_count
     }
     return jsonify(properties)
 

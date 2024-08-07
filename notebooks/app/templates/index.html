@@ -45,7 +45,7 @@
     <div>
         <button onclick="addTwoNodes()">Add Two Nodes</button>
         <button onclick="copyLargest()">Add Copy of Largest</button>
-        <button onclick="undo()">Undo</button>
+        <!-- <button onclick="undo()">Undo</button> -->
         <button onclick="reset()">Reset</button>
         <button onclick="update()">Update</button>
         <svg width="960" height="600"></svg>
@@ -209,7 +209,8 @@
                 ["Number of Nodes", properties.graph.num_nodes, properties.largest_component.num_nodes],
                 ["Number of Edges", properties.graph.num_edges, properties.largest_component.num_edges],
                 ["Clustering Coefficient", properties.graph.clustering_coefficient.toFixed(2), properties.largest_component.clustering_coefficient.toFixed(2)],
-                ["Mean Degree", properties.graph.mean_degree.toFixed(2), properties.largest_component.mean_degree.toFixed(2)]
+                ["Mean Degree", properties.graph.mean_degree.toFixed(2), properties.largest_component.mean_degree.toFixed(2)],
+                ["Node Merges", properties.node_merges, properties.node_merges]
             ];
 
             rows.forEach(row => {
@@ -244,6 +245,20 @@
                 });
         }
 
+        function mergeNodes(nodeA, nodeB) {
+            history.push(JSON.stringify(graph)); // Save state before modification
+            fetch('/merge_nodes', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nodeA: nodeA, nodeB: nodeB })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    graph = data;
+                    update();
+                });
+        }
+
         function undo() {
             if (history.length > 0) {
                 graph = JSON.parse(history.pop()); // Restore the previous state
@@ -268,6 +283,7 @@
                 .then(response => response.json())
                 .then(data => {
                     graph = data;
+                    simulation.alpha(1).restart();  // Restart the simulation
                     update();
                 });
         }
