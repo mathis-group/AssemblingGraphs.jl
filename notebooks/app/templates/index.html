@@ -47,53 +47,21 @@
             .force("charge", d3.forceManyBody().strength(-300))
             .force("center", d3.forceCenter(width / 2, height / 2));
 
-        // // Function to freeze existing nodes and edges
-        // function freezeGraph() {
-        //     simulation.force("charge").strength(0);  // Disable repelling force
-        //     simulation.force("link").strength(0);  // Disable link force
-        //     simulation.alpha(0.3);  // Reduce the alpha to slow down the simulation
-        //     simulation.restart();  // Restart the simulation to apply changes
-        // }
-
-        // // Function to unfreeze and resume the simulation
-        // function unfreezeGraph() {
-        //     simulation.force("charge").strength(-300);  // Restore repelling force
-        //     simulation.force("link").strength(1);  // Restore link force
-        //     simulation.alpha(1).restart();  // Restart the simulation to apply changes
-        // }
-
-
-        // // Freeze existing nodes by fixing their positions
-        // function freezeNodes() {
-        //     svg.selectAll(".node").each(function(d) {
-        //         d.fx = d.x;
-        //         d.fy = d.y;
-        //     });
-        // }
-
-        // // Unfreeze nodes by releasing their fixed positions
-        // function unfreezeNodes() {
-        //     svg.selectAll(".node").each(function(d) {
-        //         d.fx = null;
-        //         d.fy = null;
-        //     });
-        // }
-
         let graph;
         let history = [];
         let draggedNode = null;
 
-        function dblclick(event, d) {
-            d.fixed = !d.fixed; // Toggle fixed state
-            if (d.fixed) {
-                d.fx = d.x;
-                d.fy = d.y;
-            } else {
-                d.fx = null;
-                d.fy = null;
-            }
-            d3.select(this).classed("fixed", d.fixed);
-        }
+        // function dblclick(event, d) {
+        //     d.fixed = !d.fixed; // Toggle fixed state
+        //     if (d.fixed) {
+        //         d.fx = d.x;
+        //         d.fy = d.y;
+        //     } else {
+        //         d.fx = null;
+        //         d.fy = null;
+        //     }
+        //     d3.select(this).classed("fixed", d.fixed);
+        // }
 
 
         function update() {
@@ -122,17 +90,17 @@
             nodeEnter.append("circle")
                 .attr("class", "node")
                 .attr("r", 10)
-                .on("dblclick", dblclick)
+                // .on("dblclick", dblclick)
                 .call(d3.drag()
                     .on("start", dragstarted)
                     .on("drag", dragged)
                     .on("end", dragended));
 
-            nodeEnter.append("text")
-                .attr("class", "label")
-                .attr("dy", 4)
-                .attr("text-anchor", "middle")
-                .text(d => d.id);
+            // nodeEnter.append("text")
+            //     .attr("class", "label")
+            //     .attr("dy", 4)
+            //     .attr("text-anchor", "middle")
+            //     .text(d => d.id);
 
             nodeEnter.merge(node);
 
@@ -159,12 +127,12 @@
                 .attr("x2", d => d.target.x)
                 .attr("y2", d => d.target.y);
 
-            // svg.selectAll(".node")
-            //     .attr("cx", d => d.x = Math.max(10, Math.min(width - 10, d.x))) // Bound x
-            //     .attr("cy", d => d.y = Math.max(10, Math.min(height - 10, d.y))); // Bound y
-            
             svg.selectAll(".node")
-                .attr("transform", d => `translate(${d.x},${d.y})`);
+                .attr("cx", d => d.x = Math.max(10, Math.min(width - 10, d.x))) // Bound x
+                .attr("cy", d => d.y = Math.max(10, Math.min(height - 10, d.y))); // Bound y
+            
+            // svg.selectAll(".node")
+            //     .attr("transform", d => `translate(${d.x},${d.y})`);
 
             svg.selectAll(".label")
                 .attr("x", d => d.x)
