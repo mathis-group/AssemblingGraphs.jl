@@ -1,0 +1,44 @@
+from flask import Flask, render_template, jsonify, request
+import networkx as nx
+import json
+
+app = Flask(__name__)
+
+# Initialize the graph
+G = nx.Graph()
+G.add_edge(1, 2)
+
+# Function to convert NetworkX graph to JSON
+def graph_to_json(graph):
+    data = {
+        "nodes": [{"id": n} for n in graph.nodes()],
+        "links": [{"source": u, "target": v} for u, v in graph.edges()]
+    }
+    return data
+
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+@app.route('/graph')
+def get_graph():
+    return jsonify(graph_to_json(G))
+
+@app.route('/add_node', methods=['POST'])
+def add_node():
+    global G
+    node = max(G.nodes()) + 1
+    G.add_node(node)
+    return jsonify(graph_to_json(G))
+
+@app.route('/add_edge', methods=['POST'])
+def add_edge():
+    global G
+    data = request.get_json()
+    source = data['source']
+    target = data['target']
+    G.add_edge(source, target)
+    return jsonify(graph_to_json(G))
+
+if __name__ == '__main__':
+    app.run(debug=True)
