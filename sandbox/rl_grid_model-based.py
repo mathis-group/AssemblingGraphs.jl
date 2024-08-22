@@ -109,4 +109,5 @@ print("Total reward:", total_reward)
 for i in range(env.size):
     for j in range(env.size):
         print(f"{agent.value_table[(i, j)]:.2f}", end="\t")
+        print(i,j, end="\t")
     print()
