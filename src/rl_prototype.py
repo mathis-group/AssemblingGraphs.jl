@@ -42,11 +42,12 @@ class GraphBuildingEnv:
                 len(self.available_graphs))
 
 class QLearningAgent:
-    def __init__(self, state_space: int, action_space: int):
-        self.q_table = np.zeros((state_space, action_space))
+    def __init__(self, max_nodes, max_edges, max_graphs, action_space, env):
+        self.q_table = np.zeros((max_nodes, max_edges, max_graphs, action_space))
         self.alpha = 0.1
         self.gamma = 0.99
         self.epsilon = 0.1
+        self.env = env
 
     def get_action(self, state: Tuple[int, int, int]) -> Tuple[int, int, int, int]:
         if np.random.rand() < self.epsilon:
@@ -65,10 +66,10 @@ class QLearningAgent:
 
     def update(self, state: Tuple[int, int, int], action: Tuple[int, int, int, int], 
                reward: float, next_state: Tuple[int, int, int]):
-        current_q = self.q_table[state + action]
+        current_q = self.q_table[state][action]
         max_next_q = np.max(self.q_table[next_state])
         new_q = (1 - self.alpha) * current_q + self.alpha * (reward + self.gamma * max_next_q)
-        self.q_table[state + action] = new_q
+        self.q_table[state][action] = new_q
 
 def train(env: GraphBuildingEnv, agent: QLearningAgent, episodes: int):
     for episode in range(episodes):
@@ -86,8 +87,15 @@ def train(env: GraphBuildingEnv, agent: QLearningAgent, episodes: int):
         if episode % 100 == 0:
             print(f"Episode {episode}, Total Reward: {total_reward}, Steps: {env.steps}")
 
-# Example usage
-target_graph = nx.cycle_graph(4)
-env = GraphBuildingEnv(target_graph)
-agent = QLearningAgent(1000, 10000)  # Simplified state and action space
-train(env, agent, 10000)
+if __name__ == "__main__":
+    # Example usage
+    target_graph = nx.cycle_graph(4)
+    env = GraphBuildingEnv(target_graph)
+    # Usage
+    max_nodes = 100  # Example maximum number of nodes
+    max_edges = 1000  # Example maximum number of edges
+    max_graphs = 50  # Example maximum number of available graphs
+    action_space = 10000  # As defined before, but this should also be reconsidered
+
+    agent = QLearningAgent(max_nodes, max_edges, max_graphs, action_space, env)
+    train(env, agent, 10000)
