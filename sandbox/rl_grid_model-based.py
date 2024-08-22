@@ -1,5 +1,4 @@
 import numpy as np
-import random
 from collections import defaultdict
 
 class GridWorldEnv:
@@ -25,11 +24,11 @@ class GridWorldEnv:
             col -= 1
 
         self.state = (row, col)
-        reward = 1 if self.state == self.goal else 0
+        reward = 10 if self.state == self.goal else -1  # Changed reward structure
         done = self.state == self.goal
         return self.state, reward, done
 
-class ModelBasedAgent:
+class ImprovedModelBasedAgent:
     def __init__(self, env):
         self.env = env
         self.model = defaultdict(lambda: defaultdict(lambda: {'next_state': None, 'reward': 0, 'count': 0}))
@@ -39,66 +38,75 @@ class ModelBasedAgent:
 
     def update_model(self, state, action, next_state, reward):
         self.model[state][action]['next_state'] = next_state
-        self.model[state][action]['reward'] += reward
+        self.model[state][action]['reward'] = reward  # Direct assignment instead of accumulation
         self.model[state][action]['count'] += 1
 
-    def plan(self, iterations=50):
+    def value_iteration(self, iterations=100):
         for _ in range(iterations):
-            state = random.choice(list(self.model.keys()))
-            action = random.choice(list(self.model[state].keys()))
-            next_state = self.model[state][action]['next_state']
-            if self.model[state][action]['reward'] != 0:
-                avg_reward = self.model[state][action]['reward'] / self.model[state][action]['count']
-            else:
-                avg_reward = 0
-            
-            if next_state is not None:
-                self.value_table[state] = max(self.value_table[state],
-                                              avg_reward + self.gamma * self.value_table[next_state])
+            delta = 0
+            for state in self.model:
+                if state == self.env.goal:
+                    continue
+                old_value = self.value_table[state]
+                self.value_table[state] = max(
+                    [self.model[state][action]['reward'] + 
+                     self.gamma * self.value_table[self.model[state][action]['next_state']]
+                     for action in self.model[state] if self.model[state][action]['next_state'] is not None],
+                    default=0
+                )
+                delta = max(delta, abs(old_value - self.value_table[state]))
+            if delta < 1e-6:
+                break
 
-    def choose_action(self, state):
-        if random.random() < self.epsilon:
-            return random.choice(self.env.actions)
+    def choose_action(self, state, explore=True):
+        if explore and np.random.random() < self.epsilon:
+            return np.random.choice(self.env.actions)
         else:
             return max(self.env.actions,
-                       key=lambda a: self.model[state][a]['reward'] / self.model[state][a]['count']
-                                     + self.gamma * self.value_table[self.model[state][a]['next_state']]
-                       if self.model[state][a]['count'] > 0 and self.model[state][a]['next_state'] is not None
-                       else 0)
+                       key=lambda a: self.model[state][a]['reward'] + 
+                                     self.gamma * self.value_table[self.model[state][a]['next_state']]
+                       if self.model[state][a]['next_state'] is not None else -np.inf)
 
 def train(env, agent, episodes=1000):
     for episode in range(episodes):
         state = env.reset()
         done = False
-        total_reward = 0
 
         while not done:
             action = agent.choose_action(state)
             next_state, reward, done = env.step(action)
             agent.update_model(state, action, next_state, reward)
             state = next_state
-            total_reward += reward
 
-        agent.plan()  # Perform planning after each episode
+        agent.value_iteration()  # Perform value iteration after each episode
 
         if episode % 100 == 0:
-            print(f"Episode {episode}, Total Reward: {total_reward}")
+            print(f"Episode {episode} completed")
 
     print("Training completed.")
 
-# Run the model-based RL
+# Run the improved model-based RL
 env = GridWorldEnv()
-agent = ModelBasedAgent(env)
+agent = ImprovedModelBasedAgent(env)
 train(env, agent)
 
 # Test the trained agent
 state = env.reset()
 done = False
 path = [state]
+total_reward = 0
 
 while not done:
-    action = agent.choose_action(state)
-    state, _, done = env.step(action)
+    action = agent.choose_action(state, explore=False)
+    state, reward, done = env.step(action)
     path.append(state)
+    total_reward += reward
 
 print("Optimal path found:", path)
+print("Total reward:", total_reward)
+
+# Print the value table
+for i in range(env.size):
+    for j in range(env.size):
+        print(f"{agent.value_table[(i, j)]:.2f}", end="\t")
+    print()
