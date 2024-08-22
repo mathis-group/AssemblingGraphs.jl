@@ -58,7 +58,7 @@ for _ in range(episodes):
 
 # Function to find the optimal path
 def get_optimal_path():
-    state = (2, 3)
+    state = (2, 3)#(2, 3)
     path = [state]
     while state != (0, 3):
         action = actions[np.argmax(q_table[state])]
@@ -68,4 +68,5 @@ def get_optimal_path():
 
 # Print the optimal path
 print("Optimal path:", get_optimal_path())
-print(q_table)
+# print(q_table)
+print(np.transpose(q_table,(2,0,1)))
