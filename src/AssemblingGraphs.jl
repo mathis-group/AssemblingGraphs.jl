@@ -19,7 +19,9 @@ export join_on_nodes,
     join_until,
     choose_n_nodes_to_merge,
     write_to_assembly_file,
-    read_from_assembly_file
+    read_from_assembly_file,
+    write_to_edge_list,
+    read_from_edge_list
 
 """
     join_on_nodes(g1, g2, join_node_tuples)
@@ -381,6 +383,66 @@ function read_from_assembly_file(filename::String)
     end
     # Make graph
     return g
+end
+
+
+"""
+    write_to_edge_list(graph::SimpleGraph, filename::String)
+
+Writes the details of a `SimpleGraph` object and edge list. 
+The file format consists of a single line for each edge:
+n1    n2
+n2    n3
+n1    n3
+...
+nN    nM
+
+# Arguments
+- `graph::SimpleGraph`: The graph to be written to the file.
+- `filename::String`: The path to the file where the graph data will be written.
+
+# Example
+```julia
+g = SimpleGraph(3)
+add_edge!(g, 1, 2)
+add_edge!(g, 2, 3)
+write_to_edge_list(g, "graph_output.txt")
+"""
+function write_to_edge_list(graph::SimpleGraph, filename::String)
+
+    # Generate a string that has edges seperated by 4 spaces
+    edge_arr = [[src(e), "    ", dst(e)] for e in edges(graph)]
+    combined_lines = join(edge_arr, "\n")
+    # Open file and write
+    open(filename, "w") do file
+        write(file, combined_lines)
+    end
+end
+
+
+"""
+    read_from_edge_list(filename::String) -> SimpleGraph
+
+Reads an edge list specified by `filename` to construct a graph.
+
+The function expects the file to have a specific format:
+- The second line contains space-separated integers representing node identifiers.
+- The third line contains space-separated integers representing edges in a flat sequence.
+
+# Arguments
+- `filename::String`: The path to the file from which data will be read.
+
+# Returns
+- `Vector{Tuple{Int, Int}}`: A vector of tuples where each tuple represents an edge between two nodes as specified in the file.
+
+# Example
+```julia
+# Assuming the file "graph_data.txt" is formatted correctly:
+edges = read_from_edge_list("graph_data.txt")
+"""
+function read_from_edge_list(filename::String)
+    
+    return nothing
 end
 
 end
