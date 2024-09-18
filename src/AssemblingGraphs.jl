@@ -412,8 +412,8 @@ function write_to_edge_list(graph::SimpleGraph, filename::String)
 
     # Generate a string that has edges seperated by 4 spaces
     edge_arr = [[convert(string, src(e)), "    ", convert(string, src(e))] for e in edges(graph)]
-    edges = vcat(edge_arr...)
-    combined_lines = join(edges, "\n")
+    these_edges = vcat(edge_arr...)
+    combined_lines = join(these_edges, "\n")
     # Open file and write
     open(filename, "w") do file
         write(file, combined_lines)
