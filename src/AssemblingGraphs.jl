@@ -409,11 +409,9 @@ add_edge!(g, 2, 3)
 write_to_edge_list(g, "graph_output.txt")
 """
 function write_to_edge_list(graph::SimpleGraph, filename::String)
-
     # Generate a string that has edges seperated by 4 spaces
-    edge_arr = [[convert(string, src(e)), "    ", convert(string, src(e))] for e in edges(graph)]
-    these_edges = vcat(edge_arr...)
-    combined_lines = join(these_edges, "\n")
+    edge_arr = [join([string(dst(e)), "    ", string(src(e))]) for e in edges(graph)]
+    combined_lines = join(edge_arr, "\n")
     # Open file and write
     open(filename, "w") do file
         write(file, combined_lines)
@@ -442,8 +440,23 @@ The function expects the file to have a specific format:
 edges = read_from_edge_list("graph_data.txt")
 """
 function read_from_edge_list(filename::String)
-    
-    return nothing
+    # Read the edges
+    line_arr = readlines(filename)
+    # Edge the sources and destinations
+    src_dst_strs = split.(line_arr)
+    # Convert to integers
+    src_dst_ints = [parse.(Int, sd) for sd in src_dst_strs]
+    # Get the total number of integers
+    all_ints = vcat(src_dst_ints...)
+    n = maximum(all_ints)
+    # Make the graph
+    g = SimpleGraph()
+    add_vertices!(g, n)
+    # add the edges
+    for sd in src_dst_ints
+        add_edge!(g, sd[2], sd[1])
+    end
+    return g
 end
 
 end
