@@ -19,7 +19,9 @@ export join_on_nodes,
     join_until,
     choose_n_nodes_to_merge,
     write_to_assembly_file,
-    read_from_assembly_file
+    read_from_assembly_file,
+    write_to_edge_list,
+    read_from_edge_list
 
 """
     join_on_nodes(g1, g2, join_node_tuples)
@@ -380,6 +382,80 @@ function read_from_assembly_file(filename::String)
         add_edge!(g, node_dict[e[1]], node_dict[e[2]])
     end
     # Make graph
+    return g
+end
+
+
+"""
+    write_to_edge_list(graph::SimpleGraph, filename::String)
+
+Writes the details of a `SimpleGraph` object and edge list. 
+The file format consists of a single line for each edge:
+n1    n2
+n2    n3
+n1    n3
+...
+nN    nM
+
+# Arguments
+- `graph::SimpleGraph`: The graph to be written to the file.
+- `filename::String`: The path to the file where the graph data will be written.
+
+# Example
+```julia
+g = SimpleGraph(3)
+add_edge!(g, 1, 2)
+add_edge!(g, 2, 3)
+write_to_edge_list(g, "graph_output.txt")
+"""
+function write_to_edge_list(graph::SimpleGraph, filename::String)
+    # Generate a string that has edges seperated by 4 spaces
+    edge_arr = [join([string(dst(e)), "    ", string(src(e))]) for e in edges(graph)]
+    combined_lines = join(edge_arr, "\n")
+    # Open file and write
+    open(filename, "w") do file
+        write(file, combined_lines)
+    end
+end
+
+
+"""
+    read_from_edge_list(filename::String) -> SimpleGraph
+
+Reads an edge list specified by `filename` to construct a graph.
+
+The function expects the file to have a specific format:
+- The second line contains space-separated integers representing node identifiers.
+- The third line contains space-separated integers representing edges in a flat sequence.
+
+# Arguments
+- `filename::String`: The path to the file from which data will be read.
+
+# Returns
+- `Vector{Tuple{Int, Int}}`: A vector of tuples where each tuple represents an edge between two nodes as specified in the file.
+
+# Example
+```julia
+# Assuming the file "graph_data.txt" is formatted correctly:
+edges = read_from_edge_list("graph_data.txt")
+"""
+function read_from_edge_list(filename::String)
+    # Read the edges
+    line_arr = readlines(filename)
+    # Edge the sources and destinations
+    src_dst_strs = split.(line_arr)
+    # Convert to integers
+    src_dst_ints = [parse.(Int, sd) for sd in src_dst_strs]
+    # Get the total number of integers
+    all_ints = vcat(src_dst_ints...)
+    n = maximum(all_ints)
+    # Make the graph
+    g = SimpleGraph()
+    add_vertices!(g, n)
+    # add the edges
+    for sd in src_dst_ints
+        add_edge!(g, sd[2], sd[1])
+    end
     return g
 end
 
