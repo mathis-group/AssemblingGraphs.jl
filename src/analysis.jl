@@ -2,6 +2,7 @@ using Random
 using Graphs
 using StatsBase
 using DrWatson
+using Distributed
 
 @kwdef mutable struct JoinedGraphs
     id::Integer
@@ -63,9 +64,18 @@ function join_iteratively_sweep(;
     
     parameters = @dict gs n_nodes_to_merge max_nodes join_by iterations rng_seed
     @show parameters
-    results = JoinedGraphs[]
-    for (id, myrun) in enumerate(dict_list(parameters))
-
+    dict_list_params = dict_list(parameters)
+    
+    results = pmap(1:length(dict_list_params)) do id
+        myrun = dict_list_params[id]
+        
+        run_time = nothing
+        gs_joined = Vector{SimpleGraph{Int}}()
+        gs_largest_by_iteration = Vector{SimpleGraph{Int}}()
+        parents_by_iteration = Vector{Tuple{SimpleGraph{Int}, SimpleGraph{Int}}}()
+        n_edges_lost_by_iteration = Vector{Int}()
+        n_nodes_to_merge_by_iteration = Vector{Int}()
+        
         if time_sweep
             run_time = @elapsed join_iteratively_data_collection(
                         myrun[:gs],
@@ -82,10 +92,9 @@ function join_iteratively_sweep(;
                         join_by=myrun[:join_by],
                         iterations=myrun[:iterations],
                         rng=MersenneTwister(myrun[:rng_seed]))
-            run_time = nothing
         end
 
-        push!(results, JoinedGraphs(
+        return JoinedGraphs(
             id = id,
             gs = myrun[:gs], 
             n_nodes_to_merge = myrun[:n_nodes_to_merge], 
@@ -99,10 +108,10 @@ function join_iteratively_sweep(;
             n_edges_lost_by_iteration = n_edges_lost_by_iteration,
             n_nodes_to_merge_by_iteration = n_nodes_to_merge_by_iteration,
             run_time = run_time
-            )
         )
     end
-    results
+    
+    return results
 end
 
 function calculate_common_measures(
@@ -218,4 +227,5 @@ end
 #     else
 #         return label
 #     end
+
 # end
