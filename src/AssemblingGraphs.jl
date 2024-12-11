@@ -125,7 +125,7 @@ function pick_two_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.def
     g1, g2
 end
 
-function pick_two_graphs_with_minimum_combined_size(gs, min_nv_after_merge; rng::AbstractRNG=Random.default_rng()))
+function pick_two_graphs_with_minimum_combined_size(gs, min_nv_after_merge; rng::AbstractRNG=Random.default_rng())
     g1 = sample(rng, largest_graphs(gs), 1)[1]
     nv1 = nv(g1)
     max_nv_after_merge = (nv1*2)-1
@@ -140,7 +140,9 @@ function pick_two_graphs_with_minimum_combined_size(gs, min_nv_after_merge; rng:
         g2 = sample(rng, graphs_with_nv_get(gs, min_nv2))
     else # min_nv_after_merge > max_nv_after_merge
         throw(DomainError(min_nv_after_merge, "min_nv_after_merge must be ≤ nv(largest)*2 - 1 (currently $max_nv_after_merge)"))
+    end
     g1, g2
+end
 
 """
     choose_n_nodes_to_merge_range(g1, g2, max_nodes::Integer)
