@@ -203,12 +203,29 @@ If max_nodes==`nothing`, the range will be from 1 to the minimum number of nodes
 """
 choose_n_nodes_to_merge_range(g1, g2, max_nodes::Nothing) = 1:minimum([nv(g1), nv(g2)])
 
+## Combine these into a single function
+function choose_n_nodes_to_merge_range_new(g1, g2; merged_min=maximum([nv(g1), nv(g2)]), merged_max=(nv(g1) + nv(g2) - 1))
+
+    max_m = nv1 + nv2 - merged_min
+    min_m = maximum([1, nv2 + nv1 - merged_max])
+
+    if merged_max < maximum([nv1, nv2]) 
+        throw(DomainError(merged_max, "Merged graph can't have less nodes than maximum([nv1, nv2])"))
+    elseif max_m <= 0
+        throw(DomainError(merged_min, "Merged graph can't have more nodes than nv1+nv2-1"))
+    end
+    min_m:max_m
+
+end
+
+
+
 """
     join_on_random_graphs(
         gs; 
         join_by=:random, 
         rng::AbstractRNG=Random.default_rng(),
-        max_nodes::Union{Integer,Nothing}=nothing, 
+        max_nodes_after_merge::Union{Integer,Nothing}=nothing, 
         n_nodes_to_merge::Union{Integer,Nothing}=nothing
         )
 
@@ -218,32 +235,32 @@ Join two random graphs from the given collection of graphs.
 - `gs`: A collection of graphs.
 - `join_by`: The method used to select the graphs to join.  Valid inputs are :largest and :random.
 - `rng`: The random number generator to use. Default is `Random.default_rng()`.
-- `max_nodes`: The maximum number of nodes allowed in the merged graph. Default is `nothing`, implying no constraints (random).
+- `max_nodes_after_merge`: The maximum number of nodes allowed in the merged graph. Default is `nothing`, implying no constraints (random).
 - `n_nodes_to_merge`: The number of nodes to merge from the two selected graphs. Default is `nothing` (random).
 
 # Returns
 The merged graph.
 
 # Throws
-- `DomainError`: If both `max_nodes` and `n_nodes_to_merge` are specified.
+- `DomainError`: If both `max_nodes_after_merge` and `n_nodes_to_merge` are specified.
 """
 function join_on_random_graphs(
     gs; 
     join_by=:random, 
     rng::AbstractRNG=Random.default_rng(),
-    max_nodes::Union{Integer,Nothing}=nothing, 
+    max_nodes_after_merge::Union{Integer,Nothing}=nothing, 
     n_nodes_to_merge::Union{Integer,Nothing}=nothing
     )
-    # Validate max_nodes and n_nodes_to_merge
-    if !isnothing(max_nodes) && !isnothing(n_nodes_to_merge)
-        throw(DomainError(max_nodes, "max_nodes and n_nodes_to_merge cannot both be specified"))
+    # Validate max_nodes_after_merge and n_nodes_to_merge
+    if !isnothing(max_nodes_after_merge) && !isnothing(n_nodes_to_merge)
+        throw(DomainError(max_nodes_after_merge, "max_nodes_after_merge and n_nodes_to_merge cannot both be specified"))
     end
     # Pick graphs
     g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
     @show g1, g2
     # Decide the number of nodes to merge
     if isnothing(n_nodes_to_merge)
-        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, max_nodes))
+        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, max_nodes_after_merge))
         @show n_nodes_to_merge
     end
 
@@ -325,7 +342,7 @@ end
 """
     join_until(
         gs, 
-        max_nodes; 
+        max_nodes_after_merge; 
         join_by = :random, 
         rng::AbstractRNG = Random.default_rng()
         )
@@ -334,19 +351,19 @@ Join graphs by randomly merging nodes until a desired size is reached.
 
 # Arguments
 - `gs`: A vector of graphs to be joined.
-- `max_nodes`: An Integer representing the maximum number of nodes in the final graph
+- `max_nodes_after_merge`: An Integer representing the maximum number of nodes in the final graph
 - `join_by`: One of `:random`, `:largest`, or `:weighted`
 - `rng`: The random number generator to use. Default is `Random.default_rng()`.
 
 # Returns
 An array of graphs after performing the iterative joining.
 """
-function join_until(gs, max_nodes::Integer=100; join_by=:random, rng::AbstractRNG=Random.default_rng())
+function join_until(gs, max_nodes_after_merge::Integer=100; join_by=:random, rng::AbstractRNG=Random.default_rng())
     gs_joined = deepcopy(gs)
     current_max_nodes = maximum(nv.(gs))
 
-    while current_max_nodes < max_nodes
-        push!(gs_joined, join_on_random_graphs(gs_joined, join_by=join_by, max_nodes=max_nodes, rng=rng))
+    while current_max_nodes < max_nodes_after_merge
+        push!(gs_joined, join_on_random_graphs(gs_joined, join_by=join_by, max_nodes_after_merge=max_nodes_after_merge, rng=rng))
         current_max_nodes = maximum(nv.(gs_joined))
     end
     gs_joined
