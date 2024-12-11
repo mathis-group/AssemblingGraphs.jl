@@ -85,6 +85,7 @@ function join_on_random_nodes(g1, g2; n_nodes_to_merge=1, rng::AbstractRNG=Rando
     g2_join_nodes = sample(rng, 1:nv(g2), n_nodes_to_merge, replace=false)
 
     join_node_tuples = [(g1_join_nodes[j], g2_join_nodes[j]) for j in 1:n_nodes_to_merge]
+    @show join_node_tuples
 
     join_on_nodes(g1, g2, join_node_tuples)
 
@@ -93,6 +94,11 @@ end
     Return a copy of gs with only the largest graphs (by number of nodes)
 """
 largest_graphs(gs) = filter(x -> nv(x) == maximum(map(nv, gs)), gs)
+
+"""
+    Return a copy of gs with only graphs with nv ≥ min_nv
+"""
+graphs_with_nv_get(gs, min_nv) = filter(x -> nv(x) > min_nv, gs)
 
 """
     pick_two_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.default_rng())
@@ -118,6 +124,35 @@ function pick_two_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.def
     end
     g1, g2
 end
+
+function pick_two_graphs_with_minimum_combined_size(gs, min_nv_after_merge; rng::AbstractRNG=Random.default_rng()))
+    g1 = sample(rng, largest_graphs(gs), 1)[1]
+    nv1 = nv(g1)
+    max_nv_after_merge = (nv1*2)-1
+    # min_nv_g2 = min_nv_after_merge - nv(g1) + 1
+    if min_nv_after_merge < nv1
+        throw(DomainError(min_nv_after_merge, "min_nv_after_merge must be ≥ nv(largest) (currently $nv1)"))
+    elseif min_nv_after_merge == nv1
+        # graph choice unconstrained, and n_nodes_to_merge unconstrained
+        g2 = sample(rng, gs)
+    elseif (min_nv_after_merge > nv1) & (min_nv_after_merge <= max_nv_after_merge)
+        min_nv2 = min_nv_after_merge - nv(g1) + 1
+        g2 = sample(rng, graphs_with_nv_get(gs, min_nv2))
+    else # min_nv_after_merge > max_nv_after_merge
+        throw(DomainError(min_nv_after_merge, "min_nv_after_merge must be ≤ nv(largest)*2 - 1 (currently $max_nv_after_merge)"))
+    
+    
+    
+        if min_nv_g2 <= 1 # if min_nv_after_merge <= nv(g1)
+        # graph choice unconstrained, and n_nodes_to_merge unconstrained
+    elseif min_nv_g2 <= 2
+        # graph choice unconstrained, but n_nodes_to_merge must be < nv(smallest)
+        # ie can merge all nodes except 1
+    elseif min_nv_g2 > nv(g1)
+        # no graph fits the constraints
+        throw(DomainError(min_nv_after_merge, "min_nv_after_merge must be ≤ nv(largest)*2 - 1"))
+        throw(DomainError(min_nv_after_merge, "min_nv_after_merge must be ≥ nv(largest) + 1"))
+
 
 """
     choose_n_nodes_to_merge_range(g1, g2, max_nodes::Integer)
@@ -180,14 +215,24 @@ function join_on_random_graphs(
     end
     # Pick graphs
     g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
+    @show g1, g2
     # Decide the number of nodes to merge
     if isnothing(n_nodes_to_merge)
         n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, max_nodes))
+        @show n_nodes_to_merge
     end
 
     join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
 
 end
+
+function join_on_random_constrained(
+    gs; 
+    join_by=:largest, 
+    rng::AbstractRNG=Random.default_rng(),
+    min_nodes::Union{Integer,Nothing}=nothing  # minimum number of nodes to contain in merged graph
+    )
+
 
 """
     join_iteratively(
@@ -223,6 +268,8 @@ function join_iteratively(
     gs_joined = deepcopy(gs)
 
     for i in 1:iterations
+        @show i
+        @show gs_joined
         join_node_arg = choose_n_nodes_to_merge(n_nodes_to_merge, rng=rng)
         push!(gs_joined, join_on_random_graphs(gs_joined, join_by=join_by, n_nodes_to_merge=join_node_arg, rng=rng))
     end
