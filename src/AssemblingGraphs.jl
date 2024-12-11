@@ -13,6 +13,7 @@ export join_on_nodes,
     join_on_random_nodes,
     largest_graphs,
     pick_two_random_graphs,
+    pick_two_graphs_with_minimum_combined_size,
     choose_n_nodes_to_merge_range,
     join_on_random_graphs,
     join_iteratively,
@@ -98,7 +99,7 @@ largest_graphs(gs) = filter(x -> nv(x) == maximum(map(nv, gs)), gs)
 """
     Return a copy of gs with only graphs with nv ≥ min_nv
 """
-graphs_with_nv_get(gs, min_nv) = filter(x -> nv(x) > min_nv, gs)
+graphs_with_nv_get(gs, min_nv) = filter(x -> nv(x) >= min_nv, gs)
 
 """
     pick_two_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.default_rng())
@@ -128,15 +129,17 @@ end
 function pick_two_graphs_with_minimum_combined_size(gs, min_nv_after_merge; rng::AbstractRNG=Random.default_rng())
     g1 = sample(rng, largest_graphs(gs), 1)[1]
     nv1 = nv(g1)
-    max_nv_after_merge = (nv1*2)-1
-    # min_nv_g2 = min_nv_after_merge - nv(g1) + 1
+    max_nv_after_merge = (nv1*2)-1 # maximum graph size after merge happens if you pick two largest graphs, and then merge on only 1 node
     if min_nv_after_merge < nv1
+        # merged graph must be at least as big as largest
         throw(DomainError(min_nv_after_merge, "min_nv_after_merge must be ≥ nv(largest) (currently $nv1)"))
     elseif min_nv_after_merge == nv1
         # graph choice unconstrained, and n_nodes_to_merge unconstrained
+        # technically this doesn't have to be a separate elseif, but it's more explicit
         g2 = sample(rng, gs)
     elseif (min_nv_after_merge > nv1) & (min_nv_after_merge <= max_nv_after_merge)
-        min_nv2 = min_nv_after_merge - nv(g1) + 1
+        # merged graph is strictly larger than largest, and doesn't exceed maximum possible size from merging two largest graphs
+        min_nv2 = min_nv_after_merge - nv(g1) + 1 
         g2 = sample(rng, graphs_with_nv_get(gs, min_nv2))
     else # min_nv_after_merge > max_nv_after_merge
         throw(DomainError(min_nv_after_merge, "min_nv_after_merge must be ≤ nv(largest)*2 - 1 (currently $max_nv_after_merge)"))
