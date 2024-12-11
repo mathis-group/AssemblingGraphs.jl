@@ -155,7 +155,7 @@ Returns a range of possible number of nodes to merge when combining two graphs `
 # Arguments
 - `g1`: The first graph.
 - `g2`: The second graph.
-- `max_nodes::Integer`: The maximum number of nodes desired after merging graphs
+- `max_nodes::Integer`: The maximum number of nodes desired after merging graphs. Does not throw error if max_nodes is larger than nv1+nv2-1 (largest possible graph after merge).
 
 # Returns
 A range of possible number of nodes to merge.
@@ -163,7 +163,8 @@ A range of possible number of nodes to merge.
 function choose_n_nodes_to_merge_range(g1, g2, max_nodes::Integer)
     nv1, nv2 = nv(g1), nv(g2)
     max_m = minimum([nv1, nv2])
-    max_nodes <= 0 ? throw(DomainError(max_nodes, "Can't join on 0 nodes")) : (min_m = maximum([1, nv2 + nv1 - max_nodes]))
+    # Does not throw error if max_nodes is larger than what is possible after merging graphs
+    max_nodes < maximum([nv1, nv2]) ? throw(DomainError(max_nodes, "Merged graph can't have less nodes than maximum([nv1, nv2])")) : (min_m = maximum([1, nv2 + nv1 - max_nodes]))
     min_m:max_m
 end
 """
