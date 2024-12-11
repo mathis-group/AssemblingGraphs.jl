@@ -148,60 +148,60 @@ function pick_two_graphs_with_minimum_combined_size(gs, min_nv_after_merge; rng:
     g1, g2
 end
 
-"""
-    choose_n_nodes_to_merge_range(g1, g2, max_nodes_after_merge::Integer)
+# """
+#     choose_n_nodes_to_merge_range(g1, g2, max_nodes_after_merge::Integer)
 
-Returns a range of possible number of nodes to merge when combining two graphs `g1` and `g2`. 
+# Returns a range of possible number of nodes to merge when combining two graphs `g1` and `g2`. 
 
-# Arguments
-- `g1`: The first graph.
-- `g2`: The second graph.
-- `max_nodes_after_merge::Integer`: The maximum number of nodes desired after merging graphs. 
+# # Arguments
+# - `g1`: The first graph.
+# - `g2`: The second graph.
+# - `max_nodes_after_merge::Integer`: The maximum number of nodes desired after merging graphs. 
 
-# Notes
-Does not throw error if max_nodes_after_merge is larger than nv1+nv2-1 (largest possible graph after merge), even if that number is unreachable
+# # Notes
+# Does not throw error if max_nodes_after_merge is larger than nv1+nv2-1 (largest possible graph after merge), even if that number is unreachable
 
-# Returns
-A range of possible number of nodes to merge.
-"""
-function choose_n_nodes_to_merge_range(g1, g2, max_nodes_after_merge::Integer)
-    nv1, nv2 = nv(g1), nv(g2)
-    max_m = minimum([nv1, nv2])
-    # Does not throw error if max_nodes_after_merge is larger than what is possible after merging graphs
-    if max_nodes_after_merge < maximum([nv1, nv2]) 
-        throw(DomainError(max_nodes_after_merge, "Merged graph can't have less nodes than maximum([nv1, nv2])"))
-    else
-        min_m = maximum([1, nv2 + nv1 - max_nodes_after_merge])
-    end
-    min_m:max_m
-end
-"""
-    choose_n_nodes_to_merge_range(g1, g2, min_nodes_after_merge::Integer)
+# # Returns
+# A range of possible number of nodes to merge.
+# """
+# function choose_n_nodes_to_merge_range(g1, g2, max_nodes_after_merge::Integer)
+#     nv1, nv2 = nv(g1), nv(g2)
+#     max_m = minimum([nv1, nv2])
+#     # Does not throw error if max_nodes_after_merge is larger than what is possible after merging graphs
+#     if max_nodes_after_merge < maximum([nv1, nv2]) 
+#         throw(DomainError(max_nodes_after_merge, "Merged graph can't have less nodes than maximum([nv1, nv2])"))
+#     else
+#         min_m = maximum([1, nv2 + nv1 - max_nodes_after_merge])
+#     end
+#     min_m:max_m
+# end
+# """
+#     choose_n_nodes_to_merge_range(g1, g2, min_nodes_after_merge::Integer)
 
-Returns a range of possible number of nodes to merge when combining two graphs `g1` and `g2`. 
+# Returns a range of possible number of nodes to merge when combining two graphs `g1` and `g2`. 
 
-# Arguments
-- `g1`: The first graph.
-- `g2`: The second graph.
-- `min_nodes_after_merge::Integer`: The minimum number of nodes desired after merging graphs. 
+# # Arguments
+# - `g1`: The first graph.
+# - `g2`: The second graph.
+# - `min_nodes_after_merge::Integer`: The minimum number of nodes desired after merging graphs. 
 
-# Notes
-Does not throw error if min_nodes_after_merge is smaller than minimum([nv1, nv2]) (smallest possible graph after merge), even if that number is unreachable
+# # Notes
+# Does not throw error if min_nodes_after_merge is smaller than minimum([nv1, nv2]) (smallest possible graph after merge), even if that number is unreachable
 
-# Returns
-A range of possible number of nodes to merge.
-"""
-function choose_n_nodes_to_merge_range_min(g1, g2, min_nodes_after_merge::Integer)
-    nv1, nv2 = nv(g1), nv(g2)
-    max_m = nv1 + nv2 - min_nodes_after_merge
-    # Does not throw error if min_nodes_after_merge is smaller than what is possible after merging graphs
-    max_m <= 0 && throw(DomainError(min_nodes_after_merge, "Merged graph can't have more nodes than nv1+nv2-1"))
-    1:max_m    
-end
-"""
-If max_nodes==`nothing`, the range will be from 1 to the minimum number of nodes between `g1` and `g2`.
-"""
-choose_n_nodes_to_merge_range(g1, g2, max_nodes::Nothing) = 1:minimum([nv(g1), nv(g2)])
+# # Returns
+# A range of possible number of nodes to merge.
+# """
+# function choose_n_nodes_to_merge_range_min(g1, g2, min_nodes_after_merge::Integer)
+#     nv1, nv2 = nv(g1), nv(g2)
+#     max_m = nv1 + nv2 - min_nodes_after_merge
+#     # Does not throw error if min_nodes_after_merge is smaller than what is possible after merging graphs
+#     max_m <= 0 && throw(DomainError(min_nodes_after_merge, "Merged graph can't have more nodes than nv1+nv2-1"))
+#     1:max_m    
+# end
+# """
+# If max_nodes==`nothing`, the range will be from 1 to the minimum number of nodes between `g1` and `g2`.
+# """
+# choose_n_nodes_to_merge_range(g1, g2, max_nodes::Nothing) = 1:minimum([nv(g1), nv(g2)])
 
 ## Combine these into a single function
 # function choose_n_nodes_to_merge_range_new(g1, g2; merged_min=maximum([nv(g1), nv(g2)]), merged_max=(nv(g1) + nv(g2) - 1))
@@ -245,7 +245,12 @@ julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=11)
 1:4
 julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=15)
 ERROR: DomainError with 15
-
+julia> choose_n_nodes_to_merge_range(path_graph(10),path_graph(5),merged_min=10, merged_max=13)
+2:5
+julia> choose_n_nodes_to_merge_range(path_graph(10),path_graph(5),merged_max=9)
+ERROR: DomainError with 9:
+julia> choose_n_nodes_to_merge_range(path_graph(10),path_graph(5),merged_max=17)
+1:5
 
 ```
 """
@@ -266,8 +271,6 @@ function choose_n_nodes_to_merge_range_new(g1, g2; merged_min=nothing, merged_ma
 
     return min_m:max_m
 end
-
-
 
 """
     join_on_random_graphs(
@@ -309,7 +312,7 @@ function join_on_random_graphs(
     @show g1, g2
     # Decide the number of nodes to merge
     if isnothing(n_nodes_to_merge)
-        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, max_nodes_after_merge))
+        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_max=max_nodes_after_merge))
         @show n_nodes_to_merge
     end
 
@@ -332,16 +335,16 @@ function join_on_random_constrained(
     # Decide the number of nodes to merge
     if merge_style==:unconstrained#isnothing(n_nodes_to_merge)
         # can lead to graph smaller, larger, or same size as target 
-        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, nothing))
+        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2))
     elseif merge_style==:exact
         # graph will be exact size as min_nodes
         n_nodes_to_merge == n_nodes_to_merge_exact
     elseif merge_style==:leq
         # graph will be the same size as the target, or smaller (possible that constraints will prevent smaller)
-        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, n_nodes_to_merge_exact))
+        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_max=n_nodes_to_merge_exact))
     elseif merge_style==:geq
         # graph will be the same size as the target, or larger (possible that constraints will prevent larger)
-        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, n_nodes_to_merge_exact))
+        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_min=n_nodes_to_merge_exact))
     end
 end
 
