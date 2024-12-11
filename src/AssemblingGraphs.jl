@@ -15,7 +15,6 @@ export join_on_nodes,
     pick_two_random_graphs,
     pick_two_graphs_with_minimum_combined_size,
     choose_n_nodes_to_merge_range,
-    choose_n_nodes_to_merge_range_min,
     join_on_random_graphs,
     join_iteratively,
     join_until,
@@ -127,6 +126,42 @@ function pick_two_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.def
     g1, g2
 end
 
+"""
+    pick_two_graphs_with_minimum_combined_size(gs, min_nv_after_merge; rng=Random.default_rng())
+
+Select two graphs from a collection that can be merged to meet a minimum vertex requirement.
+
+# Arguments
+- `gs::Vector{<:AbstractGraph}`: Collection of graphs to sample from
+- `min_nv_after_merge::Int`: Minimum number of vertices required after merging
+- `rng::AbstractRNG=Random.default_rng()`: Random number generator for sampling
+
+# Returns
+- `Tuple{AbstractGraph,AbstractGraph}`: A pair of graphs (g1, g2) where g1 is sampled from the
+  largest graphs and g2 is chosen to satisfy the minimum vertex constraint
+
+# Examples
+```jldoctest
+julia> gs = [path_graph(i) for i in 2:4];
+julia> g1, g2 = pick_two_graphs_with_minimum_combined_size(gs, 4);
+julia> nv(g1) + nv(g2) - 1 ≥ 4  # Verifies minimum size constraint
+true
+
+# Throws error if minimum size exceeds maximum possible
+julia> pick_two_graphs_with_minimum_combined_size(gs, 8)
+ERROR: DomainError(8, "min_nv_after_merge must be ≤ nv(largest)*2 - 1 (currently 7)")
+```
+
+# Implementation Details
+- First graph (g1) is always sampled from the largest graphs in the collection
+- Second graph (g2) is chosen based on the minimum vertex requirement:
+  * If min_nv_after_merge == nv(g1): g2 can be any graph
+  * If min_nv_after_merge > nv(g1): g2 must satisfy size constraints for valid merge
+
+# Throws
+- `DomainError`: If min_nv_after_merge < nv(largest) or > nv(largest)*2 - 1
+- `ArgumentError`: If gs is empty or if no valid g2 exists for the given constraints
+"""
 function pick_two_graphs_with_minimum_combined_size(gs, min_nv_after_merge; rng::AbstractRNG=Random.default_rng())
     g1 = sample(rng, largest_graphs(gs), 1)[1]
     nv1 = nv(g1)
@@ -147,76 +182,6 @@ function pick_two_graphs_with_minimum_combined_size(gs, min_nv_after_merge; rng:
     end
     g1, g2
 end
-
-# """
-#     choose_n_nodes_to_merge_range(g1, g2, max_nodes_after_merge::Integer)
-
-# Returns a range of possible number of nodes to merge when combining two graphs `g1` and `g2`. 
-
-# # Arguments
-# - `g1`: The first graph.
-# - `g2`: The second graph.
-# - `max_nodes_after_merge::Integer`: The maximum number of nodes desired after merging graphs. 
-
-# # Notes
-# Does not throw error if max_nodes_after_merge is larger than nv1+nv2-1 (largest possible graph after merge), even if that number is unreachable
-
-# # Returns
-# A range of possible number of nodes to merge.
-# """
-# function choose_n_nodes_to_merge_range(g1, g2, max_nodes_after_merge::Integer)
-#     nv1, nv2 = nv(g1), nv(g2)
-#     max_m = minimum([nv1, nv2])
-#     # Does not throw error if max_nodes_after_merge is larger than what is possible after merging graphs
-#     if max_nodes_after_merge < maximum([nv1, nv2]) 
-#         throw(DomainError(max_nodes_after_merge, "Merged graph can't have less nodes than maximum([nv1, nv2])"))
-#     else
-#         min_m = maximum([1, nv2 + nv1 - max_nodes_after_merge])
-#     end
-#     min_m:max_m
-# end
-# """
-#     choose_n_nodes_to_merge_range(g1, g2, min_nodes_after_merge::Integer)
-
-# Returns a range of possible number of nodes to merge when combining two graphs `g1` and `g2`. 
-
-# # Arguments
-# - `g1`: The first graph.
-# - `g2`: The second graph.
-# - `min_nodes_after_merge::Integer`: The minimum number of nodes desired after merging graphs. 
-
-# # Notes
-# Does not throw error if min_nodes_after_merge is smaller than minimum([nv1, nv2]) (smallest possible graph after merge), even if that number is unreachable
-
-# # Returns
-# A range of possible number of nodes to merge.
-# """
-# function choose_n_nodes_to_merge_range_min(g1, g2, min_nodes_after_merge::Integer)
-#     nv1, nv2 = nv(g1), nv(g2)
-#     max_m = nv1 + nv2 - min_nodes_after_merge
-#     # Does not throw error if min_nodes_after_merge is smaller than what is possible after merging graphs
-#     max_m <= 0 && throw(DomainError(min_nodes_after_merge, "Merged graph can't have more nodes than nv1+nv2-1"))
-#     1:max_m    
-# end
-# """
-# If max_nodes==`nothing`, the range will be from 1 to the minimum number of nodes between `g1` and `g2`.
-# """
-# choose_n_nodes_to_merge_range(g1, g2, max_nodes::Nothing) = 1:minimum([nv(g1), nv(g2)])
-
-## Combine these into a single function
-# function choose_n_nodes_to_merge_range_new(g1, g2; merged_min=maximum([nv(g1), nv(g2)]), merged_max=(nv(g1) + nv(g2) - 1))
-
-#     max_m = nv1 + nv2 - merged_min
-#     min_m = maximum([1, nv2 + nv1 - merged_max])
-
-#     if merged_max < maximum([nv1, nv2]) 
-#         throw(DomainError(merged_max, "Merged graph can't have less nodes than maximum([nv1, nv2])"))
-#     elseif max_m <= 0
-#         throw(DomainError(merged_min, "Merged graph can't have more nodes than nv1+nv2-1"))
-#     end
-#     min_m:max_m
-
-# end
 
 """
     choose_n_nodes_to_merge_range(g1, g2; merged_min=nothing, merged_max=nothing)
@@ -254,7 +219,7 @@ julia> choose_n_nodes_to_merge_range(path_graph(10),path_graph(5),merged_max=17)
 
 ```
 """
-function choose_n_nodes_to_merge_range_new(g1, g2; merged_min=nothing, merged_max=nothing)
+function choose_n_nodes_to_merge_range(g1, g2; merged_min=nothing, merged_max=nothing)
     nv1, nv2 = nv(g1), nv(g2)
     merged_min = isnothing(merged_min) ? maximum([nv1, nv2]) : merged_min
     merged_max = isnothing(merged_max) ? (nv1 + nv2 - 1) : merged_max
@@ -321,9 +286,42 @@ function join_on_random_graphs(
 end
 
 # always allows for the possibility of generating random graph of same size with the target in the same number of steps
-function join_on_random_constrained(
+"""
+    join_on_random_graphs_with_size_control(
+        gs; 
+        join_by=:largest,
+        rng=Random.default_rng(),
+        merge_style=:unconstrained,
+        min_nodes=nothing
+    )
+
+Merge two randomly selected graphs with controlled size constraints.
+
+# Arguments
+- `gs::Vector{<:AbstractGraph}`: Collection of graphs to sample from
+- `join_by::Symbol=:largest`: Method for selecting initial graph (currently only :largest)
+- `rng::AbstractRNG=Random.default_rng()`: Random number generator
+- `merge_style::Symbol=:unconstrained`: Size control style:
+    * `:unconstrained`: Result can be any valid size
+    * `:exact`: Result will have exactly min_nodes vertices
+    * `:leq`: Result will have ≤ min_nodes vertices
+    * `:geq`: Result will have ≥ min_nodes vertices
+- `min_nodes::Union{Integer,Nothing}=nothing`: Target number of vertices in result
+
+# Returns
+- `AbstractGraph`: Merged graph satisfying size constraints
+
+# Examples
+```jldoctest
+julia> gs = [path_graph(i) for i in 2:4];
+julia> g = merge_random_graphs_with_size_control(gs, min_nodes=4, merge_style=:exact)
+julia> nv(g) == 4
+true
+```
+"""
+function join_on_random_graphs_with_size_control(
     gs; 
-    join_by=:largest, 
+    # join_by=:largest, # will always choose largest as one of the graphs right now
     rng::AbstractRNG=Random.default_rng(),
     merge_style::Symbol=:unconstrained,
     min_nodes::Union{Integer,Nothing}=nothing  # minimum number of nodes to contain in merged graph
@@ -333,19 +331,24 @@ function join_on_random_constrained(
     # Number of nodes to merge for an exact size
     n_nodes_to_merge_exact = nv(g1) + nv(g2) - min_nodes
     # Decide the number of nodes to merge
-    if merge_style==:unconstrained#isnothing(n_nodes_to_merge)
+    if merge_style==:unconstrained
         # can lead to graph smaller, larger, or same size as target 
-        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2))
+        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2))
     elseif merge_style==:exact
         # graph will be exact size as min_nodes
-        n_nodes_to_merge == n_nodes_to_merge_exact
+        n_nodes_to_merge_range = n_nodes_to_merge_exact
     elseif merge_style==:leq
         # graph will be the same size as the target, or smaller (possible that constraints will prevent smaller)
-        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_max=n_nodes_to_merge_exact))
+        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_max=n_nodes_to_merge_exact))
     elseif merge_style==:geq
         # graph will be the same size as the target, or larger (possible that constraints will prevent larger)
-        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_min=n_nodes_to_merge_exact))
+        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_min=n_nodes_to_merge_exact))
     end
+
+    n_nodes_to_merge = choose_n_nodes_to_merge(n_nodes_to_merge_range, rng)
+
+    join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
+
 end
 
 
