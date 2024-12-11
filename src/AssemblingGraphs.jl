@@ -204,18 +204,67 @@ If max_nodes==`nothing`, the range will be from 1 to the minimum number of nodes
 choose_n_nodes_to_merge_range(g1, g2, max_nodes::Nothing) = 1:minimum([nv(g1), nv(g2)])
 
 ## Combine these into a single function
-function choose_n_nodes_to_merge_range_new(g1, g2; merged_min=maximum([nv(g1), nv(g2)]), merged_max=(nv(g1) + nv(g2) - 1))
+# function choose_n_nodes_to_merge_range_new(g1, g2; merged_min=maximum([nv(g1), nv(g2)]), merged_max=(nv(g1) + nv(g2) - 1))
 
-    max_m = nv1 + nv2 - merged_min
+#     max_m = nv1 + nv2 - merged_min
+#     min_m = maximum([1, nv2 + nv1 - merged_max])
+
+#     if merged_max < maximum([nv1, nv2]) 
+#         throw(DomainError(merged_max, "Merged graph can't have less nodes than maximum([nv1, nv2])"))
+#     elseif max_m <= 0
+#         throw(DomainError(merged_min, "Merged graph can't have more nodes than nv1+nv2-1"))
+#     end
+#     min_m:max_m
+
+# end
+
+"""
+    choose_n_nodes_to_merge_range(g1, g2; merged_min=nothing, merged_max=nothing)
+
+Compute valid range of nodes that can be merged between two graphs.
+
+# Arguments
+- `g1::AbstractGraph`: First graph
+- `g2::AbstractGraph`: Second graph
+- `merged_min::Union{Int,Nothing}`: Min nodes in merged graph (default: max(nv(g1), nv(g2)))
+- `merged_max::Union{Int,Nothing}`: Max nodes in merged graph (default: nv(g1) + nv(g2) - 1)
+
+# Returns
+- `UnitRange{Int}`: Range of valid merge counts
+
+# Examples
+```jldoctest
+julia> g1, g2 = path_graph(3), path_graph(2);
+julia> choose_n_nodes_to_merge_range(g1, g2)
+1:4
+
+julia> g1, g2 = path_graph(10), path_graph(9);
+julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=9)
+1:5
+julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=11)
+1:4
+julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=15)
+ERROR: DomainError with 15
+
+
+```
+"""
+function choose_n_nodes_to_merge_range_new(g1, g2; merged_min=nothing, merged_max=nothing)
+    nv1, nv2 = nv(g1), nv(g2)
+    merged_min = isnothing(merged_min) ? maximum([nv1, nv2]) : merged_min
+    merged_max = isnothing(merged_max) ? (nv1 + nv2 - 1) : merged_max
+    max_m = minimum([minimum([nv1, nv2]), nv1 + nv2 - merged_min])
     min_m = maximum([1, nv2 + nv1 - merged_max])
 
-    if merged_max < maximum([nv1, nv2]) 
-        throw(DomainError(merged_max, "Merged graph can't have less nodes than maximum([nv1, nv2])"))
+    if merged_max < maximum([nv1, nv2])
+        throw(DomainError(merged_max, 
+            "Merged graph can't have less nodes than max(nv1, nv2)"))
     elseif max_m <= 0
-        throw(DomainError(merged_min, "Merged graph can't have more nodes than nv1+nv2-1"))
+        throw(DomainError(merged_min, 
+            "Merged graph can't have more nodes than nv1+nv2-1"))
     end
-    min_m:max_m
 
+    return min_m:max_m
 end
 
 
