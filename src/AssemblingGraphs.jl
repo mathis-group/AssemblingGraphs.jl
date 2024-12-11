@@ -155,7 +155,7 @@ Returns a range of possible number of nodes to merge when combining two graphs `
 # Arguments
 - `g1`: The first graph.
 - `g2`: The second graph.
-- `max_nodes::Integer`: The maximum number of nodes to merge. 
+- `max_nodes::Integer`: The maximum number of nodes desired after merging graphs
 
 # Returns
 A range of possible number of nodes to merge.
@@ -219,12 +219,33 @@ function join_on_random_graphs(
 
 end
 
-# function join_on_random_constrained(
-#     gs; 
-#     join_by=:largest, 
-#     rng::AbstractRNG=Random.default_rng(),
-#     min_nodes::Union{Integer,Nothing}=nothing  # minimum number of nodes to contain in merged graph
-#     )
+# always allows for the possibility of generating random graph of same size with the target in the same number of steps
+function join_on_random_constrained(
+    gs; 
+    join_by=:largest, 
+    rng::AbstractRNG=Random.default_rng(),
+    merge_style::Symbol=:unconstrained,
+    min_nodes::Union{Integer,Nothing}=nothing  # minimum number of nodes to contain in merged graph
+    )
+    # Pick graphs
+    g1, g2 = pick_two_graphs_with_minimum_combined_size(gs, min_nodes; rng=rng)
+    # Number of nodes to merge for an exact size
+    n_nodes_to_merge_exact = nv(g1) + nv(g2) - min_nodes
+    # Decide the number of nodes to merge
+    if merge_style==:unconstrained#isnothing(n_nodes_to_merge)
+        # can lead to graph smaller, larger, or same size as target 
+        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, nothing))
+    elseif merge_style==:exact
+        # graph will be exact size as min_nodes
+        n_nodes_to_merge == n_nodes_to_merge_exact
+    elseif merge_style==:leq
+        # graph will be the same size as the target, or smaller (possible that constraints will prevent smaller)
+        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, max_nodes))
+    elseif merge_style==:geq
+        # graph will be the same size as the target, or larger (possible that constraints will prevent larger)
+        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, n_nodes_to_merge_exact))
+    end
+end
 
 
 """
