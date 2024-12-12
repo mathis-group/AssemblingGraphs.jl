@@ -203,7 +203,7 @@ julia> g1, g2 = path_graph(3), path_graph(2);
 julia> choose_n_nodes_to_merge_range(g1, g2)
 1:4
 
-julia> g1, g2 = path_graph(10), path_graph(9);
+julia> g1, g2 = path_graph(10), path_graph(5);
 julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=9)
 1:5
 julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=11)
