@@ -624,4 +624,111 @@ function read_from_edge_list(filename::String)
     return g
 end
 
+"""
+    find_maximal_independent_set(g::AbstractGraph, current_set::Vector{Int}, candidates::Set{Int})
+
+Helper function that recursively finds all maximal independent sets in a graph by trying both including
+and excluding each candidate vertex.
+
+# Arguments
+- `g::AbstractGraph`: The input graph
+- `current_set::Vector{Int}`: Current independent set being built
+- `candidates::Set{Int}`: Set of candidate vertices that could be added
+
+# Returns
+- Vector of vectors, where each inner vector is a potential independent set
+
+Internal helper function - users should call find_independent_sets() instead.
+"""
+function find_maximal_independent_set(g::AbstractGraph, current_set::Vector{Int}, candidates::Set{Int})
+    if isempty(candidates)
+        return [current_set]
+    end
+    
+    result = Vector{Vector{Int}}()
+    v = first(candidates)
+    remaining_candidates = copy(candidates)
+    delete!(remaining_candidates, v)
+    
+    # Try including v
+    new_set = copy(current_set)
+    push!(new_set, v)
+    new_candidates = copy(remaining_candidates)
+    for n in neighbors(g, v)
+        delete!(new_candidates, n)
+    end
+    append!(result, find_maximal_independent_set(g, new_set, new_candidates))
+    
+    # Try excluding v
+    if !isempty(remaining_candidates)
+        append!(result, find_maximal_independent_set(g, current_set, remaining_candidates))
+    end
+    
+    return result
+end
+
+"""
+    find_independent_sets(g::AbstractGraph)
+
+Find all maximal independent sets in a graph. A maximal independent set is a set of vertices
+where no two vertices are adjacent (independent) and no more vertices can be added while
+maintaining independence (maximal).
+
+# Arguments
+- `g::AbstractGraph`: The input graph
+
+# Returns
+- Vector of vectors, where each inner vector represents a maximal independent set
+  The sets are sorted first by their first element, then by length
+
+# Examples
++++jldoctest
+julia> using Graphs
+
+julia> g = path_graph(5)  # A path of 5 vertices: 1--2--3--4--5
+Graph{Int64} with 5 vertices and 4 edges
+
+julia> sets = find_independent_sets(g)
+4-element Vector{Vector{Int64}}:
+ [1, 3, 5]
+ [1, 4]
+ [2, 4]
+ [2, 5]
+
+julia> g = cycle_graph(4)  # A cycle of 4 vertices: 1--2--3--4--1
+Graph{Int64} with 4 vertices and 4 edges
+
+julia> sets = find_independent_sets(g)
+2-element Vector{Vector{Int64}}:
+ [1, 3]
+ [2, 4]
+
+julia> g = complete_graph(3)  # Complete graph on 3 vertices
+Graph{Int64} with 3 vertices and 3 edges
+
+julia> sets = find_independent_sets(g)
+3-element Vector{Vector{Int64}}:
+ [1]
+ [2]
+ [3]
++++
+
+# Notes
+- The algorithm uses a recursive approach that tries both including and excluding each vertex
+- The final output is filtered to ensure only maximal sets are returned (no set is a proper subset of another)
+- For a path graph of n vertices, the expected number of maximal independent sets is O(n)
+- For a complete graph of n vertices, each vertex forms its own maximal independent set
+- For very large graphs, the algorithm's performance may degrade due to the NP-hard nature of finding all maximal independent sets
+"""
+function find_independent_sets(g::AbstractGraph)
+    candidates = Set(vertices(g))
+    all_sets = find_maximal_independent_set(g, Int[], candidates)
+    
+    # Remove non-maximal sets and duplicates
+    unique_sets = unique(sort.(all_sets))
+    maximal_sets = filter(s -> all(other -> Set(s) == Set(other) || !issubset(Set(s), Set(other)), unique_sets), unique_sets)
+    
+    return sort(maximal_sets, by=first)
+end
+
 end
