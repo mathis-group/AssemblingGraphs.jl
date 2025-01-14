@@ -682,7 +682,7 @@ maintaining independence (maximal).
   The sets are sorted first by their first element, then by length
 
 # Examples
-+++jldoctest
+```jldoctest
 julia> using Graphs
 
 julia> g = path_graph(5)  # A path of 5 vertices: 1--2--3--4--5
@@ -711,7 +711,7 @@ julia> sets = find_independent_sets(g)
  [1]
  [2]
  [3]
-+++
+```
 
 # Notes
 - The algorithm uses a recursive approach that tries both including and excluding each vertex
