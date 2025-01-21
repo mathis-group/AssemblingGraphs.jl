@@ -9,20 +9,21 @@ using StatsBase
 using Combinatorics
 
 export join_on_nodes,
-    both_node_pairs_are_neighbors,
     join_on_random_nodes,
     largest_graphs,
     pick_two_random_graphs,
     pick_two_graphs_with_minimum_combined_size,
     choose_n_nodes_to_merge_range,
     join_on_random_graphs,
+    join_on_random_graphs_with_size_control,
     join_iteratively,
     join_until,
     choose_n_nodes_to_merge,
     write_to_assembly_file,
     read_from_assembly_file,
     write_to_edge_list,
-    read_from_edge_list
+    read_from_edge_list,
+    find_independent_sets
 
 """
     join_on_nodes(g1, g2, join_node_tuples)
@@ -86,7 +87,6 @@ function join_on_random_nodes(g1, g2; n_nodes_to_merge=1, rng::AbstractRNG=Rando
     g2_join_nodes = sample(rng, 1:nv(g2), n_nodes_to_merge, replace=false)
 
     join_node_tuples = [(g1_join_nodes[j], g2_join_nodes[j]) for j in 1:n_nodes_to_merge]
-    @show join_node_tuples
 
     join_on_nodes(g1, g2, join_node_tuples)
 
@@ -143,13 +143,15 @@ Select two graphs from a collection that can be merged to meet a minimum vertex 
 # Examples
 ```jldoctest
 julia> gs = [path_graph(i) for i in 2:4];
+
 julia> g1, g2 = pick_two_graphs_with_minimum_combined_size(gs, 4);
+
 julia> nv(g1) + nv(g2) - 1 ≥ 4  # Verifies minimum size constraint
 true
 
-# Throws error if minimum size exceeds maximum possible
-julia> pick_two_graphs_with_minimum_combined_size(gs, 8)
-ERROR: DomainError(8, "min_nv_after_merge must be ≤ nv(largest)*2 - 1 (currently 7)")
+julia> pick_two_graphs_with_minimum_combined_size(gs, 8); # Throws error if minimum size exceeds maximum possible
+ERROR: DomainError with 8:
+min_nv_after_merge must be ≤ nv(largest)*2 - 1 (currently 7)
 ```
 
 # Implementation Details
@@ -200,20 +202,27 @@ Compute valid range of nodes that can be merged between two graphs.
 # Examples
 ```jldoctest
 julia> g1, g2 = path_graph(3), path_graph(2);
+
 julia> choose_n_nodes_to_merge_range(g1, g2)
-1:4
+1:2
 
 julia> g1, g2 = path_graph(10), path_graph(5);
+
 julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=9)
 1:5
+
 julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=11)
 1:4
+
 julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=15)
 ERROR: DomainError with 15
+
 julia> choose_n_nodes_to_merge_range(path_graph(10),path_graph(5),merged_min=10, merged_max=13)
 2:5
+
 julia> choose_n_nodes_to_merge_range(path_graph(10),path_graph(5),merged_max=9)
 ERROR: DomainError with 9:
+
 julia> choose_n_nodes_to_merge_range(path_graph(10),path_graph(5),merged_max=17)
 1:5
 
@@ -314,7 +323,9 @@ Merge two randomly selected graphs with controlled size constraints.
 # Examples
 ```jldoctest
 julia> gs = [path_graph(i) for i in 2:4];
-julia> g = merge_random_graphs_with_size_control(gs, min_nodes=4, merge_style=:exact)
+
+julia> g = join_on_random_graphs_with_size_control(gs, min_nodes=4, merge_style=:exact);
+
 julia> nv(g) == 4
 true
 ```
@@ -345,7 +356,7 @@ function join_on_random_graphs_with_size_control(
         n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_min=n_nodes_to_merge_exact))
     end
 
-    n_nodes_to_merge = choose_n_nodes_to_merge(n_nodes_to_merge_range, rng)
+    n_nodes_to_merge = choose_n_nodes_to_merge(n_nodes_to_merge_range, rng=rng)
 
     join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
 
@@ -683,20 +694,18 @@ maintaining independence (maximal).
 
 # Examples
 ```jldoctest
-julia> using Graphs
-
 julia> g = path_graph(5)  # A path of 5 vertices: 1--2--3--4--5
-Graph{Int64} with 5 vertices and 4 edges
+{5, 4} undirected simple Int64 graph
 
 julia> sets = find_independent_sets(g)
 4-element Vector{Vector{Int64}}:
- [1, 3, 5]
  [1, 4]
  [2, 4]
  [2, 5]
+ [1, 3, 5]
 
 julia> g = cycle_graph(4)  # A cycle of 4 vertices: 1--2--3--4--1
-Graph{Int64} with 4 vertices and 4 edges
+{4, 4} undirected simple Int64 graph
 
 julia> sets = find_independent_sets(g)
 2-element Vector{Vector{Int64}}:
@@ -704,7 +713,7 @@ julia> sets = find_independent_sets(g)
  [2, 4]
 
 julia> g = complete_graph(3)  # Complete graph on 3 vertices
-Graph{Int64} with 3 vertices and 3 edges
+{3, 3} undirected simple Int64 graph
 
 julia> sets = find_independent_sets(g)
 3-element Vector{Vector{Int64}}:
@@ -728,7 +737,7 @@ function find_independent_sets(g::AbstractGraph)
     unique_sets = unique(sort.(all_sets))
     maximal_sets = filter(s -> all(other -> Set(s) == Set(other) || !issubset(Set(s), Set(other)), unique_sets), unique_sets)
     
-    return sort(maximal_sets, by=first)
+    return sort(maximal_sets, by=v -> (length(v), v)) # Sort by each element when length is the same
 end
 
 end
