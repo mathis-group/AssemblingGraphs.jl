@@ -488,6 +488,7 @@ g = SimpleGraph(3)
 add_edge!(g, 1, 2)
 add_edge!(g, 2, 3)
 write_to_assembly_file(g, "graph_output.txt")
+```
 """
 function write_to_assembly_file(graph::SimpleGraph, filename::String)
     # Generate an arbitray name for the graph (first line can be anything)
@@ -532,6 +533,7 @@ The function expects the file to have a specific format:
 ```julia
 # Assuming the file "graph_data.txt" is formatted correctly:
 edges = read_from_assembly_file("graph_data.txt")
+```
 """
 function read_from_assembly_file(filename::String)
     lines = readlines(filename)
@@ -583,6 +585,7 @@ g = SimpleGraph(3)
 add_edge!(g, 1, 2)
 add_edge!(g, 2, 3)
 write_to_edge_list(g, "graph_output.txt")
+```
 """
 function write_to_edge_list(graph::SimpleGraph, filename::String)
     # Generate a string that has edges seperated by 4 spaces
@@ -614,6 +617,7 @@ The function expects the file to have a specific format:
 ```julia
 # Assuming the file "graph_data.txt" is formatted correctly:
 edges = read_from_edge_list("graph_data.txt")
+```
 """
 function read_from_edge_list(filename::String)
     # Read the edges
