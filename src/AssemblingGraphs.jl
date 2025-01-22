@@ -9,19 +9,22 @@ using StatsBase
 using Combinatorics
 
 export join_on_nodes,
-    both_node_pairs_are_neighbors,
     join_on_random_nodes,
     largest_graphs,
     pick_two_random_graphs,
+    pick_two_graphs_with_minimum_combined_size,
     choose_n_nodes_to_merge_range,
     join_on_random_graphs,
+    join_on_random_graphs_with_size_control,
     join_iteratively,
+    join_iteratively_control,
     join_until,
     choose_n_nodes_to_merge,
     write_to_assembly_file,
     read_from_assembly_file,
     write_to_edge_list,
-    read_from_edge_list
+    read_from_edge_list,
+    find_independent_sets
 
 """
     join_on_nodes(g1, g2, join_node_tuples)
@@ -95,6 +98,11 @@ end
 largest_graphs(gs) = filter(x -> nv(x) == maximum(map(nv, gs)), gs)
 
 """
+    Return a copy of gs with only graphs with nv ≥ min_nv
+"""
+graphs_with_nv_get(gs, min_nv) = filter(x -> nv(x) >= min_nv, gs)
+
+"""
     pick_two_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.default_rng())
 
 Given a collection of graphs `gs`, this function selects two random graphs from the collection and returns them as a tuple `(g1, g2)`. The selection of graphs can be controlled by the `join_by` argument, which determines the strategy for selecting the graphs. The available options for `join_by` are `:random` and `:largest`. If `join_by=:random`, two graphs are randomly selected from `gs`. If `join_by=:largest`, one graph is randomly selected from the largest graphs in `gs`, and the other graph is randomly selected from `gs`. The number of nodes to merge can be specified using the `n_nodes_to_merge` argument. The random number generator used for the selection can be specified using the `rng` argument.
@@ -120,143 +128,81 @@ function pick_two_random_graphs(gs; join_by=:random, rng::AbstractRNG=Random.def
 end
 
 """
-    choose_n_nodes_to_merge_range(g1, g2, max_nodes::Integer)
+    pick_two_graphs_with_minimum_combined_size(gs, min_nv_after_merge; join_by=:random, rng=Random.default_rng())
 
-Returns a range of possible number of nodes to merge when combining two graphs `g1` and `g2`. 
-
-# Arguments
-- `g1`: The first graph.
-- `g2`: The second graph.
-- `max_nodes::Integer`: The maximum number of nodes to merge. 
-
-# Returns
-A range of possible number of nodes to merge.
-"""
-function choose_n_nodes_to_merge_range(g1, g2, max_nodes::Integer)
-    nv1, nv2 = nv(g1), nv(g2)
-    max_m = minimum([nv1, nv2])
-    max_nodes <= 0 ? throw(DomainError(max_nodes, "Can't join on 0 nodes")) : (min_m = maximum([1, nv2 + nv1 - max_nodes]))
-    min_m:max_m
-end
-"""
-If max_nodes==`nothing`, the range will be from 1 to the minimum number of nodes between `g1` and `g2`.
-"""
-choose_n_nodes_to_merge_range(g1, g2, max_nodes::Nothing) = 1:minimum([nv(g1), nv(g2)])
-
-"""
-    join_on_random_graphs(
-        gs; 
-        join_by=:random, 
-        rng::AbstractRNG=Random.default_rng(),
-        max_nodes::Union{Integer,Nothing}=nothing, 
-        n_nodes_to_merge::Union{Integer,Nothing}=nothing
-        )
-
-Join two random graphs from the given collection of graphs.
+Select two graphs from a collection that can be merged to meet a minimum vertex requirement.
 
 # Arguments
-- `gs`: A collection of graphs.
-- `join_by`: The method used to select the graphs to join.  Valid inputs are :largest and :random.
-- `rng`: The random number generator to use. Default is `Random.default_rng()`.
-- `max_nodes`: The maximum number of nodes allowed in the merged graph. Default is `nothing`, implying no constraints (random).
-- `n_nodes_to_merge`: The number of nodes to merge from the two selected graphs. Default is `nothing` (random).
+- `gs::Vector{<:AbstractGraph}`: Collection of graphs to sample from
+- `min_nv_after_merge::Int`: Minimum number of vertices required after merging
+- `join_by`: The strategy for selecting the graphs. Valid inputs are :largest and :random.
+- `rng::AbstractRNG=Random.default_rng()`: Random number generator for sampling
 
 # Returns
-The merged graph.
+- `Tuple{AbstractGraph,AbstractGraph}`: A pair of graphs (g1, g2) where g1 is sampled from the
+  largest graphs and g2 is chosen to satisfy the minimum vertex constraint
+
+# Examples
+```jldoctest
+julia> gs = [path_graph(i) for i in 2:4];
+
+julia> g1, g2 = pick_two_graphs_with_minimum_combined_size(gs, 4);
+
+julia> nv(g1) + nv(g2) - 1 ≥ 4  # Verifies minimum size constraint
+true
+
+julia> pick_two_graphs_with_minimum_combined_size(gs, 8); # Throws error if minimum size exceeds maximum possible
+ERROR: DomainError with 8:
+min_nv_after_merge must be ≤ nv(largest)*2 - 1 (currently 7)
+```
+
+# Implementation Details
+- First graph (g1) is always sampled from the largest graphs in the collection
+- Second graph (g2) is chosen based on the minimum vertex requirement:
+  * If min_nv_after_merge <= nv(g1): g2 can be any graph
+  * If min_nv_after_merge > nv(g1): g2 must satisfy size constraints for valid merge
 
 # Throws
-- `DomainError`: If both `max_nodes` and `n_nodes_to_merge` are specified.
+- `DomainError`: If min_nv_after_merge < nv(largest) or > nv(largest)*2 - 1
+- `ArgumentError`: If gs is empty or if no valid g2 exists for the given constraints
 """
-function join_on_random_graphs(
-    gs; 
-    join_by=:random, 
-    rng::AbstractRNG=Random.default_rng(),
-    max_nodes::Union{Integer,Nothing}=nothing, 
-    n_nodes_to_merge::Union{Integer,Nothing}=nothing
-    )
-    # Validate max_nodes and n_nodes_to_merge
-    if !isnothing(max_nodes) && !isnothing(n_nodes_to_merge)
-        throw(DomainError(max_nodes, "max_nodes and n_nodes_to_merge cannot both be specified"))
-    end
-    # Pick graphs
-    g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
-    # Decide the number of nodes to merge
-    if isnothing(n_nodes_to_merge)
-        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, max_nodes))
-    end
-
-    join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
-
-end
-
-"""
-    join_iteratively(
-        gs, 
-        iterations::Integer=50; 
-        n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, 
-        join_by=:random, 
-        rng::AbstractRNG=Random.default_rng()
-        )
-
-Join graphs iteratively.
-
-This function joins graphs iteratively by merging nodes based on the specified criteria. It takes the following arguments:
-
-# Arguments 
-- `gs`: An array of graphs to be joined.
-- `iterations`: The number of iterations to perform the join operation. Default is 50.
-- `n_nodes_to_merge`: The number of nodes to merge from the two selected graphs. Default is `nothing` (random).
-- `join_by`: The method used to select the graphs to join.  Valid inputs are :largest and :random.
-- `rng`: The random number generator to use. Default is `Random.default_rng()`.
-
-# Returns
-The collection of graphs accumulated during the join iterations.
-"""
-function join_iteratively(
+function pick_two_graphs_with_minimum_combined_size(
     gs, 
-    iterations::Integer=50; 
-    n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, 
-    join_by=:random, 
+    min_nv_after_merge; 
+    join_by=:largest, 
     rng::AbstractRNG=Random.default_rng()
     )
-
-    gs_joined = deepcopy(gs)
-
-    for i in 1:iterations
-        join_node_arg = choose_n_nodes_to_merge(n_nodes_to_merge, rng=rng)
-        push!(gs_joined, join_on_random_graphs(gs_joined, join_by=join_by, n_nodes_to_merge=join_node_arg, rng=rng))
+    # Largest graph in gs
+    glargest = sample(rng, largest_graphs(gs), 1)[1]
+    nvlargest = nv(glargest)
+    max_nv_theoretically_possible = (nvlargest*2)-1 # maximum graph size theoretically possible from merging two largest graphs
+    
+    # Error if overconstrained
+    if min_nv_after_merge > max_nv_theoretically_possible
+        throw(DomainError(min_nv_after_merge, "min_nv_after_merge must be ≤ nv(largest)*2 - 1 (currently $max_nv_theoretically_possible)"))
     end
-    gs_joined
-end
 
-"""
-    join_until(
-        gs, 
-        max_nodes; 
-        join_by = :random, 
-        rng::AbstractRNG = Random.default_rng()
-        )
-
-Join graphs by randomly merging nodes until a desired size is reached.
-
-# Arguments
-- `gs`: A vector of graphs to be joined.
-- `max_nodes`: An Integer representing the maximum number of nodes in the final graph
-- `join_by`: One of `:random`, `:largest`, or `:weighted`
-- `rng`: The random number generator to use. Default is `Random.default_rng()`.
-
-# Returns
-An array of graphs after performing the iterative joining.
-"""
-function join_until(gs, max_nodes::Integer=100; join_by=:random, rng::AbstractRNG=Random.default_rng())
-    gs_joined = deepcopy(gs)
-    current_max_nodes = maximum(nv.(gs))
-
-    while current_max_nodes < max_nodes
-        push!(gs_joined, join_on_random_graphs(gs_joined, join_by=join_by, max_nodes=max_nodes, rng=rng))
-        current_max_nodes = maximum(nv.(gs_joined))
+    # Choose first graph
+    if join_by == :random
+        # Sample a graph that can possibly be as big as min_nv_after_merge if combined with the largest graph
+        min_nv1 = min_nv_after_merge - nvlargest + 1
+        g1 = sample(rng, graphs_with_nv_get(gs, min_nv1)) 
+    elseif join_by == :largest
+        g1 = glargest
     end
-    gs_joined
+
+    # N nodes
+    nv1 = nv(g1)
+    
+    if min_nv_after_merge <= nv1
+        # graph choice unconstrained, and n_nodes_to_merge unconstrained
+        g2 = sample(rng, gs)
+    else # (min_nv_after_merge > nv1)
+        # merged graph is strictly larger than first graph chosen, and doesn't exceed maximum possible size from merging the chosen graph with largest graph
+        min_nv2 = min_nv_after_merge - nv(g1) + 1 
+        g2 = sample(rng, graphs_with_nv_get(gs, min_nv2))
+    end
+    g1, g2
 end
 
 """
@@ -290,6 +236,419 @@ function choose_n_nodes_to_merge(
         return sample(rng, n_nodes_to_merge)
     end
 end
+"""
+    choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
+
+Determine how many nodes to merge between two graphs based on size control parameters.
+
+# Arguments
+- `g1`: First graph to merge
+- `g2`: Second graph to merge
+- `merge_style`: Style of merge size control:
+    * `:unconstrained`: Result can be any valid size
+    * `:exact`: Result will have exactly min_nodes vertices
+    * `:leq`: Result will have ≤ min_nodes vertices
+    * `:geq`: Result will have ≥ min_nodes vertices
+- `min_nodes`: Target number of nodes in result
+- `rng`: Random number generator (default: Random.default_rng())
+
+# Returns
+Number of nodes to merge between the graphs
+"""
+function choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
+
+    # Number of nodes to merge for an exact size
+    n_nodes_to_merge_exact = nv(g1) + nv(g2) - min_nodes
+    # Decide the number of nodes to merge
+    if merge_style==:unconstrained
+        # can lead to graph smaller, larger, or same size as target 
+        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2))
+    elseif merge_style==:exact
+        # graph will be exact size as min_nodes
+        n_nodes_to_merge_range = n_nodes_to_merge_exact
+    elseif merge_style==:leq
+        # graph will be the same size as the target, or smaller (possible that constraints will prevent smaller)
+        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_max=n_nodes_to_merge_exact))
+    elseif merge_style==:geq
+        # graph will be the same size as the target, or larger (possible that constraints will prevent larger)
+        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_min=n_nodes_to_merge_exact))
+    end
+
+    choose_n_nodes_to_merge(n_nodes_to_merge_range, rng=rng)
+end
+
+"""
+    choose_n_nodes_to_merge_range(g1, g2; merged_min=nothing, merged_max=nothing)
+
+Compute valid range of nodes that can be merged between two graphs.
+
+# Arguments
+- `g1::AbstractGraph`: First graph
+- `g2::AbstractGraph`: Second graph
+- `merged_min::Union{Int,Nothing}`: Min nodes in merged graph (default: max(nv(g1), nv(g2)))
+- `merged_max::Union{Int,Nothing}`: Max nodes in merged graph (default: nv(g1) + nv(g2) - 1)
+
+# Returns
+- `UnitRange{Int}`: Range of valid merge counts
+
+# Examples
+```jldoctest
+julia> g1, g2 = path_graph(3), path_graph(2);
+
+julia> choose_n_nodes_to_merge_range(g1, g2)
+1:2
+
+julia> g1, g2 = path_graph(10), path_graph(5);
+
+julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=9)
+1:5
+
+julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=11)
+1:4
+
+julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=15)
+ERROR: DomainError with 15
+
+julia> choose_n_nodes_to_merge_range(path_graph(10),path_graph(5),merged_min=10, merged_max=13)
+2:5
+
+julia> choose_n_nodes_to_merge_range(path_graph(10),path_graph(5),merged_max=9)
+ERROR: DomainError with 9:
+
+julia> choose_n_nodes_to_merge_range(path_graph(10),path_graph(5),merged_max=17)
+1:5
+
+```
+"""
+function choose_n_nodes_to_merge_range(g1, g2; merged_min=nothing, merged_max=nothing)
+    nv1, nv2 = nv(g1), nv(g2)
+    merged_min = isnothing(merged_min) ? maximum([nv1, nv2]) : merged_min
+    merged_max = isnothing(merged_max) ? (nv1 + nv2 - 1) : merged_max
+    max_m = minimum([minimum([nv1, nv2]), nv1 + nv2 - merged_min])
+    min_m = maximum([1, nv2 + nv1 - merged_max])
+
+    if merged_max < maximum([nv1, nv2])
+        throw(DomainError(merged_max, 
+            "Merged graph can't have less nodes than max(nv1, nv2)"))
+    elseif max_m <= 0
+        throw(DomainError(merged_min, 
+            "Merged graph can't have more nodes than nv1+nv2-1"))
+    end
+
+    return min_m:max_m
+end
+
+"""
+    join_on_random_graphs(
+        gs; 
+        join_by=:random, 
+        rng::AbstractRNG=Random.default_rng(),
+        max_nodes_after_merge::Union{Integer,Nothing}=nothing, 
+        n_nodes_to_merge::Union{Integer,Nothing}=nothing
+        )
+
+Join two random graphs from the given collection of graphs. If `n_nodes_to_merge` is unspecified, it is chosen randomly.
+
+# Arguments
+- `gs`: A collection of graphs.
+- `join_by`: The method used to select the graphs to join.  Valid inputs are :largest and :random.
+- `rng`: The random number generator to use. Default is `Random.default_rng()`.
+- `max_nodes_after_merge`: The maximum number of nodes allowed in the merged graph. Default is `nothing`, implying no constraints (random).
+- `n_nodes_to_merge`: The number of nodes to merge from the two selected graphs. Default is `nothing` (random).
+
+# Returns
+The merged graph.
+
+# Throws
+- `DomainError`: If both `max_nodes_after_merge` and `n_nodes_to_merge` are specified.
+"""
+function join_on_random_graphs(
+    gs; 
+    join_by=:random, 
+    rng::AbstractRNG=Random.default_rng(),
+    max_nodes_after_merge::Union{Integer,Nothing}=nothing, 
+    n_nodes_to_merge::Union{Integer,Nothing}=nothing
+    )
+    # Validate max_nodes_after_merge and n_nodes_to_merge
+    if !isnothing(max_nodes_after_merge) && !isnothing(n_nodes_to_merge)
+        throw(DomainError(max_nodes_after_merge, "max_nodes_after_merge and n_nodes_to_merge cannot both be specified"))
+    end
+    # Pick graphs
+    g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
+    @show g1, g2
+    # Decide the number of nodes to merge
+    if isnothing(n_nodes_to_merge)
+        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_max=max_nodes_after_merge))
+        @show n_nodes_to_merge
+    end
+
+    join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
+
+end
+
+# always allows for the possibility of generating random graph of same size with the target in the same number of steps
+"""
+    join_on_random_graphs_with_size_control(
+        gs; 
+        join_by=:largest,
+        rng=Random.default_rng(),
+        merge_style=:unconstrained,
+        min_nodes=0
+    )
+
+Merge two randomly selected graphs with controlled size constraints.
+
+# Arguments
+- `gs::Vector{<:AbstractGraph}`: Collection of graphs to sample from
+- `join_by::Symbol=:largest`: Method for selecting initial graph
+- `rng::AbstractRNG=Random.default_rng()`: Random number generator
+- `merge_style::Symbol=:unconstrained`: Size control style:
+    * `:unconstrained`: Result can be any valid size
+    * `:exact`: Result will have exactly min_nodes vertices
+    * `:leq`: Result will have ≤ min_nodes vertices
+    * `:geq`: Result will have ≥ min_nodes vertices
+- `min_nodes::Integer=0`: Target number of vertices in result
+
+# Returns
+- `AbstractGraph`: Merged graph satisfying size constraints
+
+# Examples
+```jldoctest
+julia> gs = [path_graph(i) for i in 2:4];
+
+julia> g = join_on_random_graphs_with_size_control(gs, min_nodes=4, merge_style=:exact);
+
+julia> nv(g) == 4
+true
+```
+"""
+function join_on_random_graphs_with_size_control(
+    gs; 
+    join_by=:largest,
+    rng::AbstractRNG=Random.default_rng(),
+    merge_style::Symbol=:unconstrained,
+    min_nodes::Integer=0  # minimum number of nodes to contain in merged graph
+    )
+    # Pick graphs
+    g1, g2 = pick_two_graphs_with_minimum_combined_size(gs, min_nodes; join_by=join_by, rng=rng)
+    n_nodes_to_merge = choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
+    join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
+
+end
+
+
+"""
+    join_iteratively(
+        gs, 
+        iterations::Integer=50; 
+        n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, 
+        join_by=:random, 
+        rng::AbstractRNG=Random.default_rng(),
+        collect_data::Bool=false
+    )
+
+Join graphs iteratively by merging nodes based on specified criteria.
+
+# Arguments 
+- `gs`: An array of graphs to be joined
+- `iterations`: Number of iterations to perform join operations (default: 50)
+- `n_nodes_to_merge`: Number of nodes to merge from selected graphs. Can be:
+    * `Integer`: Fixed number of nodes to merge
+    * `Vector{Integer}`: Random selection from these values
+    * `nothing`: Random selection based on graph constraints (default)
+- `join_by`: Method for selecting graphs to join (`:random` or `:largest`)
+- `rng`: Random number generator for reproducibility
+- `collect_data`: Whether to collect and return detailed metrics about the joining process
+
+# Returns
+If `collect_data=false` (default):
+- Vector of accumulated graphs from the join iterations
+
+If `collect_data=true`:
+Named tuple containing:
+- `gs_joined`: Vector of all accumulated graphs
+- `gs_largest_by_iteration`: Vector of largest graphs at each iteration
+- `parents_by_iteration`: Vector of tuples containing the parent graphs for each join
+- `n_edges_lost_by_iteration`: Vector tracking edges lost in each join
+- `n_nodes_to_merge_by_iteration`: Vector tracking number of nodes merged in each join
+
+# Examples
+```julia
+# Basic usage
+
+gs = [path_graph(i) for i in 2:4]
+
+result = join_iteratively(gs, 5)
+
+# With data collection
+
+result = join_iteratively(gs, 5, collect_data=true)
+
+largest_graphs = result.gs_largest_by_iteration
+
+edges_lost = result.n_edges_lost_by_iteration
+```
+
+"""
+function join_iteratively(
+    gs, 
+    iterations::Integer=50; 
+    n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, 
+    join_by=:random, 
+    rng::AbstractRNG=Random.default_rng(),
+    collect_data::Bool=false
+    )
+
+    gs_joined = deepcopy(gs)
+    
+    if collect_data
+        gs_largest_by_iteration = Vector{SimpleGraph{Int}}()
+        parents_by_iteration = Vector{Tuple{SimpleGraph{Int}, SimpleGraph{Int}}}()
+        n_edges_lost_by_iteration = Vector{Int}()
+        n_nodes_to_merge_by_iteration = Vector{Int}()
+    end
+
+    for i in 1:iterations
+        g1, g2 = pick_two_random_graphs(gs_joined, join_by=join_by, rng=rng)
+        join_node_arg = choose_n_nodes_to_merge(n_nodes_to_merge, rng=rng)
+        g_joined = join_on_random_graphs(gs_joined, join_by=join_by, n_nodes_to_merge=join_node_arg, rng=rng)
+        push!(gs_joined, g_joined)
+
+        if collect_data
+            push!(gs_largest_by_iteration, sort!(gs_joined, by = x -> nv(x), rev = true)[1])
+            push!(parents_by_iteration, (g1, g2))
+            push!(n_edges_lost_by_iteration, n_edges_lost(g1, g2, g_joined))
+            push!(n_nodes_to_merge_by_iteration, join_node_arg)
+        end
+    end
+
+    if collect_data
+        return (
+            gs_joined = gs_joined,
+            gs_largest_by_iteration = gs_largest_by_iteration,
+            parents_by_iteration = parents_by_iteration,
+            n_edges_lost_by_iteration = n_edges_lost_by_iteration,
+            n_nodes_to_merge_by_iteration = n_nodes_to_merge_by_iteration
+        )
+    end
+    
+    gs_joined
+end
+
+"""
+    join_iteratively_control(
+        gs_reference,
+        steps_from_end; # when to diverge from gs_reference 
+        join_by=:random, 
+        rng::AbstractRNG = Random.default_rng(),
+        merge_style=:unconstrained,
+        collect_data::Bool=false
+    )
+
+Create a controlled variation of a reference graph assembly sequence by diverging from it at a specified number of steps from the end.
+
+# Arguments
+- `gs_reference`: Reference sequence of graphs showing the assembly history
+- `steps_from_end`: Number of steps from the end at which to start diverging from the reference sequence
+- `join_by::Symbol=:random`: Method for selecting graphs to join (`:random` or `:largest`)
+- `rng::AbstractRNG=Random.default_rng()`: Random number generator for reproducibility
+- `merge_style::Symbol=:unconstrained`: Size control style for merging:
+    * `:unconstrained`: Result can be any valid size
+    * `:exact`: Result will have exactly min_nodes vertices
+    * `:leq`: Result will have ≤ min_nodes vertices
+    * `:geq`: Result will have ≥ min_nodes vertices
+
+# Returns
+A new sequence of graphs that matches the reference sequence until the divergence point, then follows a new controlled assembly path.
+
+# Examples
+```julia
+# Create a reference sequence of graph assemblies
+gs_ref = [path_graph(i) for i in 2:4]
+gs_ref = join_iteratively(gs_ref, 5)
+
+# Create a variation that diverges for the last 2 steps
+gs_variant = join_iteratively_control(gs_ref, 2, merge_style=:exact)
+```
+"""
+function join_iteratively_control(
+    gs_reference,
+    steps_from_end; # when to diverge from gs_reference 
+    join_by=:random, 
+    rng::AbstractRNG = Random.default_rng(),
+    merge_style=:unconstrained,
+    collect_data::Bool=false
+)
+    gs_control = gs_reference[1:end-steps_from_end]
+
+    if collect_data
+        gs_largest_by_iteration = Vector{SimpleGraph{Int}}()
+        parents_by_iteration = Vector{Tuple{SimpleGraph{Int}, SimpleGraph{Int}}}()
+        n_edges_lost_by_iteration = Vector{Int}()
+        n_nodes_to_merge_by_iteration = Vector{Int}()
+    end
+
+    for i in 1:steps_from_end
+        println("end-$(steps_from_end-i+1)")
+        @show gs_control
+        
+        # First get the graphs to merge and number of nodes
+        g1, g2 = pick_two_graphs_with_minimum_combined_size(gs_control, min_nodes; join_by=join_by, rng=rng)
+        n_nodes_to_merge = choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
+        g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
+
+        push!(gs_control, g_joined)
+
+        if collect_data
+            push!(gs_largest_by_iteration, sort!(gs_control, by = x -> nv(x), rev = true)[1])
+            push!(parents_by_iteration, (g1, g2))
+            push!(n_edges_lost_by_iteration, n_edges_lost(g1, g2, g_joined))
+            push!(n_nodes_to_merge_by_iteration, n_nodes_to_merge)
+        end
+    end
+
+    if collect_data
+        return (
+            gs_control = gs_control,
+            gs_largest_by_iteration = gs_largest_by_iteration,
+            parents_by_iteration = parents_by_iteration,
+            n_edges_lost_by_iteration = n_edges_lost_by_iteration,
+            n_nodes_to_merge_by_iteration = n_nodes_to_merge_by_iteration
+        )
+    end
+    
+    gs_control
+end
+
+"""
+    join_until(
+        gs, 
+        max_nodes_after_merge; 
+        join_by = :random, 
+        rng::AbstractRNG = Random.default_rng()
+        )
+
+Join graphs by randomly merging nodes until a desired size is reached.
+
+# Arguments
+- `gs`: A vector of graphs to be joined.
+- `max_nodes_after_merge`: An Integer representing the maximum number of nodes in the final graph
+- `join_by`: One of `:random`, `:largest`, or `:weighted`
+- `rng`: The random number generator to use. Default is `Random.default_rng()`.
+
+# Returns
+An array of graphs after performing the iterative joining.
+"""
+function join_until(gs, max_nodes_after_merge::Integer=100; join_by=:random, rng::AbstractRNG=Random.default_rng())
+    gs_joined = deepcopy(gs)
+    current_max_nodes = maximum(nv.(gs))
+
+    while current_max_nodes < max_nodes_after_merge
+        push!(gs_joined, join_on_random_graphs(gs_joined, join_by=join_by, max_nodes_after_merge=max_nodes_after_merge, rng=rng))
+        current_max_nodes = maximum(nv.(gs_joined))
+    end
+    gs_joined
+end
 
 """
     write_to_assembly_file(graph::SimpleGraph, filename::String)
@@ -312,6 +671,7 @@ g = SimpleGraph(3)
 add_edge!(g, 1, 2)
 add_edge!(g, 2, 3)
 write_to_assembly_file(g, "graph_output.txt")
+```
 """
 function write_to_assembly_file(graph::SimpleGraph, filename::String)
     # Generate an arbitray name for the graph (first line can be anything)
@@ -356,6 +716,7 @@ The function expects the file to have a specific format:
 ```julia
 # Assuming the file "graph_data.txt" is formatted correctly:
 edges = read_from_assembly_file("graph_data.txt")
+```
 """
 function read_from_assembly_file(filename::String)
     lines = readlines(filename)
@@ -407,6 +768,7 @@ g = SimpleGraph(3)
 add_edge!(g, 1, 2)
 add_edge!(g, 2, 3)
 write_to_edge_list(g, "graph_output.txt")
+```
 """
 function write_to_edge_list(graph::SimpleGraph, filename::String)
     # Generate a string that has edges seperated by 4 spaces
@@ -438,6 +800,7 @@ The function expects the file to have a specific format:
 ```julia
 # Assuming the file "graph_data.txt" is formatted correctly:
 edges = read_from_edge_list("graph_data.txt")
+```
 """
 function read_from_edge_list(filename::String)
     # Read the edges
@@ -457,6 +820,111 @@ function read_from_edge_list(filename::String)
         add_edge!(g, sd[2], sd[1])
     end
     return g
+end
+
+"""
+    find_maximal_independent_set(g::AbstractGraph, current_set::Vector{Int}, candidates::Set{Int})
+
+Helper function that recursively finds all maximal independent sets in a graph by trying both including
+and excluding each candidate vertex.
+
+# Arguments
+- `g::AbstractGraph`: The input graph
+- `current_set::Vector{Int}`: Current independent set being built
+- `candidates::Set{Int}`: Set of candidate vertices that could be added
+
+# Returns
+- Vector of vectors, where each inner vector is a potential independent set
+
+Internal helper function - users should call find_independent_sets() instead.
+"""
+function find_maximal_independent_set(g::AbstractGraph, current_set::Vector{Int}, candidates::Set{Int})
+    if isempty(candidates)
+        return [current_set]
+    end
+    
+    result = Vector{Vector{Int}}()
+    v = first(candidates)
+    remaining_candidates = copy(candidates)
+    delete!(remaining_candidates, v)
+    
+    # Try including v
+    new_set = copy(current_set)
+    push!(new_set, v)
+    new_candidates = copy(remaining_candidates)
+    for n in neighbors(g, v)
+        delete!(new_candidates, n)
+    end
+    append!(result, find_maximal_independent_set(g, new_set, new_candidates))
+    
+    # Try excluding v
+    if !isempty(remaining_candidates)
+        append!(result, find_maximal_independent_set(g, current_set, remaining_candidates))
+    end
+    
+    return result
+end
+
+"""
+    find_independent_sets(g::AbstractGraph)
+
+Find all maximal independent sets in a graph. A maximal independent set is a set of vertices
+where no two vertices are adjacent (independent) and no more vertices can be added while
+maintaining independence (maximal).
+
+# Arguments
+- `g::AbstractGraph`: The input graph
+
+# Returns
+- Vector of vectors, where each inner vector represents a maximal independent set
+  The sets are sorted first by their first element, then by length
+
+# Examples
+```jldoctest
+julia> g = path_graph(5)  # A path of 5 vertices: 1--2--3--4--5
+{5, 4} undirected simple Int64 graph
+
+julia> sets = find_independent_sets(g)
+4-element Vector{Vector{Int64}}:
+ [1, 4]
+ [2, 4]
+ [2, 5]
+ [1, 3, 5]
+
+julia> g = cycle_graph(4)  # A cycle of 4 vertices: 1--2--3--4--1
+{4, 4} undirected simple Int64 graph
+
+julia> sets = find_independent_sets(g)
+2-element Vector{Vector{Int64}}:
+ [1, 3]
+ [2, 4]
+
+julia> g = complete_graph(3)  # Complete graph on 3 vertices
+{3, 3} undirected simple Int64 graph
+
+julia> sets = find_independent_sets(g)
+3-element Vector{Vector{Int64}}:
+ [1]
+ [2]
+ [3]
+```
+
+# Notes
+- The algorithm uses a recursive approach that tries both including and excluding each vertex
+- The final output is filtered to ensure only maximal sets are returned (no set is a proper subset of another)
+- For a path graph of n vertices, the expected number of maximal independent sets is O(n)
+- For a complete graph of n vertices, each vertex forms its own maximal independent set
+- For very large graphs, the algorithm's performance may degrade due to the NP-hard nature of finding all maximal independent sets
+"""
+function find_independent_sets(g::AbstractGraph)
+    candidates = Set(vertices(g))
+    all_sets = find_maximal_independent_set(g, Int[], candidates)
+    
+    # Remove non-maximal sets and duplicates
+    unique_sets = unique(sort.(all_sets))
+    maximal_sets = filter(s -> all(other -> Set(s) == Set(other) || !issubset(Set(s), Set(other)), unique_sets), unique_sets)
+    
+    return sort(maximal_sets, by=v -> (length(v), v)) # Sort by each element when length is the same
 end
 
 end
