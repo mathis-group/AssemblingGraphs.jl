@@ -205,6 +205,78 @@ function pick_two_graphs_with_minimum_combined_size(
 end
 
 """
+    choose_n_nodes_to_merge(
+        n_nodes_to_merge::Union{Integer,Vector{Integer},Nothing}; 
+        rng::AbstractRNG=Random.default_rng()
+        )
+
+Choose the number of nodes to merge.
+
+# Arguments
+- `n_nodes_to_merge`: The number of nodes to merge. It can be an Integer, a Vector{Integer}, or Nothing.
+- `rng`: The random number generator to use. Defaults to `Random.default_rng()`.
+
+# Returns
+- If `n_nodes_to_merge` is Nothing, returns nothing.
+- If `n_nodes_to_merge` is an Integer, returns the same integer.
+- If `n_nodes_to_merge` is a Vector{Integer}, returns a random sample from the vector.
+
+"""
+function choose_n_nodes_to_merge(
+    n_nodes_to_merge::Union{Integer,Vector{Integer},Nothing}; 
+    rng::AbstractRNG=Random.default_rng()
+    )
+
+    if isnothing(n_nodes_to_merge)
+        return nothing
+    elseif n_nodes_to_merge isa Integer
+        return n_nodes_to_merge
+    elseif n_nodes_to_merge isa Vector{Integer}
+        return sample(rng, n_nodes_to_merge)
+    end
+end
+"""
+    choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
+
+Determine how many nodes to merge between two graphs based on size control parameters.
+
+# Arguments
+- `g1`: First graph to merge
+- `g2`: Second graph to merge
+- `merge_style`: Style of merge size control:
+    * `:unconstrained`: Result can be any valid size
+    * `:exact`: Result will have exactly min_nodes vertices
+    * `:leq`: Result will have ≤ min_nodes vertices
+    * `:geq`: Result will have ≥ min_nodes vertices
+- `min_nodes`: Target number of nodes in result
+- `rng`: Random number generator (default: Random.default_rng())
+
+# Returns
+Number of nodes to merge between the graphs
+"""
+function choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
+
+    # Number of nodes to merge for an exact size
+    n_nodes_to_merge_exact = nv(g1) + nv(g2) - min_nodes
+    # Decide the number of nodes to merge
+    if merge_style==:unconstrained
+        # can lead to graph smaller, larger, or same size as target 
+        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2))
+    elseif merge_style==:exact
+        # graph will be exact size as min_nodes
+        n_nodes_to_merge_range = n_nodes_to_merge_exact
+    elseif merge_style==:leq
+        # graph will be the same size as the target, or smaller (possible that constraints will prevent smaller)
+        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_max=n_nodes_to_merge_exact))
+    elseif merge_style==:geq
+        # graph will be the same size as the target, or larger (possible that constraints will prevent larger)
+        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_min=n_nodes_to_merge_exact))
+    end
+
+    choose_n_nodes_to_merge(n_nodes_to_merge_range, rng=rng)
+end
+
+"""
     choose_n_nodes_to_merge_range(g1, g2; merged_min=nothing, merged_max=nothing)
 
 Compute valid range of nodes that can be merged between two graphs.
@@ -576,79 +648,6 @@ function join_until(gs, max_nodes_after_merge::Integer=100; join_by=:random, rng
     end
     gs_joined
 end
-
-"""
-    choose_n_nodes_to_merge(
-        n_nodes_to_merge::Union{Integer,Vector{Integer},Nothing}; 
-        rng::AbstractRNG=Random.default_rng()
-        )
-
-Choose the number of nodes to merge.
-
-# Arguments
-- `n_nodes_to_merge`: The number of nodes to merge. It can be an Integer, a Vector{Integer}, or Nothing.
-- `rng`: The random number generator to use. Defaults to `Random.default_rng()`.
-
-# Returns
-- If `n_nodes_to_merge` is Nothing, returns nothing.
-- If `n_nodes_to_merge` is an Integer, returns the same integer.
-- If `n_nodes_to_merge` is a Vector{Integer}, returns a random sample from the vector.
-
-"""
-function choose_n_nodes_to_merge(
-    n_nodes_to_merge::Union{Integer,Vector{Integer},Nothing}; 
-    rng::AbstractRNG=Random.default_rng()
-    )
-
-    if isnothing(n_nodes_to_merge)
-        return nothing
-    elseif n_nodes_to_merge isa Integer
-        return n_nodes_to_merge
-    elseif n_nodes_to_merge isa Vector{Integer}
-        return sample(rng, n_nodes_to_merge)
-    end
-end
-"""
-    choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
-
-Determine how many nodes to merge between two graphs based on size control parameters.
-
-# Arguments
-- `g1`: First graph to merge
-- `g2`: Second graph to merge
-- `merge_style`: Style of merge size control:
-    * `:unconstrained`: Result can be any valid size
-    * `:exact`: Result will have exactly min_nodes vertices
-    * `:leq`: Result will have ≤ min_nodes vertices
-    * `:geq`: Result will have ≥ min_nodes vertices
-- `min_nodes`: Target number of nodes in result
-- `rng`: Random number generator (default: Random.default_rng())
-
-# Returns
-Number of nodes to merge between the graphs
-"""
-function choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
-
-    # Number of nodes to merge for an exact size
-    n_nodes_to_merge_exact = nv(g1) + nv(g2) - min_nodes
-    # Decide the number of nodes to merge
-    if merge_style==:unconstrained
-        # can lead to graph smaller, larger, or same size as target 
-        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2))
-    elseif merge_style==:exact
-        # graph will be exact size as min_nodes
-        n_nodes_to_merge_range = n_nodes_to_merge_exact
-    elseif merge_style==:leq
-        # graph will be the same size as the target, or smaller (possible that constraints will prevent smaller)
-        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_max=n_nodes_to_merge_exact))
-    elseif merge_style==:geq
-        # graph will be the same size as the target, or larger (possible that constraints will prevent larger)
-        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_min=n_nodes_to_merge_exact))
-    end
-
-    choose_n_nodes_to_merge(n_nodes_to_merge_range, rng=rng)
-end
-
 
 """
     write_to_assembly_file(graph::SimpleGraph, filename::String)
