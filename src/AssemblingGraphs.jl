@@ -405,6 +405,25 @@ function join_iteratively(
     gs_joined
 end
 
+function join_iteratively_control(
+    gs_reference,
+    steps_from_end; # when to diverge from gs_reference 
+    join_by=:random, 
+    rng::AbstractRNG = Random.default_rng(),
+    merge_style=:unconstrained
+)
+
+    gs_control = gs_reference[1:end-steps_from_end] # same as the reference gs list until the divergence at steps_from_end
+    gs_to_redo = gs_reference[end-steps_from_end:end] # steps of the graph assembly which will be regenerated
+
+    for i in 1:steps_from_end
+        println("end-$(steps_from_end-i+1)")
+        @show gs_control
+        push!(gs_control, join_on_random_graphs_with_size_control(gs_control, join_by=join_by, rng=rng, merge_style=merge_style, min_nodes=min_nodes))
+        gs_control
+    end
+end
+
 """
     join_until(
         gs, 
