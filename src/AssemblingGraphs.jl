@@ -320,7 +320,7 @@ end
         join_by=:largest,
         rng=Random.default_rng(),
         merge_style=:unconstrained,
-        min_nodes=nothing
+        min_nodes=0
     )
 
 Merge two randomly selected graphs with controlled size constraints.
@@ -334,7 +334,7 @@ Merge two randomly selected graphs with controlled size constraints.
     * `:exact`: Result will have exactly min_nodes vertices
     * `:leq`: Result will have ≤ min_nodes vertices
     * `:geq`: Result will have ≥ min_nodes vertices
-- `min_nodes::Union{Integer,Nothing}=nothing`: Target number of vertices in result
+- `min_nodes::Integer=0`: Target number of vertices in result
 
 # Returns
 - `AbstractGraph`: Merged graph satisfying size constraints
@@ -354,7 +354,7 @@ function join_on_random_graphs_with_size_control(
     join_by=:largest,
     rng::AbstractRNG=Random.default_rng(),
     merge_style::Symbol=:unconstrained,
-    min_nodes::Union{Integer,Nothing}=nothing  # minimum number of nodes to contain in merged graph
+    min_nodes::Integer=0  # minimum number of nodes to contain in merged graph
     )
     # Pick graphs
     g1, g2 = pick_two_graphs_with_minimum_combined_size(gs, min_nodes; join_by=join_by, rng=rng)
@@ -433,14 +433,14 @@ function join_iteratively_control(
 )
 
     gs_control = gs_reference[1:end-steps_from_end] # same as the reference gs list until the divergence at steps_from_end
-    gs_to_redo = gs_reference[end-steps_from_end:end] # steps of the graph assembly which will be regenerated
+    # gs_to_redo = gs_reference[end-steps_from_end:end] # steps of the graph assembly which will be regenerated
 
     for i in 1:steps_from_end
         println("end-$(steps_from_end-i+1)")
         @show gs_control
         push!(gs_control, join_on_random_graphs_with_size_control(gs_control, join_by=join_by, rng=rng, merge_style=merge_style, min_nodes=min_nodes))
-        gs_control
     end
+    gs_control
 end
 
 """
