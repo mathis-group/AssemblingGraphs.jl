@@ -165,7 +165,12 @@ min_nv_after_merge must be ≤ nv(largest)*2 - 1 (currently 7)
 - `DomainError`: If min_nv_after_merge < nv(largest) or > nv(largest)*2 - 1
 - `ArgumentError`: If gs is empty or if no valid g2 exists for the given constraints
 """
-function pick_two_graphs_with_minimum_combined_size(gs, min_nv_after_merge; join_by=:random, rng::AbstractRNG=Random.default_rng())
+function pick_two_graphs_with_minimum_combined_size(
+    gs, 
+    min_nv_after_merge; 
+    join_by=:largest, 
+    rng::AbstractRNG=Random.default_rng()
+    )
     # Largest graph in gs
     glargest = sample(rng, largest_graphs(gs), 1)[1]
     nvlargest = nv(glargest)
@@ -322,7 +327,7 @@ Merge two randomly selected graphs with controlled size constraints.
 
 # Arguments
 - `gs::Vector{<:AbstractGraph}`: Collection of graphs to sample from
-- `join_by::Symbol=:largest`: Method for selecting initial graph (currently only :largest)
+- `join_by::Symbol=:largest`: Method for selecting initial graph
 - `rng::AbstractRNG=Random.default_rng()`: Random number generator
 - `merge_style::Symbol=:unconstrained`: Size control style:
     * `:unconstrained`: Result can be any valid size
@@ -346,13 +351,13 @@ true
 """
 function join_on_random_graphs_with_size_control(
     gs; 
-    # join_by=:largest, # will always choose largest as one of the graphs right now
+    join_by=:largest,
     rng::AbstractRNG=Random.default_rng(),
     merge_style::Symbol=:unconstrained,
     min_nodes::Union{Integer,Nothing}=nothing  # minimum number of nodes to contain in merged graph
     )
     # Pick graphs
-    g1, g2 = pick_two_graphs_with_minimum_combined_size(gs, min_nodes; rng=rng)
+    g1, g2 = pick_two_graphs_with_minimum_combined_size(gs, min_nodes; join_by=join_by, rng=rng)
     # Number of nodes to merge for an exact size
     n_nodes_to_merge_exact = nv(g1) + nv(g2) - min_nodes
     # Decide the number of nodes to merge
