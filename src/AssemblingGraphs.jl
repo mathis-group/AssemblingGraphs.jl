@@ -424,6 +424,41 @@ function join_iteratively(
     gs_joined
 end
 
+"""
+    join_iteratively_control(
+        gs_reference,
+        steps_from_end;
+        join_by=:random,
+        rng::AbstractRNG=Random.default_rng(),
+        merge_style=:unconstrained
+    )
+
+Create a controlled variation of a reference graph assembly sequence by diverging from it at a specified number of steps from the end.
+
+# Arguments
+- `gs_reference`: Reference sequence of graphs showing the assembly history
+- `steps_from_end`: Number of steps from the end at which to start diverging from the reference sequence
+- `join_by::Symbol=:random`: Method for selecting graphs to join (`:random` or `:largest`)
+- `rng::AbstractRNG=Random.default_rng()`: Random number generator for reproducibility
+- `merge_style::Symbol=:unconstrained`: Size control style for merging:
+    * `:unconstrained`: Result can be any valid size
+    * `:exact`: Result will have exactly min_nodes vertices
+    * `:leq`: Result will have ≤ min_nodes vertices
+    * `:geq`: Result will have ≥ min_nodes vertices
+
+# Returns
+A new sequence of graphs that matches the reference sequence until the divergence point, then follows a new controlled assembly path.
+
+# Examples
+```julia
+# Create a reference sequence of graph assemblies
+gs_ref = [path_graph(i) for i in 2:4]
+gs_ref = join_iteratively(gs_ref, 5)
+
+# Create a variation that diverges for the last 2 steps
+gs_variant = join_iteratively_control(gs_ref, 2, merge_style=:exact)
+```
+"""
 function join_iteratively_control(
     gs_reference,
     steps_from_end; # when to diverge from gs_reference 
