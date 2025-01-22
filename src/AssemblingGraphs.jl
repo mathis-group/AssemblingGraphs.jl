@@ -388,40 +388,96 @@ end
         iterations::Integer=50; 
         n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, 
         join_by=:random, 
-        rng::AbstractRNG=Random.default_rng()
-        )
+        rng::AbstractRNG=Random.default_rng(),
+        collect_data::Bool=false
+    )
 
-Join graphs iteratively.
-
-This function joins graphs iteratively by merging nodes based on the specified criteria. It takes the following arguments:
+Join graphs iteratively by merging nodes based on specified criteria.
 
 # Arguments 
-- `gs`: An array of graphs to be joined.
-- `iterations`: The number of iterations to perform the join operation. Default is 50.
-- `n_nodes_to_merge`: The number of nodes to merge from the two selected graphs. Default is `nothing` (random).
-- `join_by`: The method used to select the graphs to join.  Valid inputs are :largest and :random.
-- `rng`: The random number generator to use. Default is `Random.default_rng()`.
+- `gs`: An array of graphs to be joined
+- `iterations`: Number of iterations to perform join operations (default: 50)
+- `n_nodes_to_merge`: Number of nodes to merge from selected graphs. Can be:
+    * `Integer`: Fixed number of nodes to merge
+    * `Vector{Integer}`: Random selection from these values
+    * `nothing`: Random selection based on graph constraints (default)
+- `join_by`: Method for selecting graphs to join (`:random` or `:largest`)
+- `rng`: Random number generator for reproducibility
+- `collect_data`: Whether to collect and return detailed metrics about the joining process
 
 # Returns
-The collection of graphs accumulated during the join iterations.
+If `collect_data=false` (default):
+- Vector of accumulated graphs from the join iterations
+
+If `collect_data=true`:
+Named tuple containing:
+- `gs_joined`: Vector of all accumulated graphs
+- `gs_largest_by_iteration`: Vector of largest graphs at each iteration
+- `parents_by_iteration`: Vector of tuples containing the parent graphs for each join
+- `n_edges_lost_by_iteration`: Vector tracking edges lost in each join
+- `n_nodes_to_merge_by_iteration`: Vector tracking number of nodes merged in each join
+
+# Examples
+```julia
+# Basic usage
+
+gs = [path_graph(i) for i in 2:4]
+
+result = join_iteratively(gs, 5)
+
+# With data collection
+
+result = join_iteratively(gs, 5, collect_data=true)
+
+largest_graphs = result.gs_largest_by_iteration
+
+edges_lost = result.n_edges_lost_by_iteration
+```
+
 """
 function join_iteratively(
     gs, 
     iterations::Integer=50; 
     n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, 
     join_by=:random, 
-    rng::AbstractRNG=Random.default_rng()
+    rng::AbstractRNG=Random.default_rng(),
+    collect_data::Bool=false
     )
 
     gs_joined = deepcopy(gs)
+    
+    if collect_data
+        gs_largest_by_iteration = Vector{SimpleGraph{Int}}()
+        parents_by_iteration = Vector{Tuple{SimpleGraph{Int}, SimpleGraph{Int}}}()
+        n_edges_lost_by_iteration = Vector{Int}()
+        n_nodes_to_merge_by_iteration = Vector{Int}()
+    end
 
     for i in 1:iterations
-        @show i
-        @show gs_joined
+        g1, g2 = pick_two_random_graphs(gs_joined, join_by=join_by, rng=rng)
         join_node_arg = choose_n_nodes_to_merge(n_nodes_to_merge, rng=rng)
-        push!(gs_joined, join_on_random_graphs(gs_joined, join_by=join_by, n_nodes_to_merge=join_node_arg, rng=rng))
+        g_joined = join_on_random_graphs(gs_joined, join_by=join_by, n_nodes_to_merge=join_node_arg, rng=rng)
+        push!(gs_joined, g_joined)
+
+        if collect_data
+            push!(gs_largest_by_iteration, sort!(gs_joined, by = x -> nv(x), rev = true)[1])
+            push!(parents_by_iteration, (g1, g2))
+            push!(n_edges_lost_by_iteration, n_edges_lost(g1, g2, g_joined))
+            push!(n_nodes_to_merge_by_iteration, join_node_arg)
+        end
     end
-    gs_joined
+
+    if collect_data
+        return (
+            gs_joined = gs_joined,
+            gs_largest_by_iteration = gs_largest_by_iteration,
+            parents_by_iteration = parents_by_iteration,
+            n_edges_lost_by_iteration = n_edges_lost_by_iteration,
+            n_nodes_to_merge_by_iteration = n_nodes_to_merge_by_iteration
+        )
+    end
+    
+    return gs_joined
 end
 
 """
