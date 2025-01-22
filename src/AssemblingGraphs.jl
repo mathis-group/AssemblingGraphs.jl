@@ -197,23 +197,24 @@ function pick_two_graphs_with_minimum_combined_size_random(gs, min_nv_after_merg
         throw(DomainError(min_nv_after_merge, "min_nv_after_merge must be ≤ nv(largest)*2 - 1 (currently $max_nv_theoretically_possible)"))
     end
 
-    # Random graph in gs
-    min_nv1 = min_nv_after_merge - nvlargest + 1
-    g1 = sample(rng, graphs_with_nv_get(gs, min_nv1)) ## If i sample a graph that's at least can possibly be as big as min_nv_after_merge if combined with the largest graph, then I don't have to recursively call until graph conditions are met
+    # Choose first graph
+    if join_by == :random
+        # Random graph in gs
+        min_nv1 = min_nv_after_merge - nvlargest + 1
+        g1 = sample(rng, graphs_with_nv_get(gs, min_nv1)) ## If i sample a graph that's at least can possibly be as big as min_nv_after_merge if combined with the largest graph, then I don't have to recursively call until graph conditions are met
+    elseif join_by == :largest
+        g1 = glargest
+    end
+
     nv1 = nv(g1)
     
-    max_nv_after_merge = (nvlargest+nv1)-1 # maximum graph size after merge happens if you pick two largest graphs, and then merge on only 1 node
-
     if min_nv_after_merge <= nv1
         # graph choice unconstrained, and n_nodes_to_merge unconstrained
         g2 = sample(rng, gs)
-    elseif (min_nv_after_merge > nv1)
+    else # (min_nv_after_merge > nv1)
         # merged graph is strictly larger than first graph chosen, and doesn't exceed maximum possible size from merging the chosen graph with largest graph
         min_nv2 = min_nv_after_merge - nv(g1) + 1 
         g2 = sample(rng, graphs_with_nv_get(gs, min_nv2))
-    # else # min_nv_after_merge > max_nv_after_merge
-        # shouldnt need this anymore with the first throw above
-        # throw(DomainError(min_nv_after_merge, "min_nv_after_merge must be ≤ nv(largest)*2 - 1 (currently $max_nv_after_merge)"))
     end
     g1, g2
 end
