@@ -8,6 +8,7 @@ join_on_random_nodes
 join_on_random_graphs
 join_on_random_graphs_with_size_control
 join_iteratively
+join_iteratively_control
 join_until
 ```
 
