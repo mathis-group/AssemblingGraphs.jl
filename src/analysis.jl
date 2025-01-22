@@ -20,41 +20,6 @@ using Distributed
     run_time = nothing
 end
 
-# function join_iteratively_size_control(
-#     gs;
-#     depth=:end,
-#     join_by=:random, 
-#     iterations = 50, 
-#     rng::AbstractRNG = Random.default_rng()
-# )
-
-#     for i in 1:iterations
-        
-
-#     gs_joined = deepcopy(gs)
-#     gs_largest_by_iteration = []
-#     parents_by_iteration = []
-#     n_edges_lost_by_iteration = []
-#     n_nodes_to_merge_by_iteration = []
-
-#     for i in 1:iterations
-#         g1, g2 = pick_two_random_graphs(gs_joined, join_by=join_by, rng=rng)
-#         join_node_arg = choose_n_nodes_to_merge(n_nodes_to_merge, rng=rng)
-#         if isnothing(join_node_arg)
-#             join_node_arg = sample(rng, choose_n_nodes_to_merge_range(g1, g2, max_nodes))
-#         end
-#         g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=join_node_arg, rng=rng)
-#         push!(gs_joined, g_joined)
-#         push!(gs_largest_by_iteration, sort!(gs_joined, by = x -> nv(x), rev = true)[1])
-#         push!(parents_by_iteration, (g1,g2))
-#         push!(n_edges_lost_by_iteration, n_edges_lost(g1, g2, g_joined))
-#         push!(n_nodes_to_merge_by_iteration, join_node_arg)
-#     end
-
-#     gs_joined, gs_largest_by_iteration, parents_by_iteration, n_edges_lost_by_iteration, n_nodes_to_merge_by_iteration
-
-# end
-
 function join_iteratively_sweep(;
     gs = [[path_graph(2), path_graph(3)]],
     n_nodes_to_merge = [1,2,[1,2]],

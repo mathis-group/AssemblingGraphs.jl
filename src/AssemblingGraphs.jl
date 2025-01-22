@@ -358,25 +358,7 @@ function join_on_random_graphs_with_size_control(
     )
     # Pick graphs
     g1, g2 = pick_two_graphs_with_minimum_combined_size(gs, min_nodes; join_by=join_by, rng=rng)
-    # Number of nodes to merge for an exact size
-    n_nodes_to_merge_exact = nv(g1) + nv(g2) - min_nodes
-    # Decide the number of nodes to merge
-    if merge_style==:unconstrained
-        # can lead to graph smaller, larger, or same size as target 
-        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2))
-    elseif merge_style==:exact
-        # graph will be exact size as min_nodes
-        n_nodes_to_merge_range = n_nodes_to_merge_exact
-    elseif merge_style==:leq
-        # graph will be the same size as the target, or smaller (possible that constraints will prevent smaller)
-        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_max=n_nodes_to_merge_exact))
-    elseif merge_style==:geq
-        # graph will be the same size as the target, or larger (possible that constraints will prevent larger)
-        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_min=n_nodes_to_merge_exact))
-    end
-
-    n_nodes_to_merge = choose_n_nodes_to_merge(n_nodes_to_merge_range, rng=rng)
-
+    n_nodes_to_merge = choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
     join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
 
 end
@@ -477,16 +459,17 @@ function join_iteratively(
         )
     end
     
-    return gs_joined
+    gs_joined
 end
 
 """
     join_iteratively_control(
         gs_reference,
-        steps_from_end;
-        join_by=:random,
-        rng::AbstractRNG=Random.default_rng(),
-        merge_style=:unconstrained
+        steps_from_end; # when to diverge from gs_reference 
+        join_by=:random, 
+        rng::AbstractRNG = Random.default_rng(),
+        merge_style=:unconstrained,
+        collect_data::Bool=false
     )
 
 Create a controlled variation of a reference graph assembly sequence by diverging from it at a specified number of steps from the end.
@@ -520,17 +503,47 @@ function join_iteratively_control(
     steps_from_end; # when to diverge from gs_reference 
     join_by=:random, 
     rng::AbstractRNG = Random.default_rng(),
-    merge_style=:unconstrained
+    merge_style=:unconstrained,
+    collect_data::Bool=false
 )
+    gs_control = gs_reference[1:end-steps_from_end]
 
-    gs_control = gs_reference[1:end-steps_from_end] # same as the reference gs list until the divergence at steps_from_end
-    # gs_to_redo = gs_reference[end-steps_from_end:end] # steps of the graph assembly which will be regenerated
+    if collect_data
+        gs_largest_by_iteration = Vector{SimpleGraph{Int}}()
+        parents_by_iteration = Vector{Tuple{SimpleGraph{Int}, SimpleGraph{Int}}}()
+        n_edges_lost_by_iteration = Vector{Int}()
+        n_nodes_to_merge_by_iteration = Vector{Int}()
+    end
 
     for i in 1:steps_from_end
         println("end-$(steps_from_end-i+1)")
         @show gs_control
-        push!(gs_control, join_on_random_graphs_with_size_control(gs_control, join_by=join_by, rng=rng, merge_style=merge_style, min_nodes=min_nodes))
+        
+        # First get the graphs to merge and number of nodes
+        g1, g2 = pick_two_graphs_with_minimum_combined_size(gs_control, min_nodes; join_by=join_by, rng=rng)
+        n_nodes_to_merge = choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
+        g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
+
+        push!(gs_control, g_joined)
+
+        if collect_data
+            push!(gs_largest_by_iteration, sort!(gs_control, by = x -> nv(x), rev = true)[1])
+            push!(parents_by_iteration, (g1, g2))
+            push!(n_edges_lost_by_iteration, n_edges_lost(g1, g2, g_joined))
+            push!(n_nodes_to_merge_by_iteration, n_nodes_to_merge)
+        end
     end
+
+    if collect_data
+        return (
+            gs_control = gs_control,
+            gs_largest_by_iteration = gs_largest_by_iteration,
+            parents_by_iteration = parents_by_iteration,
+            n_edges_lost_by_iteration = n_edges_lost_by_iteration,
+            n_nodes_to_merge_by_iteration = n_nodes_to_merge_by_iteration
+        )
+    end
+    
     gs_control
 end
 
@@ -595,6 +608,47 @@ function choose_n_nodes_to_merge(
         return sample(rng, n_nodes_to_merge)
     end
 end
+"""
+    choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
+
+Determine how many nodes to merge between two graphs based on size control parameters.
+
+# Arguments
+- `g1`: First graph to merge
+- `g2`: Second graph to merge
+- `merge_style`: Style of merge size control:
+    * `:unconstrained`: Result can be any valid size
+    * `:exact`: Result will have exactly min_nodes vertices
+    * `:leq`: Result will have ≤ min_nodes vertices
+    * `:geq`: Result will have ≥ min_nodes vertices
+- `min_nodes`: Target number of nodes in result
+- `rng`: Random number generator (default: Random.default_rng())
+
+# Returns
+Number of nodes to merge between the graphs
+"""
+function choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
+
+    # Number of nodes to merge for an exact size
+    n_nodes_to_merge_exact = nv(g1) + nv(g2) - min_nodes
+    # Decide the number of nodes to merge
+    if merge_style==:unconstrained
+        # can lead to graph smaller, larger, or same size as target 
+        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2))
+    elseif merge_style==:exact
+        # graph will be exact size as min_nodes
+        n_nodes_to_merge_range = n_nodes_to_merge_exact
+    elseif merge_style==:leq
+        # graph will be the same size as the target, or smaller (possible that constraints will prevent smaller)
+        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_max=n_nodes_to_merge_exact))
+    elseif merge_style==:geq
+        # graph will be the same size as the target, or larger (possible that constraints will prevent larger)
+        n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_min=n_nodes_to_merge_exact))
+    end
+
+    choose_n_nodes_to_merge(n_nodes_to_merge_range, rng=rng)
+end
+
 
 """
     write_to_assembly_file(graph::SimpleGraph, filename::String)
