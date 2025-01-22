@@ -157,7 +157,7 @@ min_nv_after_merge must be ≤ nv(largest)*2 - 1 (currently 7)
 # Implementation Details
 - First graph (g1) is always sampled from the largest graphs in the collection
 - Second graph (g2) is chosen based on the minimum vertex requirement:
-  * If min_nv_after_merge == nv(g1): g2 can be any graph
+  * If min_nv_after_merge <= nv(g1): g2 can be any graph
   * If min_nv_after_merge > nv(g1): g2 must satisfy size constraints for valid merge
 
 # Throws
@@ -168,10 +168,10 @@ function pick_two_graphs_with_minimum_combined_size(gs, min_nv_after_merge; rng:
     g1 = sample(rng, largest_graphs(gs), 1)[1]
     nv1 = nv(g1)
     max_nv_after_merge = (nv1*2)-1 # maximum graph size after merge happens if you pick two largest graphs, and then merge on only 1 node
-    if min_nv_after_merge < nv1
-        # merged graph must be at least as big as largest
-        throw(DomainError(min_nv_after_merge, "min_nv_after_merge must be ≥ nv(largest) (currently $nv1)"))
-    elseif min_nv_after_merge == nv1
+    # if min_nv_after_merge < nv1
+    #     # merged graph must be at least as big as largest
+    #     throw(DomainError(min_nv_after_merge, "min_nv_after_merge must be ≥ nv(largest) (currently $nv1)"))
+    if min_nv_after_merge <= nv1
         # graph choice unconstrained, and n_nodes_to_merge unconstrained
         # technically this doesn't have to be a separate elseif, but it's more explicit
         g2 = sample(rng, gs)
