@@ -165,28 +165,7 @@ min_nv_after_merge must be ≤ nv(largest)*2 - 1 (currently 7)
 - `DomainError`: If min_nv_after_merge < nv(largest) or > nv(largest)*2 - 1
 - `ArgumentError`: If gs is empty or if no valid g2 exists for the given constraints
 """
-function pick_two_graphs_with_minimum_combined_size(gs, min_nv_after_merge; join_by=:largest, rng::AbstractRNG=Random.default_rng())
-    g1 = sample(rng, largest_graphs(gs), 1)[1]
-    nv1 = nv(g1)
-    max_nv_after_merge = (nv1*2)-1 # maximum graph size after merge happens if you pick two largest graphs, and then merge on only 1 node
-    # if min_nv_after_merge < nv1
-    #     # merged graph must be at least as big as largest
-    #     throw(DomainError(min_nv_after_merge, "min_nv_after_merge must be ≥ nv(largest) (currently $nv1)"))
-    if min_nv_after_merge <= nv1
-        # graph choice unconstrained, and n_nodes_to_merge unconstrained
-        # technically this doesn't have to be a separate elseif, but it's more explicit
-        g2 = sample(rng, gs)
-    elseif (min_nv_after_merge > nv1) & (min_nv_after_merge <= max_nv_after_merge)
-        # merged graph is strictly larger than largest, and doesn't exceed maximum possible size from merging two largest graphs
-        min_nv2 = min_nv_after_merge - nv(g1) + 1 
-        g2 = sample(rng, graphs_with_nv_get(gs, min_nv2))
-    else # min_nv_after_merge > max_nv_after_merge
-        throw(DomainError(min_nv_after_merge, "min_nv_after_merge must be ≤ nv(largest)*2 - 1 (currently $max_nv_after_merge)"))
-    end
-    g1, g2
-end
-
-function pick_two_graphs_with_minimum_combined_size_random(gs, min_nv_after_merge; join_by=:random, rng::AbstractRNG=Random.default_rng())
+function pick_two_graphs_with_minimum_combined_size(gs, min_nv_after_merge; join_by=:random, rng::AbstractRNG=Random.default_rng())
     # Largest graph in gs
     glargest = sample(rng, largest_graphs(gs), 1)[1]
     nvlargest = nv(glargest)
@@ -199,13 +178,14 @@ function pick_two_graphs_with_minimum_combined_size_random(gs, min_nv_after_merg
 
     # Choose first graph
     if join_by == :random
-        # Random graph in gs
+        # Sample a graph that can possibly be as big as min_nv_after_merge if combined with the largest graph
         min_nv1 = min_nv_after_merge - nvlargest + 1
-        g1 = sample(rng, graphs_with_nv_get(gs, min_nv1)) ## If i sample a graph that's at least can possibly be as big as min_nv_after_merge if combined with the largest graph, then I don't have to recursively call until graph conditions are met
+        g1 = sample(rng, graphs_with_nv_get(gs, min_nv1)) 
     elseif join_by == :largest
         g1 = glargest
     end
 
+    # N nodes
     nv1 = nv(g1)
     
     if min_nv_after_merge <= nv1
