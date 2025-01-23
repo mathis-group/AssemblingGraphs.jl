@@ -261,7 +261,7 @@ function choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.defa
     n_nodes_to_merge_exact = nv(g1) + nv(g2) - min_nodes
     # Decide the number of nodes to merge
     if merge_style==:unconstrained
-        # can lead to graph smaller, larger, or same size as target 
+        # can lead to graph smaller, larger, or same size as target; ignores min_nodes
         n_nodes_to_merge_range = sample(rng,choose_n_nodes_to_merge_range(g1, g2))
     elseif merge_style==:exact
         # graph will be exact size as min_nodes
@@ -386,7 +386,7 @@ function join_on_random_graphs(
     end
     # Pick graphs
     g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
-    @show g1, g2
+    @show nv(g1), nv(g2)
     # Decide the number of nodes to merge
     if isnothing(n_nodes_to_merge)
         n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_max=max_nodes_after_merge))
@@ -432,9 +432,18 @@ Merge two randomly selected graphs with controlled size constraints.
     * `:leq`: Result will have ≤ min_nodes vertices
     * `:geq`: Result will have ≥ min_nodes vertices
 - `min_nodes::Integer=0`: Target number of vertices in result
+- `collect_data`: Whether to collect and return other variables from the joining process
 
 # Returns
-- `AbstractGraph`: Merged graph satisfying size constraints
+If `collect_data=false` (default):
+- The merged graph satisfying size constraints
+
+If `collect_data=true`:
+Named tuple containing:
+- `g_joined`: The merged graph satisfying size constraints
+- `g1`: The first graph
+- `g2`: The second graph 
+- `n_nodes_to_merge`: The number of nodes chosen to merge
 
 # Examples
 ```jldoctest
@@ -451,13 +460,23 @@ function join_on_random_graphs_with_size_control(
     join_by=:largest,
     rng::AbstractRNG=Random.default_rng(),
     merge_style::Symbol=:unconstrained,
-    min_nodes::Integer=0  # minimum number of nodes to contain in merged graph
-    )
+    min_nodes::Integer=0,  # minimum number of nodes to contain in merged graph
+    collect_data = false)
     # Pick graphs
     g1, g2 = pick_two_graphs_with_minimum_combined_size(gs, min_nodes; join_by=join_by, rng=rng)
     n_nodes_to_merge = choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
-    join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
+    g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
+    
+    if collect_data
+        return(
+            g_joined = g_joined, 
+            g1 = g1, 
+            g2 = g2,
+            n_nodes_to_merge = n_nodes_to_merge
+        )
+    end 
 
+    g_joined
 end
 
 
@@ -608,45 +627,51 @@ function join_iteratively_control(
     merge_style=:unconstrained,
     collect_data::Bool=false
 )
-    gs_control = gs_reference[1:end-steps_from_end]
+    gs_joined = gs_reference[1:end-steps_from_end]
+    gs_to_redo = gs_reference[end-steps_from_end+1:end] # steps of the graph assembly which will be regenerated
+    
+    # Initialize data collection vectors if needed
+    data = collect_data ? (
+        gs_largest = Vector{SimpleGraph{Int}}(),
+        parents = Vector{Tuple{SimpleGraph{Int}, SimpleGraph{Int}}}(),
+        edges_lost = Vector{Int}(),
+        nodes_merged = Vector{Int}()
+    ) : nothing
 
-    if collect_data
-        gs_largest_by_iteration = Vector{SimpleGraph{Int}}()
-        parents_by_iteration = Vector{Tuple{SimpleGraph{Int}, SimpleGraph{Int}}}()
-        n_edges_lost_by_iteration = Vector{Int}()
-        n_nodes_to_merge_by_iteration = Vector{Int}()
-    end
 
     for i in 1:steps_from_end
         println("end-$(steps_from_end-i+1)")
-        @show gs_control
         
         # First get the graphs to merge and number of nodes
-        g1, g2 = pick_two_graphs_with_minimum_combined_size(gs_control, min_nodes; join_by=join_by, rng=rng)
-        n_nodes_to_merge = choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
-        g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
+        result = join_on_random_graphs_with_size_control(
+            gs_joined; 
+            join_by=join_by,
+            rng=rng,
+            merge_style=merge_style,
+            min_nodes = nv(gs_to_redo[i]),
+            collect_data=collect_data # this is ignored if merge_style=:unconstrained
+        )
 
-        push!(gs_control, g_joined)
+        push!(gs_joined, result.g_joined)
 
+        # Store additional data if requested
         if collect_data
-            push!(gs_largest_by_iteration, sort!(gs_control, by = x -> nv(x), rev = true)[1])
-            push!(parents_by_iteration, (g1, g2))
-            push!(n_edges_lost_by_iteration, n_edges_lost(g1, g2, g_joined))
-            push!(n_nodes_to_merge_by_iteration, n_nodes_to_merge)
+            push!(data.gs_largest, sort(gs_joined, by = x -> nv(x), rev = true)[1])
+            push!(data.parents, (result.g1, result.g2))
+            push!(data.edges_lost, n_edges_lost(result.g1, result.g2, result.g_joined))
+            push!(data.nodes_merged, result.n_nodes_to_merge)
         end
     end
 
-    if collect_data
-        return (
-            gs_control = gs_control,
-            gs_largest_by_iteration = gs_largest_by_iteration,
-            parents_by_iteration = parents_by_iteration,
-            n_edges_lost_by_iteration = n_edges_lost_by_iteration,
-            n_nodes_to_merge_by_iteration = n_nodes_to_merge_by_iteration
-        )
-    end
+    # Return appropriate data based on collect_data flag
+    return collect_data ? (
+        gs_joined = gs_joined,
+        gs_largest_by_iteration = data.gs_largest,
+        parents_by_iteration = data.parents,
+        n_edges_lost_by_iteration = data.edges_lost,
+        n_nodes_to_merge_by_iteration = data.nodes_merged
+    ) : gs_joined
     
-    gs_control
 end
 
 """
