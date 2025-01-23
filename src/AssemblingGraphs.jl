@@ -439,7 +439,7 @@ function join_on_random_graphs(
     collect_data::Bool=false
     )
 
-    rand(1) < p_join_by_largest ? join_by=:largest : join_by=:random
+    rand() < p_join_by_largest ? join_by=:largest : join_by=:random
 
     join_on_random_graphs(
         gs,
@@ -537,7 +537,7 @@ function join_on_random_graphs_with_size_control(
     collect_data = false
     )
 
-    rand(1) < p_join_by_largest ? join_by=:largest : join_by=:random
+    rand() < p_join_by_largest ? join_by=:largest : join_by=:random
 
     join_on_random_graphs_with_size_control(
         gs,
