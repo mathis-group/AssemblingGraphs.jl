@@ -2,6 +2,11 @@
 
 Generative Model of Graphs via AT
 
+# Build docs
+`$ julia --project docs/make.jl`
+
+View by opening the html file.
+
 # Outline of basic algorithm
 
 Suppose you want to generate a graph of N nodes.
@@ -9,7 +14,7 @@ Suppose you want to generate a graph of N nodes.
 One way you can do this is via a generative process inpsired by assembly theory.
 
 ## Pseudo code
-
+```
 def gen_graph(N, seed=None):
     # Seed is a list of network objects that can be combined to form a larger network
     if not seed:
@@ -34,9 +39,10 @@ def gen_graph(N, seed=None):
     seed = sorted(seed, lambda x:size(x))
 
     return seed[0]
+```
 
 ## Make slightly smarter
-
+```
 def gen_graph(N, beta, seed=None):
     # Seed is a list of network objects that can be combined to form a larger network
     if not seed:
@@ -60,3 +66,4 @@ def gen_graph(N, beta, seed=None):
     seed = sorted(seed, lambda x:size(x))
 
     return seed[0]
+```
