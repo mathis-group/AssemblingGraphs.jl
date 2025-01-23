@@ -485,13 +485,15 @@ Named tuple containing:
 
 # Examples
 ```jldoctest
+# Using explicit join strategy
 julia> gs = [path_graph(i) for i in 2:4];
 
-# Using explicit join strategy
 julia> g = join_on_random_graphs_with_size_control(gs, min_nodes=4, merge_style=:exact);
+
 julia> nv(g) == 4
 true
-
+```
+```julia
 # Using probabilistic join strategy
 julia> result = join_on_random_graphs_with_size_control(gs, 0.8,
            merge_style=:exact,
