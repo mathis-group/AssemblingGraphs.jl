@@ -206,22 +206,54 @@ function pick_two_graphs_with_minimum_combined_size(
 end
 
 """
-    choose_n_nodes_to_merge(
-        n_nodes_to_merge::Union{Integer,Vector{Integer},Nothing}; 
-        rng::AbstractRNG=Random.default_rng()
-        )
+    choose_n_nodes_to_merge(n_nodes_to_merge::Union{Integer,Vector{Integer},Nothing}; rng::AbstractRNG=Random.default_rng())
+    choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
 
-Choose the number of nodes to merge.
+Choose the number of nodes to merge between graphs.
+
+# Methods
+- Method 1: Process a direct specification of nodes to merge
+- Method 2: Determine nodes to merge based on graph size control parameters
 
 # Arguments
-- `n_nodes_to_merge`: The number of nodes to merge. It can be an Integer, a Vector{Integer}, or Nothing.
-- `rng`: The random number generator to use. Defaults to `Random.default_rng()`.
+## Method 1
+- `n_nodes_to_merge`: Number of nodes to merge. Can be:
+    * `Integer`: Fixed number of nodes
+    * `Vector{Integer}`: Options to randomly sample from
+    * `Nothing`: Return nothing
+- `rng`: Random number generator (default: `Random.default_rng()`)
+
+## Method 2
+- `g1`: First graph to merge
+- `g2`: Second graph to merge
+- `merge_style`: Style of merge size control:
+    * `:unconstrained`: Result can be any valid size
+    * `:exact`: Result will have exactly min_nodes vertices
+    * `:leq`: Result will have ≤ min_nodes vertices
+    * `:geq`: Result will have ≥ min_nodes vertices
+- `min_nodes`: Target number of nodes in result
+- `rng`: Random number generator (default: `Random.default_rng()`)
 
 # Returns
-- If `n_nodes_to_merge` is Nothing, returns nothing.
-- If `n_nodes_to_merge` is an Integer, returns the same integer.
-- If `n_nodes_to_merge` is a Vector{Integer}, returns a random sample from the vector.
+## Method 1
+- If `n_nodes_to_merge` is Nothing, returns nothing
+- If `n_nodes_to_merge` is an Integer, returns the same integer
+- If `n_nodes_to_merge` is a Vector{Integer}, returns a random sample from the vector
 
+## Method 2
+Number of nodes to merge between the graphs based on the specified merge style and constraints
+
+# Examples
+```julia
+# Method 1
+choose_n_nodes_to_merge(5)  # Returns 5
+choose_n_nodes_to_merge([1,2,3])  # Returns random choice from 1,2,3
+choose_n_nodes_to_merge(nothing)  # Returns nothing
+
+# Method 2
+g1, g2 = path_graph(3), path_graph(4)
+choose_n_nodes_to_merge(g1, g2, :exact, 5)  # Returns nodes to merge for exact size of 5
+```
 """
 function choose_n_nodes_to_merge(
     n_nodes_to_merge::Union{Integer,Vector{Integer},Nothing}; 
@@ -236,25 +268,7 @@ function choose_n_nodes_to_merge(
         return sample(rng, n_nodes_to_merge)
     end
 end
-"""
-    choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
 
-Determine how many nodes to merge between two graphs based on size control parameters.
-
-# Arguments
-- `g1`: First graph to merge
-- `g2`: Second graph to merge
-- `merge_style`: Style of merge size control:
-    * `:unconstrained`: Result can be any valid size
-    * `:exact`: Result will have exactly min_nodes vertices
-    * `:leq`: Result will have ≤ min_nodes vertices
-    * `:geq`: Result will have ≥ min_nodes vertices
-- `min_nodes`: Target number of nodes in result
-- `rng`: Random number generator (default: Random.default_rng())
-
-# Returns
-Number of nodes to merge between the graphs
-"""
 function choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
 
     # Number of nodes to merge for an exact size
@@ -339,24 +353,19 @@ function choose_n_nodes_to_merge_range(g1, g2; merged_min=nothing, merged_max=no
 end
 
 """
-    join_on_random_graphs(
-        gs; 
-        join_by=:random, 
-        rng::AbstractRNG=Random.default_rng(),
-        max_nodes_after_merge::Union{Integer,Nothing}=nothing, 
-        n_nodes_to_merge::Union{Integer,Nothing}=nothing,
-        collect_data::Bool=false
-        )
+    join_on_random_graphs(gs; join_by=:random, kwargs...)
+    join_on_random_graphs(gs, p_join_by_largest; kwargs...)
 
-Join two random graphs from the given collection of graphs. If `n_nodes_to_merge` is unspecified, it is chosen randomly.
+Join two randomly selected graphs from a collection.
 
 # Arguments
-- `gs`: A collection of graphs.
-- `join_by`: The method used to select the graphs to join.  Valid inputs are :largest and :random.
-- `rng`: The random number generator to use. Default is `Random.default_rng()`.
-- `max_nodes_after_merge`: The maximum number of nodes allowed in the merged graph. Default is `nothing`, implying no constraints (random).
-- `n_nodes_to_merge`: The number of nodes to merge from the two selected graphs. Default is `nothing` (random).
-- `collect_data`: Whether to collect and return other variables from the joining process
+- `gs`: A collection of graphs
+- `p_join_by_largest`: (optional) Probability (0-1) of using `:largest` vs `:random` join strategy
+- `join_by`: Method for selecting graphs (`:random` or `:largest`). Ignored if `p_join_by_largest` is provided
+- `rng::AbstractRNG=Random.default_rng()`: Random number generator
+- `max_nodes_after_merge::Union{Integer,Nothing}=nothing`: Maximum nodes allowed in merged graph
+- `n_nodes_to_merge::Union{Integer,Nothing}=nothing`: Number of nodes to merge
+- `collect_data::Bool=false`: Whether to collect detailed metrics
 
 # Returns
 If `collect_data=false` (default):
@@ -365,12 +374,25 @@ If `collect_data=false` (default):
 If `collect_data=true`:
 Named tuple containing:
 - `g_joined`: The merged graph
-- `g1`: The first graph
-- `g2`: The second graph 
-- `n_nodes_to_merge`: The number of nodes chosen to merge
+- `g1`: First selected graph
+- `g2`: Second selected graph
+- `n_nodes_to_merge`: Number of nodes merged
+
+# Examples
+```julia
+# Using explicit join strategy
+gs = [path_graph(i) for i in 2:4]
+result = join_on_random_graphs(gs, join_by=:largest)
+
+# Using probabilistic join strategy (80% largest, 20% random)
+result = join_on_random_graphs(gs, 0.8)
+
+# Collecting detailed metrics
+result = join_on_random_graphs(gs, collect_data=true)
+```
 
 # Throws
-- `DomainError`: If both `max_nodes_after_merge` and `n_nodes_to_merge` are specified.
+- `DomainError`: If both `max_nodes_after_merge` and `n_nodes_to_merge` are specified
 """
 function join_on_random_graphs(
     gs; 
@@ -408,44 +430,6 @@ function join_on_random_graphs(
 
 end
 
-"""
-    join_on_random_graphs(
-        gs,
-        p_join_by_largest;
-        rng::AbstractRNG=Random.default_rng(),
-        max_nodes_after_merge::Union{Integer,Nothing}=nothing, 
-        n_nodes_to_merge::Union{Integer,Nothing}=nothing,
-        collect_data::Bool=false
-    )
-
-Join two random graphs from the given collection with probabilistic selection strategy.
-
-# Arguments
-- `gs`: A collection of graphs
-- `p_join_by_largest`: Probability (between 0 and 1) of using the `:largest` join strategy instead of `:random`
-- `rng::AbstractRNG`: Random number generator (default: Random.default_rng())
-- `max_nodes_after_merge`: Maximum number of nodes allowed in merged graph (default: nothing)
-- `n_nodes_to_merge`: Number of nodes to merge from selected graphs (default: nothing)
-- `collect_data`: Whether to collect and return detailed metrics about the joining process
-
-# Returns
-If `collect_data=false` (default):
-- The merged graph
-
-If `collect_data=true`:
-Named tuple containing:
-- `g_joined`: The merged graph
-- `g1`: The first graph selected
-- `g2`: The second graph selected
-- `n_nodes_to_merge`: Number of nodes merged
-
-# Examples
-```julia
-# Join with 80% probability of using largest graph strategy
-gs = [path_graph(i) for i in 2:4]
-result = join_on_random_graphs(gs, 0.8)
-```
-"""
 function join_on_random_graphs(
     gs,
     p_join_by_largest;
@@ -470,19 +454,15 @@ end
 
 # always allows for the possibility of generating random graph of same size with the target in the same number of steps
 """
-    join_on_random_graphs_with_size_control(
-        gs; 
-        join_by=:largest,
-        rng=Random.default_rng(),
-        merge_style=:unconstrained,
-        min_nodes=0
-    )
+    join_on_random_graphs_with_size_control(gs; join_by=:largest, kwargs...)
+    join_on_random_graphs_with_size_control(gs, p_join_by_largest; kwargs...)
 
 Merge two randomly selected graphs with controlled size constraints.
 
 # Arguments
 - `gs::Vector{<:AbstractGraph}`: Collection of graphs to sample from
-- `join_by::Symbol=:largest`: Method for selecting initial graph
+- `p_join_by_largest::Float64`: (optional) Probability (0-1) of using `:largest` vs `:random` join strategy
+- `join_by::Symbol=:largest`: Method for selecting initial graph (when not using probability)
 - `rng::AbstractRNG=Random.default_rng()`: Random number generator
 - `merge_style::Symbol=:unconstrained`: Size control style:
     * `:unconstrained`: Result can be any valid size
@@ -490,7 +470,7 @@ Merge two randomly selected graphs with controlled size constraints.
     * `:leq`: Result will have ≤ min_nodes vertices
     * `:geq`: Result will have ≥ min_nodes vertices
 - `min_nodes::Integer=0`: Target number of vertices in result
-- `collect_data`: Whether to collect and return other variables from the joining process
+- `collect_data::Bool=false`: Whether to collect and return other variables from the joining process
 
 # Returns
 If `collect_data=false` (default):
@@ -499,18 +479,25 @@ If `collect_data=false` (default):
 If `collect_data=true`:
 Named tuple containing:
 - `g_joined`: The merged graph satisfying size constraints
-- `g1`: The first graph
-- `g2`: The second graph 
-- `n_nodes_to_merge`: The number of nodes chosen to merge
+- `g1`: The first graph selected
+- `g2`: The second graph selected
+- `n_nodes_to_merge`: Number of nodes merged
 
 # Examples
 ```jldoctest
 julia> gs = [path_graph(i) for i in 2:4];
 
+# Using explicit join strategy
 julia> g = join_on_random_graphs_with_size_control(gs, min_nodes=4, merge_style=:exact);
-
 julia> nv(g) == 4
 true
+
+# Using probabilistic join strategy
+julia> result = join_on_random_graphs_with_size_control(gs, 0.8,
+           merge_style=:exact,
+           min_nodes=5,
+           collect_data=true
+       );
 ```
 """
 function join_on_random_graphs_with_size_control(
@@ -539,55 +526,6 @@ function join_on_random_graphs_with_size_control(
     g_joined
 end
 
-"""
-    join_on_random_graphs_with_size_control(
-        gs,
-        p_join_by_largest;
-        rng::AbstractRNG=Random.default_rng(),
-        merge_style::Symbol=:unconstrained,
-        min_nodes::Integer=0,
-        collect_data::Bool=false
-    )
-
-Join graphs with probabilistic selection strategy and size control.
-
-# Arguments
-- `gs`: Collection of graphs to sample from
-- `p_join_by_largest`: Probability (between 0 and 1) of using the `:largest` join strategy instead of `:random`
-- `rng::AbstractRNG`: Random number generator (default: Random.default_rng())
-- `merge_style::Symbol`: Size control style:
-    * `:unconstrained`: Result can be any valid size
-    * `:exact`: Result will have exactly min_nodes vertices
-    * `:leq`: Result will have ≤ min_nodes vertices
-    * `:geq`: Result will have ≥ min_nodes vertices
-- `min_nodes::Integer`: Target number of vertices in result (default: 0)
-- `collect_data::Bool`: Whether to collect and return detailed metrics (default: false)
-
-# Returns
-If `collect_data=false` (default):
-- The merged graph satisfying size constraints
-
-If `collect_data=true`:
-Named tuple containing:
-- `g_joined`: The merged graph
-- `g1`: The first graph selected
-- `g2`: The second graph selected
-- `n_nodes_to_merge`: Number of nodes merged
-
-# Examples
-```julia
-# Join with 80% probability of using largest graph strategy
-gs = [path_graph(i) for i in 2:4]
-result = join_on_random_graphs_with_size_control(gs, 0.8)
-
-# With size control and data collection
-result = join_on_random_graphs_with_size_control(gs, 0.8,
-    merge_style=:exact,
-    min_nodes=5,
-    collect_data=true
-)
-```
-"""
 function join_on_random_graphs_with_size_control(
     gs,
     p_join_by_largest;
