@@ -344,7 +344,8 @@ end
         join_by=:random, 
         rng::AbstractRNG=Random.default_rng(),
         max_nodes_after_merge::Union{Integer,Nothing}=nothing, 
-        n_nodes_to_merge::Union{Integer,Nothing}=nothing
+        n_nodes_to_merge::Union{Integer,Nothing}=nothing,
+        collect_data::Bool=false
         )
 
 Join two random graphs from the given collection of graphs. If `n_nodes_to_merge` is unspecified, it is chosen randomly.
@@ -355,9 +356,18 @@ Join two random graphs from the given collection of graphs. If `n_nodes_to_merge
 - `rng`: The random number generator to use. Default is `Random.default_rng()`.
 - `max_nodes_after_merge`: The maximum number of nodes allowed in the merged graph. Default is `nothing`, implying no constraints (random).
 - `n_nodes_to_merge`: The number of nodes to merge from the two selected graphs. Default is `nothing` (random).
+- `collect_data`: Whether to collect and return other variables from the joining process
 
 # Returns
-The merged graph.
+If `collect_data=false` (default):
+- The merged graph
+
+If `collect_data=true`:
+Named tuple containing:
+- `g_joined`: The merged graph
+- `g1`: The first graph
+- `g2`: The second graph 
+- `n_nodes_to_merge`: The number of nodes chosen to merge
 
 # Throws
 - `DomainError`: If both `max_nodes_after_merge` and `n_nodes_to_merge` are specified.
@@ -367,7 +377,8 @@ function join_on_random_graphs(
     join_by=:random, 
     rng::AbstractRNG=Random.default_rng(),
     max_nodes_after_merge::Union{Integer,Nothing}=nothing, 
-    n_nodes_to_merge::Union{Integer,Nothing}=nothing
+    n_nodes_to_merge::Union{Integer,Nothing}=nothing,
+    collect_data::Bool=false
     )
     # Validate max_nodes_after_merge and n_nodes_to_merge
     if !isnothing(max_nodes_after_merge) && !isnothing(n_nodes_to_merge)
@@ -382,7 +393,20 @@ function join_on_random_graphs(
         @show n_nodes_to_merge
     end
 
-    join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
+    g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
+
+    if collect_data
+        return(
+            g_joined = g_joined, 
+            g1 = g1, 
+            g2 = g2,
+            n_nodes_to_merge = n_nodes_to_merge
+        )
+    end 
+
+    g_joined
+
+    
 
 end
 
