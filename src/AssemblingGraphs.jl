@@ -525,41 +525,43 @@ function join_iteratively(
 
     gs_joined = deepcopy(gs)
     
-    if collect_data
-        gs_largest_by_iteration = Vector{SimpleGraph{Int}}()
-        parents_by_iteration = Vector{Tuple{SimpleGraph{Int}, SimpleGraph{Int}}}()
-        n_edges_lost_by_iteration = Vector{Int}()
-        n_nodes_to_merge_by_iteration = Vector{Int}()
-    end
+    # Initialize data collection vectors if needed
+    data = collect_data ? (
+        gs_largest = Vector{SimpleGraph{Int}}(),
+        parents = Vector{Tuple{SimpleGraph{Int}, SimpleGraph{Int}}}(),
+        edges_lost = Vector{Int}(),
+        nodes_merged = Vector{Int}()
+    ) : nothing
 
     for i in 1:iterations
-        g1, g2 = pick_two_random_graphs(gs_joined, join_by=join_by, rng=rng)
-        join_node_arg = choose_n_nodes_to_merge(n_nodes_to_merge, rng=rng)
-        if isnothing(join_node_arg)
-            join_node_arg = sample(rng, choose_n_nodes_to_merge_range(g1, g2))
-        end
-        g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=join_node_arg, rng=rng)
-        push!(gs_joined, g_joined)
-
-        if collect_data
-            push!(gs_largest_by_iteration, sort!(gs_joined, by = x -> nv(x), rev = true)[1])
-            push!(parents_by_iteration, (g1, g2))
-            push!(n_edges_lost_by_iteration, n_edges_lost(g1, g2, g_joined))
-            push!(n_nodes_to_merge_by_iteration, join_node_arg)
-        end
-    end
-
-    if collect_data
-        return (
-            gs_joined = gs_joined,
-            gs_largest_by_iteration = gs_largest_by_iteration,
-            parents_by_iteration = parents_by_iteration,
-            n_edges_lost_by_iteration = n_edges_lost_by_iteration,
-            n_nodes_to_merge_by_iteration = n_nodes_to_merge_by_iteration
+        # Always collect all data internally
+        result = join_on_random_graphs(
+            gs_joined,
+            join_by=join_by,
+            rng=rng,
+            n_nodes_to_merge=n_nodes_to_merge,
+            collect_data=true  # Always collect data
         )
+        
+        push!(gs_joined, result.g_joined)
+        
+        # Store additional data if requested
+        if collect_data
+            push!(data.gs_largest, sort(gs_joined, by = x -> nv(x), rev = true)[1])
+            push!(data.parents, (result.g1, result.g2))
+            push!(data.edges_lost, n_edges_lost(result.g1, result.g2, result.g_joined))
+            push!(data.nodes_merged, result.n_nodes_to_merge)
+        end
     end
-    
-    gs_joined
+
+    # Return appropriate data based on collect_data flag
+    return collect_data ? (
+        gs_joined = gs_joined,
+        gs_largest_by_iteration = data.gs_largest,
+        parents_by_iteration = data.parents,
+        n_edges_lost_by_iteration = data.edges_lost,
+        n_nodes_to_merge_by_iteration = data.nodes_merged
+    ) : gs_joined
 end
 
 """
