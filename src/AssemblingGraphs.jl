@@ -552,14 +552,14 @@ end
 
 
 """
-    join_iteratively(gs, iterations::Integer=50; kwargs...)
-    join_iteratively(gs, iterations::Integer=50, p_join_by_largest; kwargs...)
+    join_iteratively(gs, iterations::Integer; kwargs...)
+    join_iteratively(gs, iterations::Integer, p_join_by_largest; kwargs...)
 
 Join graphs iteratively by merging nodes based on specified criteria.
 
 # Arguments 
 - `gs`: An array of graphs to be joined
-- `iterations`: Number of iterations to perform join operations (default: 50)
+- `iterations`: Number of iterations to perform join operations
 - `p_join_by_largest::Float64`: (optional) Probability (0-1) of using `:largest` vs `:random` join strategy
 - `n_nodes_to_merge`: Number of nodes to merge from selected graphs. Can be:
     * `Integer`: Fixed number of nodes to merge
@@ -601,7 +601,7 @@ edges_lost = result.n_edges_lost_by_iteration
 """
 function join_iteratively(
     gs, 
-    iterations::Integer=50; 
+    iterations::Integer; 
     n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, 
     join_by=:random, 
     rng::AbstractRNG=Random.default_rng(),
@@ -651,7 +651,7 @@ end
 
 function join_iteratively(
     gs, 
-    iterations::Integer=50,
+    iterations::Integer,
     p_join_by_largest; 
     n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, 
     rng::AbstractRNG=Random.default_rng(),
