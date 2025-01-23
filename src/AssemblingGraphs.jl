@@ -539,6 +539,77 @@ function join_on_random_graphs_with_size_control(
     g_joined
 end
 
+"""
+    join_on_random_graphs_with_size_control(
+        gs,
+        p_join_by_largest;
+        rng::AbstractRNG=Random.default_rng(),
+        merge_style::Symbol=:unconstrained,
+        min_nodes::Integer=0,
+        collect_data::Bool=false
+    )
+
+Join graphs with probabilistic selection strategy and size control.
+
+# Arguments
+- `gs`: Collection of graphs to sample from
+- `p_join_by_largest`: Probability (between 0 and 1) of using the `:largest` join strategy instead of `:random`
+- `rng::AbstractRNG`: Random number generator (default: Random.default_rng())
+- `merge_style::Symbol`: Size control style:
+    * `:unconstrained`: Result can be any valid size
+    * `:exact`: Result will have exactly min_nodes vertices
+    * `:leq`: Result will have ≤ min_nodes vertices
+    * `:geq`: Result will have ≥ min_nodes vertices
+- `min_nodes::Integer`: Target number of vertices in result (default: 0)
+- `collect_data::Bool`: Whether to collect and return detailed metrics (default: false)
+
+# Returns
+If `collect_data=false` (default):
+- The merged graph satisfying size constraints
+
+If `collect_data=true`:
+Named tuple containing:
+- `g_joined`: The merged graph
+- `g1`: The first graph selected
+- `g2`: The second graph selected
+- `n_nodes_to_merge`: Number of nodes merged
+
+# Examples
+```julia
+# Join with 80% probability of using largest graph strategy
+gs = [path_graph(i) for i in 2:4]
+result = join_on_random_graphs_with_size_control(gs, 0.8)
+
+# With size control and data collection
+result = join_on_random_graphs_with_size_control(gs, 0.8,
+    merge_style=:exact,
+    min_nodes=5,
+    collect_data=true
+)
+```
+"""
+function join_on_random_graphs_with_size_control(
+    gs,
+    p_join_by_largest;
+    rng::AbstractRNG=Random.default_rng(),
+    merge_style::Symbol=:unconstrained,
+    min_nodes::Integer=0,  # minimum number of nodes to contain in merged graph
+    collect_data = false
+    )
+
+    rand(1) < p_join_by_largest ? join_by=:largest : join_by=:random
+
+    join_on_random_graphs_with_size_control(
+        gs,
+        join_by=join_by,
+        rng=rng,
+        merge_style=merge_style,
+        min_nodes=min_nodes,  # minimum number of nodes to contain in merged graph
+        collect_data=collect_data
+    )
+
+end
+
 
 """
     join_iteratively(
