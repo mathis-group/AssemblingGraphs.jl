@@ -462,7 +462,7 @@ Merge two randomly selected graphs with controlled size constraints.
 # Arguments
 - `gs::Vector{<:AbstractGraph}`: Collection of graphs to sample from
 - `p_join_by_largest::Float64`: (optional) Probability (0-1) of using `:largest` vs `:random` join strategy
-- `join_by::Symbol=:largest`: Method for selecting initial graph (when not using probability)
+- `join_by`: Method for selecting graphs (`:random` or `:largest`). Ignored if `p_join_by_largest` is provided
 - `rng::AbstractRNG=Random.default_rng()`: Random number generator
 - `merge_style::Symbol=:unconstrained`: Size control style:
     * `:unconstrained`: Result can be any valid size
@@ -552,25 +552,20 @@ end
 
 
 """
-    join_iteratively(
-        gs, 
-        iterations::Integer=50; 
-        n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, 
-        join_by=:random, 
-        rng::AbstractRNG=Random.default_rng(),
-        collect_data::Bool=false
-    )
+    join_iteratively(gs, iterations::Integer=50; kwargs...)
+    join_iteratively(gs, iterations::Integer=50, p_join_by_largest; kwargs...)
 
 Join graphs iteratively by merging nodes based on specified criteria.
 
 # Arguments 
 - `gs`: An array of graphs to be joined
 - `iterations`: Number of iterations to perform join operations (default: 50)
+- `p_join_by_largest::Float64`: (optional) Probability (0-1) of using `:largest` vs `:random` join strategy
 - `n_nodes_to_merge`: Number of nodes to merge from selected graphs. Can be:
     * `Integer`: Fixed number of nodes to merge
     * `Vector{Integer}`: Random selection from these values
     * `nothing`: Random selection based on graph constraints (default)
-- `join_by`: Method for selecting graphs to join (`:random` or `:largest`)
+- `join_by`: Method for selecting graphs (`:random` or `:largest`). Ignored if `p_join_by_largest` is provided
 - `rng`: Random number generator for reproducibility
 - `collect_data`: Whether to collect and return detailed metrics about the joining process
 
@@ -652,6 +647,60 @@ function join_iteratively(
         n_edges_lost_by_iteration = data.edges_lost,
         n_nodes_to_merge_by_iteration = data.nodes_merged
     ) : gs_joined
+end
+
+function join_iteratively(
+    gs, 
+    iterations::Integer=50,
+    p_join_by_largest; 
+    n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, 
+    rng::AbstractRNG=Random.default_rng(),
+    collect_data::Bool=false
+    )
+
+    gs_joined = deepcopy(gs)
+    
+    # Initialize data collection vectors if needed
+    data = collect_data ? (
+        gs_largest = Vector{SimpleGraph{Int}}(),
+        parents = Vector{Tuple{SimpleGraph{Int}, SimpleGraph{Int}}}(),
+        edges_lost = Vector{Int}(),
+        nodes_merged = Vector{Int}()
+    ) : nothing
+
+    for i in 1:iterations
+        
+        rand() < p_join_by_largest ? join_by=:largest : join_by=:random
+
+        # Always collect all data internally
+        result = join_on_random_graphs(
+            gs_joined,
+            join_by=join_by,
+            rng=rng,
+            n_nodes_to_merge=n_nodes_to_merge,
+            collect_data=true  # Always collect data
+        )
+        
+        push!(gs_joined, result.g_joined)
+        
+        # Store additional data if requested
+        if collect_data
+            push!(data.gs_largest, sort(gs_joined, by = x -> nv(x), rev = true)[1])
+            push!(data.parents, (result.g1, result.g2))
+            push!(data.edges_lost, n_edges_lost(result.g1, result.g2, result.g_joined))
+            push!(data.nodes_merged, result.n_nodes_to_merge)
+        end
+    end
+
+    # Return appropriate data based on collect_data flag
+    return collect_data ? (
+        gs_joined = gs_joined,
+        gs_largest_by_iteration = data.gs_largest,
+        parents_by_iteration = data.parents,
+        n_edges_lost_by_iteration = data.edges_lost,
+        n_nodes_to_merge_by_iteration = data.nodes_merged
+    ) : gs_joined
+
 end
 
 """
@@ -743,6 +792,64 @@ function join_iteratively_control(
         n_nodes_to_merge_by_iteration = data.nodes_merged
     ) : gs_joined
     
+end
+
+function join_iteratively_control(
+    gs_reference,
+    steps_from_end, # when to diverge from gs_reference 
+    p_join_by_largest;
+    rng::AbstractRNG = Random.default_rng(),
+    merge_style=:unconstrained,
+    collect_data::Bool=false
+)
+
+    gs_joined = gs_reference[1:end-steps_from_end]
+    gs_to_redo = gs_reference[end-steps_from_end+1:end] # steps of the graph assembly which will be regenerated
+    
+    # Initialize data collection vectors if needed
+    data = collect_data ? (
+        gs_largest = Vector{SimpleGraph{Int}}(),
+        parents = Vector{Tuple{SimpleGraph{Int}, SimpleGraph{Int}}}(),
+        edges_lost = Vector{Int}(),
+        nodes_merged = Vector{Int}()
+    ) : nothing
+
+
+    for i in 1:steps_from_end
+        println("end-$(steps_from_end-i+1)")
+
+        rand() < p_join_by_largest ? join_by=:largest : join_by=:random
+        
+        # First get the graphs to merge and number of nodes
+        result = join_on_random_graphs_with_size_control(
+            gs_joined; 
+            join_by=join_by,
+            rng=rng,
+            merge_style=merge_style,
+            min_nodes = nv(gs_to_redo[i]),
+            collect_data=collect_data # this is ignored if merge_style=:unconstrained
+        )
+
+        push!(gs_joined, result.g_joined)
+
+        # Store additional data if requested
+        if collect_data
+            push!(data.gs_largest, sort(gs_joined, by = x -> nv(x), rev = true)[1])
+            push!(data.parents, (result.g1, result.g2))
+            push!(data.edges_lost, n_edges_lost(result.g1, result.g2, result.g_joined))
+            push!(data.nodes_merged, result.n_nodes_to_merge)
+        end
+    end
+
+    # Return appropriate data based on collect_data flag
+    return collect_data ? (
+        gs_joined = gs_joined,
+        gs_largest_by_iteration = data.gs_largest,
+        parents_by_iteration = data.parents,
+        n_edges_lost_by_iteration = data.edges_lost,
+        n_nodes_to_merge_by_iteration = data.nodes_merged
+    ) : gs_joined
+
 end
 
 """
