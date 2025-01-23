@@ -406,8 +406,66 @@ function join_on_random_graphs(
 
     g_joined
 
-    
+end
 
+"""
+    join_on_random_graphs(
+        gs,
+        p_join_by_largest;
+        rng::AbstractRNG=Random.default_rng(),
+        max_nodes_after_merge::Union{Integer,Nothing}=nothing, 
+        n_nodes_to_merge::Union{Integer,Nothing}=nothing,
+        collect_data::Bool=false
+    )
+
+Join two random graphs from the given collection with probabilistic selection strategy.
+
+# Arguments
+- `gs`: A collection of graphs
+- `p_join_by_largest`: Probability (between 0 and 1) of using the `:largest` join strategy instead of `:random`
+- `rng::AbstractRNG`: Random number generator (default: Random.default_rng())
+- `max_nodes_after_merge`: Maximum number of nodes allowed in merged graph (default: nothing)
+- `n_nodes_to_merge`: Number of nodes to merge from selected graphs (default: nothing)
+- `collect_data`: Whether to collect and return detailed metrics about the joining process
+
+# Returns
+If `collect_data=false` (default):
+- The merged graph
+
+If `collect_data=true`:
+Named tuple containing:
+- `g_joined`: The merged graph
+- `g1`: The first graph selected
+- `g2`: The second graph selected
+- `n_nodes_to_merge`: Number of nodes merged
+
+# Examples
+```julia
+# Join with 80% probability of using largest graph strategy
+gs = [path_graph(i) for i in 2:4]
+result = join_on_random_graphs(gs, 0.8)
+```
+"""
+function join_on_random_graphs(
+    gs,
+    p_join_by_largest;
+    rng::AbstractRNG=Random.default_rng(),
+    max_nodes_after_merge::Union{Integer,Nothing}=nothing, 
+    n_nodes_to_merge::Union{Integer,Nothing}=nothing,
+    collect_data::Bool=false
+    )
+
+    rand(1) < p_join_by_largest ? join_by=:largest : join_by=:random
+
+    join_on_random_graphs(
+        gs,
+        join_by=join_by,
+        rng=rng,
+        max_nodes_after_merge=max_nodes_after_merge,
+        n_nodes_to_merge=n_nodes_to_merge,
+        collect_data=collect_data
+    )
+    
 end
 
 # always allows for the possibility of generating random graph of same size with the target in the same number of steps
@@ -461,7 +519,9 @@ function join_on_random_graphs_with_size_control(
     rng::AbstractRNG=Random.default_rng(),
     merge_style::Symbol=:unconstrained,
     min_nodes::Integer=0,  # minimum number of nodes to contain in merged graph
-    collect_data = false)
+    collect_data = false
+    )
+    
     # Pick graphs
     g1, g2 = pick_two_graphs_with_minimum_combined_size(gs, min_nodes; join_by=join_by, rng=rng)
     n_nodes_to_merge = choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
