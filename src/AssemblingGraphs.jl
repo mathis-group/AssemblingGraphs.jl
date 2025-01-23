@@ -511,7 +511,10 @@ function join_iteratively(
     for i in 1:iterations
         g1, g2 = pick_two_random_graphs(gs_joined, join_by=join_by, rng=rng)
         join_node_arg = choose_n_nodes_to_merge(n_nodes_to_merge, rng=rng)
-        g_joined = join_on_random_graphs(gs_joined, join_by=join_by, n_nodes_to_merge=join_node_arg, rng=rng)
+        if isnothing(join_node_arg)
+            join_node_arg = sample(rng, choose_n_nodes_to_merge_range(g1, g2))
+        end
+        g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=join_node_arg, rng=rng)
         push!(gs_joined, g_joined)
 
         if collect_data
