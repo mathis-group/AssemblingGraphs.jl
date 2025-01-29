@@ -658,10 +658,9 @@ function join_iteratively(
         # Always collect all data internally
         result = _join_on_random_graphs_internal(
             gs_joined,
-            p_force_largest=p_force_largest,
-            rng=rng,
-            n_nodes_to_merge=n_nodes_to_merge,
-            collect_data=true
+            p_force_largest,
+            rng,
+            n_nodes_to_merge
         )
         
         push!(gs_joined, result.g_joined)
@@ -746,8 +745,8 @@ function join_iteratively_control(
         
         # First get the graphs to merge and number of nodes
         result = join_on_random_graphs_with_size_control(
-            gs_joined; 
-            p_force_largest=p_force_largest,
+            gs_joined, 
+            p_force_largest;
             rng=rng,
             merge_style=merge_style,
             min_nodes = nv(gs_to_redo[i]),
