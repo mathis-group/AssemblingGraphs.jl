@@ -670,7 +670,7 @@ end
     join_iteratively_control(
         gs_reference,
         steps_from_end; # when to diverge from gs_reference 
-        join_by=:random, 
+        p_force_largest::Real=0,
         rng::AbstractRNG = Random.default_rng(),
         merge_style=:unconstrained,
         collect_data::Bool=false
@@ -681,7 +681,7 @@ Create a controlled variation of a reference graph assembly sequence by divergin
 # Arguments
 - `gs_reference`: Reference sequence of graphs showing the assembly history
 - `steps_from_end`: Number of steps from the end at which to start diverging from the reference sequence
-- `join_by::Symbol=:random`: Method for selecting graphs to join (`:random` or `:largest`)
+- `p_force_largest::Real=0`: Probability (0-1) of forcing one of the selected graphs to be a largest graph. NOTE: At 0, all graphs, including the largest, have an equal chance to be chosen.
 - `rng::AbstractRNG=Random.default_rng()`: Random number generator for reproducibility
 - `merge_style::Symbol=:unconstrained`: Size control style for merging:
     * `:unconstrained`: Result can be any valid size
@@ -705,7 +705,7 @@ gs_variant = join_iteratively_control(gs_ref, 2, merge_style=:exact)
 function join_iteratively_control(
     gs_reference,
     steps_from_end; # when to diverge from gs_reference 
-    join_by=:random, 
+    p_force_largest::Real=0,
     rng::AbstractRNG = Random.default_rng(),
     merge_style=:unconstrained,
     collect_data::Bool=false
@@ -728,7 +728,7 @@ function join_iteratively_control(
         # First get the graphs to merge and number of nodes
         result = join_on_random_graphs_with_size_control(
             gs_joined; 
-            join_by=join_by,
+            p_force_largest=p_force_largest,
             rng=rng,
             merge_style=merge_style,
             min_nodes = nv(gs_to_redo[i]),
@@ -755,64 +755,6 @@ function join_iteratively_control(
         n_nodes_to_merge_by_iteration = data.nodes_merged
     ) : gs_joined
     
-end
-
-function join_iteratively_control(
-    gs_reference,
-    steps_from_end, # when to diverge from gs_reference 
-    p_join_by_largest;
-    rng::AbstractRNG = Random.default_rng(),
-    merge_style=:unconstrained,
-    collect_data::Bool=false
-)
-
-    gs_joined = gs_reference[1:end-steps_from_end]
-    gs_to_redo = gs_reference[end-steps_from_end+1:end] # steps of the graph assembly which will be regenerated
-    
-    # Initialize data collection vectors if needed
-    data = collect_data ? (
-        gs_largest = Vector{SimpleGraph{Int}}(),
-        parents = Vector{Tuple{SimpleGraph{Int}, SimpleGraph{Int}}}(),
-        edges_lost = Vector{Int}(),
-        nodes_merged = Vector{Int}()
-    ) : nothing
-
-
-    for i in 1:steps_from_end
-        println("end-$(steps_from_end-i+1)")
-
-        rand() < p_join_by_largest ? join_by=:largest : join_by=:random
-        
-        # First get the graphs to merge and number of nodes
-        result = join_on_random_graphs_with_size_control(
-            gs_joined; 
-            join_by=join_by,
-            rng=rng,
-            merge_style=merge_style,
-            min_nodes = nv(gs_to_redo[i]),
-            collect_data=collect_data # this is ignored if merge_style=:unconstrained
-        )
-
-        push!(gs_joined, result.g_joined)
-
-        # Store additional data if requested
-        if collect_data
-            push!(data.gs_largest, sort(gs_joined, by = x -> nv(x), rev = true)[1])
-            push!(data.parents, (result.g1, result.g2))
-            push!(data.edges_lost, n_edges_lost(result.g1, result.g2, result.g_joined))
-            push!(data.nodes_merged, result.n_nodes_to_merge)
-        end
-    end
-
-    # Return appropriate data based on collect_data flag
-    return collect_data ? (
-        gs_joined = gs_joined,
-        gs_largest_by_iteration = data.gs_largest,
-        parents_by_iteration = data.parents,
-        n_edges_lost_by_iteration = data.edges_lost,
-        n_nodes_to_merge_by_iteration = data.nodes_merged
-    ) : gs_joined
-
 end
 
 """
