@@ -391,15 +391,11 @@ end
 # Public interface functions
 """
     join_on_random_graphs(gs; p_force_largest=:random, rng=Random.default_rng(), collect_data=false)
-    join_on_random_graphs(gs; n_nodes_to_merge, p_force_largest=:random, rng=Random.default_rng(), collect_data=false)
-    join_on_random_graphs(gs; g_joined_size_limit, p_force_largest=:random, rng=Random.default_rng(), collect_data=false)
 
-Join two randomly selected graphs from a collection.
+Join two randomly selected graphs from a collection, randomly selecting the number of nodes to join on.
 
 # Arguments
 - `gs`: A collection of graphs
-- `n_nodes_to_merge::Integer`: (required for method 2) Number of nodes to merge between graphs
-- `g_joined_size_limit::Integer`: (required for method 3) Maximum number of nodes allowed in merged graph
 - `p_force_largest::Real=:random`: Probability (0-1) of using `:largest` vs `:random` join strategy
 - `rng::AbstractRNG=Random.default_rng()`: Random number generator
 - `collect_data::Bool=false`: Whether to collect detailed metrics
@@ -421,12 +417,6 @@ Named tuple containing:
 gs = [path_graph(i) for i in 2:4]
 result = join_on_random_graphs(gs)
 
-# Specifying exact number of nodes to merge
-result = join_on_random_graphs(gs, n_nodes_to_merge=2)
-
-# Specifying maximum size of merged graph
-result = join_on_random_graphs(gs, g_joined_size_limit=6)
-
 # Using probabilistic join strategy (80% largest, 20% random) with data collection
 result = join_on_random_graphs(gs, p_force_largest=0.8, collect_data=true)
 ```
@@ -441,6 +431,38 @@ function join_on_random_graphs(
     return collect_data ? result : result.g_joined
 end
 
+"""
+    join_on_random_graphs_merge_limited(gs; n_nodes_to_merge, p_force_largest=:random, rng=Random.default_rng(), collect_data=false)
+
+Join two randomly selected graphs from a collection, such that the joined graphs merge on a specific number of nodes.
+
+# Arguments
+- `gs`: A collection of graphs
+- `n_nodes_to_merge::Integer`: Number of nodes to merge between graphs
+- `p_force_largest::Real=:random`: Probability (0-1) of using `:largest` vs `:random` join strategy
+- `rng::AbstractRNG=Random.default_rng()`: Random number generator
+- `collect_data::Bool=false`: Whether to collect detailed metrics
+
+# Returns
+If `collect_data=false` (default):
+- The merged graph
+
+If `collect_data=true`:
+Named tuple containing:
+- `g_joined`: The merged graph
+- `g1`: First selected graph
+- `g2`: Second selected graph
+- `n_nodes_to_merge`: Number of nodes merged
+
+# Examples
+```julia
+# Basic usage with default parameters
+gs = [path_graph(i) for i in 2:4]
+
+# Specifying exact number of nodes to merge
+result = join_on_random_graphs(gs, n_nodes_to_merge=2)
+```
+"""
 function join_on_random_graphs_merge_limited(
     gs,
     n_nodes_to_merge::Integer;
@@ -452,6 +474,39 @@ function join_on_random_graphs_merge_limited(
     return collect_data ? result : result.g_joined
 end
 
+"""
+    join_on_random_graphs_size_limited(gs, g_joined_size_limit; p_force_largest=:random, rng=Random.default_rng(), collect_data=false)
+
+Join two randomly selected graphs from a collection, such that the joined graph is under the size limit.
+
+# Arguments
+- `gs`: A collection of graphs
+- `g_joined_size_limit::Integer`: Maximum number of nodes allowed in merged graph
+- `p_force_largest::Real=:random`: Probability (0-1) of using `:largest` vs `:random` join strategy
+- `rng::AbstractRNG=Random.default_rng()`: Random number generator
+- `collect_data::Bool=false`: Whether to collect detailed metrics
+
+# Returns
+If `collect_data=false` (default):
+- The merged graph
+
+If `collect_data=true`:
+Named tuple containing:
+- `g_joined`: The merged graph
+- `g1`: First selected graph
+- `g2`: Second selected graph
+- `n_nodes_to_merge`: Number of nodes merged
+
+# Examples
+```julia
+# Basic usage with default parameters
+gs = [path_graph(i) for i in 2:4]
+result = join_on_random_graphs(gs)
+
+# Specifying maximum size of merged graph
+result = join_on_random_graphs_size_limited(gs, g_joined_size_limit=6)
+```
+"""
 function join_on_random_graphs_size_limited(
     gs,
     g_joined_size_limit::Integer;
