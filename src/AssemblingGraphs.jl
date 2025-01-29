@@ -269,6 +269,29 @@ function choose_n_nodes_to_merge(
     end
 end
 
+choose_n_nodes_to_merge(n_nodes_to_merge::Nothing; rng::AbstractRNG=Random.default_rng()) = nothing
+choose_n_nodes_to_merge(n_nodes_to_merge::Integer; rng::AbstractRNG=Random.default_rng()) = n_nodes_to_merge
+choose_n_nodes_to_merge(n_nodes_to_merge::Vector{Integer}; rng::AbstractRNG=Random.default_rng()) = sample(rng, n_nodes_to_merge)
+function choose_n_nodes_to_merge(
+    n_nodes_to_merge::UnitRange,
+    d::Distribution; 
+    rng::AbstractRNG=Random.default_rng(),
+    kwargs...
+    )
+
+    if λ == :mean
+
+    Truncated(Poisson(10),4,6)
+
+    if n_nodes_to_merge==Poisson
+
+    
+
+    sample(rng, n_nodes_to_merge)
+
+end
+
+
 function choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
 
     # Number of nodes to merge for an exact size
