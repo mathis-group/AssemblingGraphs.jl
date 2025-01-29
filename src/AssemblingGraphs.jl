@@ -255,41 +255,23 @@ g1, g2 = path_graph(3), path_graph(4)
 choose_n_nodes_to_merge(g1, g2, :exact, 5)  # Returns nodes to merge for exact size of 5
 ```
 """
-function choose_n_nodes_to_merge(
-    n_nodes_to_merge::Union{Integer,Vector{Integer},Nothing}; 
-    rng::AbstractRNG=Random.default_rng()
-    )
+# function choose_n_nodes_to_merge(
+#     n_nodes_to_merge::Union{Integer,Vector{Integer},Nothing}; 
+#     rng::AbstractRNG=Random.default_rng()
+#     )
 
-    if isnothing(n_nodes_to_merge)
-        return nothing
-    elseif n_nodes_to_merge isa Integer
-        return n_nodes_to_merge
-    elseif n_nodes_to_merge isa Vector{Integer}
-        return sample(rng, n_nodes_to_merge)
-    end
-end
+#     if isnothing(n_nodes_to_merge)
+#         return nothing
+#     elseif n_nodes_to_merge isa Integer
+#         return n_nodes_to_merge
+#     elseif n_nodes_to_merge isa Vector{Integer}
+#         return sample(rng, n_nodes_to_merge)
+#     end
+# end
 
 choose_n_nodes_to_merge(n_nodes_to_merge::Nothing; rng::AbstractRNG=Random.default_rng()) = nothing
 choose_n_nodes_to_merge(n_nodes_to_merge::Integer; rng::AbstractRNG=Random.default_rng()) = n_nodes_to_merge
 choose_n_nodes_to_merge(n_nodes_to_merge::Vector{Integer}; rng::AbstractRNG=Random.default_rng()) = sample(rng, n_nodes_to_merge)
-function choose_n_nodes_to_merge(
-    n_nodes_to_merge::UnitRange,
-    d::Distribution; 
-    rng::AbstractRNG=Random.default_rng(),
-    kwargs...
-    )
-
-    if λ == :mean
-
-    Truncated(Poisson(10),4,6)
-
-    if n_nodes_to_merge==Poisson
-
-    
-
-    sample(rng, n_nodes_to_merge)
-
-end
 
 
 function choose_n_nodes_to_merge(g1, g2, merge_style, min_nodes; rng=Random.default_rng())
@@ -417,62 +399,67 @@ result = join_on_random_graphs(gs, collect_data=true)
 # Throws
 - `DomainError`: If both `max_nodes_after_merge` and `n_nodes_to_merge` are specified
 """
-function join_on_random_graphs(
-    gs; 
-    join_by=:random, 
-    rng::AbstractRNG=Random.default_rng(),
-    max_nodes_after_merge::Union{Integer,Nothing}=nothing, 
+function _join_on_random_graphs_internal(
+    gs,
+    p_force_largest::Real,
+    rng::AbstractRNG,
     n_nodes_to_merge::Union{Integer,Nothing}=nothing,
-    collect_data::Bool=false
-    )
-    # Validate max_nodes_after_merge and n_nodes_to_merge
-    if !isnothing(max_nodes_after_merge) && !isnothing(n_nodes_to_merge)
-        throw(DomainError(max_nodes_after_merge, "max_nodes_after_merge and n_nodes_to_merge cannot both be specified"))
-    end
+    max_nodes_after_merge::Union{Integer,Nothing}=nothing
+)
+    # Determine join strategy
+    join_by = rand(rng) < p_force_largest ? :largest : :random
+    
     # Pick graphs
     g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
     @show nv(g1), nv(g2)
-    # Decide the number of nodes to merge
-    if isnothing(n_nodes_to_merge)
-        n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_max=max_nodes_after_merge))
-        @show n_nodes_to_merge
+    
+    # Determine number of nodes to merge based on provided constraints
+    nodes_to_merge = if !isnothing(n_nodes_to_merge)
+        n_nodes_to_merge
+    elseif !isnothing(max_nodes_after_merge)
+        sample(rng, choose_n_nodes_to_merge_range(g1, g2, merged_max=max_nodes_after_merge))
+    else
+        sample(rng, choose_n_nodes_to_merge_range(g1, g2))
     end
+    @show nodes_to_merge
+    
+    # Join the graphs
+    g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=nodes_to_merge, rng=rng)
+    
+    return (g_joined=g_joined, g1=g1, g2=g2, n_nodes_to_merge=nodes_to_merge)
+end
 
-    g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
-
-    if collect_data
-        return(
-            g_joined = g_joined, 
-            g1 = g1, 
-            g2 = g2,
-            n_nodes_to_merge = n_nodes_to_merge
-        )
-    end 
-
-    g_joined
-
+# Public interface functions
+function join_on_random_graphs(
+    gs;
+    p_force_largest::Real=:random,
+    rng::AbstractRNG=Random.default_rng(),
+    collect_data::Bool=false
+)
+    result = _join_on_random_graphs_internal(gs, p_force_largest, rng)
+    return collect_data ? result : result.g_joined
 end
 
 function join_on_random_graphs(
-    gs,
-    p_join_by_largest;
+    gs;
+    n_nodes_to_merge::Integer,
+    p_force_largest::Real=:random,
     rng::AbstractRNG=Random.default_rng(),
-    max_nodes_after_merge::Union{Integer,Nothing}=nothing, 
-    n_nodes_to_merge::Union{Integer,Nothing}=nothing,
     collect_data::Bool=false
-    )
+)
+    result = _join_on_random_graphs_internal(gs, p_force_largest, rng, n_nodes_to_merge)
+    return collect_data ? result : result.g_joined
+end
 
-    rand() < p_join_by_largest ? join_by=:largest : join_by=:random
-
-    join_on_random_graphs(
-        gs,
-        join_by=join_by,
-        rng=rng,
-        max_nodes_after_merge=max_nodes_after_merge,
-        n_nodes_to_merge=n_nodes_to_merge,
-        collect_data=collect_data
-    )
-    
+function join_on_random_graphs(
+    gs;
+    max_nodes_after_merge::Integer,
+    p_force_largest::Real=:random,
+    rng::AbstractRNG=Random.default_rng(),
+    collect_data::Bool=false
+)
+    result = _join_on_random_graphs_internal(gs, p_force_largest, rng, nothing, max_nodes_after_merge)
+    return collect_data ? result : result.g_joined
 end
 
 # always allows for the possibility of generating random graph of same size with the target in the same number of steps
