@@ -363,7 +363,7 @@ function _join_on_random_graphs_internal(
     p_force_largest::Real,
     rng::AbstractRNG,
     n_nodes_to_merge::Union{Integer,Nothing}=nothing,
-    max_nodes_after_merge::Union{Integer,Nothing}=nothing
+    g_joined_size_limit::Union{Integer,Nothing}=nothing
 )
     # Determine join strategy
     join_by = rand(rng) < p_force_largest ? :largest : :random
@@ -375,8 +375,8 @@ function _join_on_random_graphs_internal(
     # Determine number of nodes to merge based on provided constraints
     nodes_to_merge = if !isnothing(n_nodes_to_merge)
         n_nodes_to_merge
-    elseif !isnothing(max_nodes_after_merge)
-        sample(rng, choose_n_nodes_to_merge_range(g1, g2, merged_max=max_nodes_after_merge))
+    elseif !isnothing(g_joined_size_limit)
+        sample(rng, choose_n_nodes_to_merge_range(g1, g2, merged_max=g_joined_size_limit))
     else
         sample(rng, choose_n_nodes_to_merge_range(g1, g2))
     end
@@ -392,14 +392,14 @@ end
 """
     join_on_random_graphs(gs; p_force_largest=:random, rng=Random.default_rng(), collect_data=false)
     join_on_random_graphs(gs; n_nodes_to_merge, p_force_largest=:random, rng=Random.default_rng(), collect_data=false)
-    join_on_random_graphs(gs; max_nodes_after_merge, p_force_largest=:random, rng=Random.default_rng(), collect_data=false)
+    join_on_random_graphs(gs; g_joined_size_limit, p_force_largest=:random, rng=Random.default_rng(), collect_data=false)
 
 Join two randomly selected graphs from a collection.
 
 # Arguments
 - `gs`: A collection of graphs
 - `n_nodes_to_merge::Integer`: (required for method 2) Number of nodes to merge between graphs
-- `max_nodes_after_merge::Integer`: (required for method 3) Maximum number of nodes allowed in merged graph
+- `g_joined_size_limit::Integer`: (required for method 3) Maximum number of nodes allowed in merged graph
 - `p_force_largest::Real=:random`: Probability (0-1) of using `:largest` vs `:random` join strategy
 - `rng::AbstractRNG=Random.default_rng()`: Random number generator
 - `collect_data::Bool=false`: Whether to collect detailed metrics
@@ -425,7 +425,7 @@ result = join_on_random_graphs(gs)
 result = join_on_random_graphs(gs, n_nodes_to_merge=2)
 
 # Specifying maximum size of merged graph
-result = join_on_random_graphs(gs, max_nodes_after_merge=6)
+result = join_on_random_graphs(gs, g_joined_size_limit=6)
 
 # Using probabilistic join strategy (80% largest, 20% random) with data collection
 result = join_on_random_graphs(gs, p_force_largest=0.8, collect_data=true)
@@ -433,7 +433,7 @@ result = join_on_random_graphs(gs, p_force_largest=0.8, collect_data=true)
 """
 function join_on_random_graphs(
     gs;
-    p_force_largest::Real=:random,
+    p_force_largest::Real=0,
     rng::AbstractRNG=Random.default_rng(),
     collect_data::Bool=false
 )
@@ -441,10 +441,10 @@ function join_on_random_graphs(
     return collect_data ? result : result.g_joined
 end
 
-function join_on_random_graphs(
-    gs;
-    n_nodes_to_merge::Integer,
-    p_force_largest::Real=:random,
+function join_on_random_graphs_merge_limited(
+    gs,
+    n_nodes_to_merge::Integer;
+    p_force_largest::Real=0,
     rng::AbstractRNG=Random.default_rng(),
     collect_data::Bool=false
 )
@@ -452,14 +452,14 @@ function join_on_random_graphs(
     return collect_data ? result : result.g_joined
 end
 
-function join_on_random_graphs(
-    gs;
-    max_nodes_after_merge::Integer,
-    p_force_largest::Real=:random,
+function join_on_random_graphs_size_limited(
+    gs,
+    g_joined_size_limit::Integer;
+    p_force_largest::Real=0,
     rng::AbstractRNG=Random.default_rng(),
     collect_data::Bool=false
 )
-    result = _join_on_random_graphs_internal(gs, p_force_largest, rng, nothing, max_nodes_after_merge)
+    result = _join_on_random_graphs_internal(gs, p_force_largest, rng, nothing, g_joined_size_limit)
     return collect_data ? result : result.g_joined
 end
 
