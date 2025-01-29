@@ -270,10 +270,10 @@ julia> choose_n_nodes_to_merge_range(g1, g2) # Basic range computation
 
 julia> g1, g2 = path_graph(10), path_graph(5); # With size constraints
 
-julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=9)
+julia> choose_n_nodes_to_merge_range(g1, g2, :geq, 9)
 1:5
 
-julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=11)
+julia> choose_n_nodes_to_merge_range(g1, g2, :geq, 11)
 1:4
 
 julia> choose_n_nodes_to_merge_range(g1, g2, :exact, 12) # Using merge styles
@@ -282,18 +282,51 @@ julia> choose_n_nodes_to_merge_range(g1, g2, :exact, 12) # Using merge styles
 julia> choose_n_nodes_to_merge_range(g1, g2, :leq, 12)
 3:5
 
-julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=15) # Error cases
-ERROR: DomainError with 15
+julia> choose_n_nodes_to_merge_range(g1, g2, :geq, -11)
+1:5
 
-julia> choose_n_nodes_to_merge_range(g1, g2, merged_max=9)
-ERROR: DomainError with 9
+julia> choose_n_nodes_to_merge_range(g1, g2, :leq, 1000)
+1:5
+
+julia> choose_n_nodes_to_merge_range(g1, g2, :geq, 15) # Error cases
+ERROR: DomainError
+
+julia> choose_n_nodes_to_merge_range(g1, g2, :leq, 9)
+ERROR: DomainError
+
+julia> choose_n_nodes_to_merge_range(g1, g2, :exact, 0)
+ERROR: DomainError
+
+julia> choose_n_nodes_to_merge_range(g1, g2, :exact, 1000)
+ERROR: DomainError
 ```
 """
 function choose_n_nodes_to_merge_range(g1, g2, merge_style, nv_joined)
 
     # Number of nodes to merge for an exact size
     nv1, nv2 = nv(g1), nv(g2)
+    nv_joined_max = nv1+nv2-1
+
+    # Check if the desired graph is possible to reach
     n_nodes_to_merge_exact = nv1 + nv2 - nv_joined
+    if merge_style == :exact
+        if n_nodes_to_merge_exact < 1
+            throw(DomainError("No valid number of nodes for an exact merge"))
+        elseif n_nodes_to_merge_exact > nv_joined_max 
+            throw(DomainError("No valid number of nodes for an exact merge"))
+        elseif n_nodes_to_merge_exact > minimum([nv1, nv2]) 
+            throw(DomainError("No valid number of nodes for an exact merge"))
+        end 
+    elseif merge_style==:leq
+        nv_joined < maximum([nv1, nv2]) && throw(DomainError(nv_joined, "Merged graph can't have less nodes than the largest graph"))
+    elseif merge_style==:geq
+        nv_joined > (nv1 + nv2 - 1) && throw(DomainError(nv_joined, "Merged graph can't have more nodes than nv1+nv2-1"))
+    end
+
+    # If the desired constraints are too relaxed, set bounds within range of maximum flexibility
+    nv_joined = (nv_joined < 1) ? 1 : (nv_joined > nv_joined_max) ? nv_joined_max : nv_joined
+    n_nodes_to_merge_exact = nv1 + nv2 - nv_joined
+
     # Decide the number of nodes to merge
     if merge_style==:unconstrained
         # can lead to graph smaller, larger, or same size as target; ignores nv_joined
@@ -306,11 +339,14 @@ function choose_n_nodes_to_merge_range(g1, g2, merge_style, nv_joined)
         n_nodes_to_merge_range = n_nodes_to_merge_exact:minimum([nv1, nv2]) #choose_n_nodes_to_merge_range(g1, g2, merged_min=n_nodes_to_merge_exact) # change to merged_min
     elseif merge_style==:geq
         # graph will be the same size as the target, or larger (possible that constraints will prevent larger)
-        n_nodes_to_merge_range = 1:n_nodes_to_merge_exact #choose_n_nodes_to_merge_range(g1, g2, merged_min=n_nodes_to_merge_exact)
+        n_nodes_to_merge_range = 1:minimum([n_nodes_to_merge_exact,minimum([nv1, nv2])]) #choose_n_nodes_to_merge_range(g1, g2, merged_min=n_nodes_to_merge_exact)
     end
 
     n_nodes_to_merge_range
 end
+
+# Ignores the last argument
+choose_n_nodes_to_merge_range(g1::AbstractGraph, g2::AbstractGraph) = choose_n_nodes_to_merge_range(g1, g2, :unconstrained, 0)
 
 # function choose_n_nodes_to_merge_range(g1, g2; merged_min=nothing, merged_max=nothing)
 #     nv1, nv2 = nv(g1), nv(g2)
