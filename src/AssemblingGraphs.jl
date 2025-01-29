@@ -348,24 +348,6 @@ end
 # Ignores the last argument
 choose_n_nodes_to_merge_range(g1::AbstractGraph, g2::AbstractGraph) = choose_n_nodes_to_merge_range(g1, g2, :unconstrained, 0)
 
-# function choose_n_nodes_to_merge_range(g1, g2; merged_min=nothing, merged_max=nothing)
-#     nv1, nv2 = nv(g1), nv(g2)
-#     merged_min = isnothing(merged_min) ? maximum([nv1, nv2]) : merged_min
-#     merged_max = isnothing(merged_max) ? (nv1 + nv2 - 1) : merged_max
-#     max_m = minimum([minimum([nv1, nv2]), nv1 + nv2 - merged_min])
-#     min_m = maximum([1, nv2 + nv1 - merged_max])
-
-#     if merged_max < maximum([nv1, nv2])
-#         throw(DomainError(merged_max, 
-#             "Merged graph can't have less nodes than max(nv1, nv2)"))
-#     elseif max_m <= 0
-#         throw(DomainError(merged_min, 
-#             "Merged graph can't have more nodes than nv1+nv2-1"))
-#     end
-
-#     return min_m:max_m
-# end
-
 # Called by join_on_random_graphs
 function _join_on_random_graphs_internal(
     gs,
