@@ -362,13 +362,13 @@ end
 
 # Public interface functions
 """
-    join_on_random_graphs(gs; p_force_largest=:random, rng=Random.default_rng(), collect_data=false)
+    join_on_random_graphs(gs; p_force_largest=0, rng=Random.default_rng(), collect_data=false)
 
 Join two randomly selected graphs from a collection, randomly selecting the number of nodes to join on.
 
 # Arguments
 - `gs`: A collection of graphs
-- `p_force_largest::Real=:random`: Probability (0-1) of using `:largest` vs `:random` join strategy
+- `p_force_largest::Real=0`: Probability (0-1) of forcing one of the selected graphs to be a largest graph. NOTE: At 0, all graphs, including the largest, have an equal chance to be chosen.
 - `rng::AbstractRNG=Random.default_rng()`: Random number generator
 - `collect_data::Bool=false`: Whether to collect detailed metrics
 
@@ -404,14 +404,14 @@ function join_on_random_graphs(
 end
 
 """
-    join_on_random_graphs_merge_limited(gs; n_nodes_to_merge, p_force_largest=:random, rng=Random.default_rng(), collect_data=false)
+    join_on_random_graphs_merge_limited(gs; n_nodes_to_merge, p_force_largest=0, rng=Random.default_rng(), collect_data=false)
 
 Join two randomly selected graphs from a collection on a specific number of nodes.
 
 # Arguments
 - `gs`: A collection of graphs
 - `n_nodes_to_merge::Integer`: Number of nodes to merge between graphs
-- `p_force_largest::Real=:random`: Probability (0-1) of using `:largest` vs `:random` join strategy
+- `p_force_largest::Real=0`: Probability (0-1) of forcing one of the selected graphs to be a largest graph. NOTE: At 0, all graphs, including the largest, have an equal chance to be chosen.
 - `rng::AbstractRNG=Random.default_rng()`: Random number generator
 - `collect_data::Bool=false`: Whether to collect detailed metrics
 
@@ -447,14 +447,14 @@ function join_on_random_graphs_merge_limited(
 end
 
 """
-    join_on_random_graphs_size_limited(gs, g_joined_size_limit; p_force_largest=:random, rng=Random.default_rng(), collect_data=false)
+    join_on_random_graphs_size_limited(gs, g_joined_size_limit; p_force_largest=0, rng=Random.default_rng(), collect_data=false)
 
 Join two randomly selected graphs from a collection, such that the joined graph is under the size limit.
 
 # Arguments
 - `gs`: A collection of graphs
 - `g_joined_size_limit::Integer`: Maximum number of nodes allowed in merged graph
-- `p_force_largest::Real=:random`: Probability (0-1) of using `:largest` vs `:random` join strategy
+- `p_force_largest::Real=0`: Probability (0-1) of forcing one of the selected graphs to be a largest graph. NOTE: At 0, all graphs, including the largest, have an equal chance to be chosen.
 - `rng::AbstractRNG=Random.default_rng()`: Random number generator
 - `collect_data::Bool=false`: Whether to collect detailed metrics
 
@@ -492,15 +492,13 @@ end
 
 # always allows for the possibility of generating random graph of same size with the target in the same number of steps
 """
-    join_on_random_graphs_with_size_control(gs; join_by=:largest, kwargs...)
-    join_on_random_graphs_with_size_control(gs, p_join_by_largest; kwargs...)
+    join_on_random_graphs_with_size_control(gs, p_force_largest=0; kwargs...)
 
 Merge two randomly selected graphs with controlled size constraints.
 
 # Arguments
 - `gs::Vector{<:AbstractGraph}`: Collection of graphs to sample from
-- `p_join_by_largest::Float64`: (optional) Probability (0-1) of using `:largest` vs `:random` join strategy
-- `join_by`: Method for selecting graphs (`:random` or `:largest`). Ignored if `p_join_by_largest` is provided
+- `p_force_largest::Real=0`: Probability (0-1) of forcing one of the selected graphs to be a largest graph. NOTE: At 0, all graphs, including the largest, have an equal chance to be chosen.
 - `rng::AbstractRNG=Random.default_rng()`: Random number generator
 - `merge_style::Symbol=:unconstrained`: Size control style:
     * `:unconstrained`: Result can be any valid size
@@ -572,20 +570,18 @@ end
 
 
 """
-    join_iteratively(gs, iterations::Integer; kwargs...)
-    join_iteratively(gs, iterations::Integer, p_join_by_largest; kwargs...)
+    join_iteratively(gs, iterations::Integer, p_force_largest=0; kwargs...)
 
 Join graphs iteratively by merging nodes based on specified criteria.
 
 # Arguments 
 - `gs`: An array of graphs to be joined
 - `iterations`: Number of iterations to perform join operations
-- `p_join_by_largest::Float64`: (optional) Probability (0-1) of using `:largest` vs `:random` join strategy
+- `p_force_largest::Real=0`: Probability (0-1) of forcing one of the selected graphs to be a largest graph. NOTE: At 0, all graphs, including the largest, have an equal chance to be chosen.
 - `n_nodes_to_merge`: Number of nodes to merge from selected graphs. Can be:
     * `Integer`: Fixed number of nodes to merge
     * `Vector{Integer}`: Random selection from these values
     * `nothing`: Random selection based on graph constraints (default)
-- `join_by`: Method for selecting graphs (`:random` or `:largest`). Ignored if `p_join_by_largest` is provided
 - `rng`: Random number generator for reproducibility
 - `collect_data`: Whether to collect and return detailed metrics about the joining process
 
@@ -622,8 +618,8 @@ edges_lost = result.n_edges_lost_by_iteration
 function join_iteratively(
     gs, 
     iterations::Integer; 
-    n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, 
-    join_by=:random, 
+    n_nodes_to_merge::Union{Integer,Vector,UnitRange,Nothing}=nothing, 
+    p_force_largest::Real=0,
     rng::AbstractRNG=Random.default_rng(),
     collect_data::Bool=false
     )
@@ -642,9 +638,8 @@ function join_iteratively(
         # Always collect all data internally
         result = join_on_random_graphs(
             gs_joined,
-            join_by=join_by,
+            p_force_largest=p_force_largest,
             rng=rng,
-            n_nodes_to_merge=n_nodes_to_merge,
             collect_data=true  # Always collect data
         )
         
@@ -669,59 +664,59 @@ function join_iteratively(
     ) : gs_joined
 end
 
-function join_iteratively(
-    gs, 
-    iterations::Integer,
-    p_join_by_largest; 
-    n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, 
-    rng::AbstractRNG=Random.default_rng(),
-    collect_data::Bool=false
-    )
+# function join_iteratively(
+#     gs, 
+#     iterations::Integer,
+#     p_join_by_largest; 
+#     n_nodes_to_merge::Union{Integer,Vector,Nothing}=nothing, 
+#     rng::AbstractRNG=Random.default_rng(),
+#     collect_data::Bool=false
+#     )
 
-    gs_joined = deepcopy(gs)
+#     gs_joined = deepcopy(gs)
     
-    # Initialize data collection vectors if needed
-    data = collect_data ? (
-        gs_largest = Vector{SimpleGraph{Int}}(),
-        parents = Vector{Tuple{SimpleGraph{Int}, SimpleGraph{Int}}}(),
-        edges_lost = Vector{Int}(),
-        nodes_merged = Vector{Int}()
-    ) : nothing
+#     # Initialize data collection vectors if needed
+#     data = collect_data ? (
+#         gs_largest = Vector{SimpleGraph{Int}}(),
+#         parents = Vector{Tuple{SimpleGraph{Int}, SimpleGraph{Int}}}(),
+#         edges_lost = Vector{Int}(),
+#         nodes_merged = Vector{Int}()
+#     ) : nothing
 
-    for i in 1:iterations
+#     for i in 1:iterations
         
-        rand() < p_join_by_largest ? join_by=:largest : join_by=:random
+#         rand() < p_join_by_largest ? join_by=:largest : join_by=:random
 
-        # Always collect all data internally
-        result = join_on_random_graphs(
-            gs_joined,
-            join_by=join_by,
-            rng=rng,
-            n_nodes_to_merge=n_nodes_to_merge,
-            collect_data=true  # Always collect data
-        )
+#         # Always collect all data internally
+#         result = join_on_random_graphs(
+#             gs_joined,
+#             join_by=join_by,
+#             rng=rng,
+#             n_nodes_to_merge=n_nodes_to_merge,
+#             collect_data=true  # Always collect data
+#         )
         
-        push!(gs_joined, result.g_joined)
+#         push!(gs_joined, result.g_joined)
         
-        # Store additional data if requested
-        if collect_data
-            push!(data.gs_largest, sort(gs_joined, by = x -> nv(x), rev = true)[1])
-            push!(data.parents, (result.g1, result.g2))
-            push!(data.edges_lost, n_edges_lost(result.g1, result.g2, result.g_joined))
-            push!(data.nodes_merged, result.n_nodes_to_merge)
-        end
-    end
+#         # Store additional data if requested
+#         if collect_data
+#             push!(data.gs_largest, sort(gs_joined, by = x -> nv(x), rev = true)[1])
+#             push!(data.parents, (result.g1, result.g2))
+#             push!(data.edges_lost, n_edges_lost(result.g1, result.g2, result.g_joined))
+#             push!(data.nodes_merged, result.n_nodes_to_merge)
+#         end
+#     end
 
-    # Return appropriate data based on collect_data flag
-    return collect_data ? (
-        gs_joined = gs_joined,
-        gs_largest_by_iteration = data.gs_largest,
-        parents_by_iteration = data.parents,
-        n_edges_lost_by_iteration = data.edges_lost,
-        n_nodes_to_merge_by_iteration = data.nodes_merged
-    ) : gs_joined
+#     # Return appropriate data based on collect_data flag
+#     return collect_data ? (
+#         gs_joined = gs_joined,
+#         gs_largest_by_iteration = data.gs_largest,
+#         parents_by_iteration = data.parents,
+#         n_edges_lost_by_iteration = data.edges_lost,
+#         n_nodes_to_merge_by_iteration = data.nodes_merged
+#     ) : gs_joined
 
-end
+# end
 
 """
     join_iteratively_control(
