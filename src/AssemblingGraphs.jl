@@ -760,8 +760,8 @@ end
 """
     join_until(
         gs, 
-        max_nodes_after_merge; 
-        join_by = :random, 
+        g_joined_size_limit; 
+        p_force_largest::Real=0,
         rng::AbstractRNG = Random.default_rng()
         )
 
@@ -769,19 +769,19 @@ Join graphs by randomly merging nodes until a desired size is reached.
 
 # Arguments
 - `gs`: A vector of graphs to be joined.
-- `max_nodes_after_merge`: An Integer representing the maximum number of nodes in the final graph
-- `join_by`: One of `:random`, `:largest`, or `:weighted`
+- `g_joined_size_limit`: An Integer representing the maximum number of nodes in the final graph
+- `p_force_largest::Real=0`: Probability (0-1) of forcing one of the selected graphs to be a largest graph. NOTE: At 0, all graphs, including the largest, have an equal chance to be chosen.
 - `rng`: The random number generator to use. Default is `Random.default_rng()`.
 
 # Returns
 An array of graphs after performing the iterative joining.
 """
-function join_until(gs, max_nodes_after_merge::Integer=100; join_by=:random, rng::AbstractRNG=Random.default_rng())
+function join_until(gs, g_joined_size_limit::Integer; p_force_largest::Real=0, rng::AbstractRNG=Random.default_rng())
     gs_joined = deepcopy(gs)
     current_max_nodes = maximum(nv.(gs))
 
-    while current_max_nodes < max_nodes_after_merge
-        push!(gs_joined, join_on_random_graphs(gs_joined, join_by=join_by, max_nodes_after_merge=max_nodes_after_merge, rng=rng))
+    while current_max_nodes < g_joined_size_limit
+        push!(gs_joined, join_on_random_graphs(gs_joined, p_force_largest=p_force_largest, g_joined_size_limit=g_joined_size_limit, rng=rng))
         current_max_nodes = maximum(nv.(gs_joined))
     end
     gs_joined
