@@ -357,48 +357,7 @@ function choose_n_nodes_to_merge_range(g1, g2; merged_min=nothing, merged_max=no
     return min_m:max_m
 end
 
-"""
-    join_on_random_graphs(gs; join_by=:random, kwargs...)
-    join_on_random_graphs(gs, p_join_by_largest; kwargs...)
-
-Join two randomly selected graphs from a collection.
-
-# Arguments
-- `gs`: A collection of graphs
-- `p_join_by_largest`: (optional) Probability (0-1) of using `:largest` vs `:random` join strategy
-- `join_by`: Method for selecting graphs (`:random` or `:largest`). Ignored if `p_join_by_largest` is provided
-- `rng::AbstractRNG=Random.default_rng()`: Random number generator
-- `max_nodes_after_merge::Union{Integer,Nothing}=nothing`: Maximum nodes allowed in merged graph
-- `n_nodes_to_merge::Union{Integer,Nothing}=nothing`: Number of nodes to merge
-- `collect_data::Bool=false`: Whether to collect detailed metrics
-
-# Returns
-If `collect_data=false` (default):
-- The merged graph
-
-If `collect_data=true`:
-Named tuple containing:
-- `g_joined`: The merged graph
-- `g1`: First selected graph
-- `g2`: Second selected graph
-- `n_nodes_to_merge`: Number of nodes merged
-
-# Examples
-```julia
-# Using explicit join strategy
-gs = [path_graph(i) for i in 2:4]
-result = join_on_random_graphs(gs, join_by=:largest)
-
-# Using probabilistic join strategy (80% largest, 20% random)
-result = join_on_random_graphs(gs, 0.8)
-
-# Collecting detailed metrics
-result = join_on_random_graphs(gs, collect_data=true)
-```
-
-# Throws
-- `DomainError`: If both `max_nodes_after_merge` and `n_nodes_to_merge` are specified
-"""
+# Called by join_on_random_graphs
 function _join_on_random_graphs_internal(
     gs,
     p_force_largest::Real,
@@ -430,6 +389,48 @@ function _join_on_random_graphs_internal(
 end
 
 # Public interface functions
+"""
+    join_on_random_graphs(gs; p_force_largest=:random, rng=Random.default_rng(), collect_data=false)
+    join_on_random_graphs(gs; n_nodes_to_merge, p_force_largest=:random, rng=Random.default_rng(), collect_data=false)
+    join_on_random_graphs(gs; max_nodes_after_merge, p_force_largest=:random, rng=Random.default_rng(), collect_data=false)
+
+Join two randomly selected graphs from a collection.
+
+# Arguments
+- `gs`: A collection of graphs
+- `n_nodes_to_merge::Integer`: (required for method 2) Number of nodes to merge between graphs
+- `max_nodes_after_merge::Integer`: (required for method 3) Maximum number of nodes allowed in merged graph
+- `p_force_largest::Real=:random`: Probability (0-1) of using `:largest` vs `:random` join strategy
+- `rng::AbstractRNG=Random.default_rng()`: Random number generator
+- `collect_data::Bool=false`: Whether to collect detailed metrics
+
+# Returns
+If `collect_data=false` (default):
+- The merged graph
+
+If `collect_data=true`:
+Named tuple containing:
+- `g_joined`: The merged graph
+- `g1`: First selected graph
+- `g2`: Second selected graph
+- `n_nodes_to_merge`: Number of nodes merged
+
+# Examples
+```julia
+# Basic usage with default parameters
+gs = [path_graph(i) for i in 2:4]
+result = join_on_random_graphs(gs)
+
+# Specifying exact number of nodes to merge
+result = join_on_random_graphs(gs, n_nodes_to_merge=2)
+
+# Specifying maximum size of merged graph
+result = join_on_random_graphs(gs, max_nodes_after_merge=6)
+
+# Using probabilistic join strategy (80% largest, 20% random) with data collection
+result = join_on_random_graphs(gs, p_force_largest=0.8, collect_data=true)
+```
+"""
 function join_on_random_graphs(
     gs;
     p_force_largest::Real=:random,
