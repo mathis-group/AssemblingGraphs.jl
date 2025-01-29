@@ -241,27 +241,52 @@ choose_n_nodes_to_merge(n_nodes_to_merge::Vector{Integer}; rng::AbstractRNG=Rand
 choose_n_nodes_to_merge(n_nodes_to_merge::UnitRange; rng::AbstractRNG=Random.default_rng()) = sample(rng, n_nodes_to_merge)
 
 """
-    choose_n_nodes_to_merge_range(g1, g2, merge_style, min_nodes)
+    choose_n_nodes_to_merge_range(g1::AbstractGraph, g2::AbstractGraph; merged_min=nothing, merged_max=nothing)
+    choose_n_nodes_to_merge_range(g1::AbstractGraph, g2::AbstractGraph, merge_style::Symbol, min_nodes::Integer)
 
 Compute valid range of nodes that can be merged between two graphs.
 
 # Arguments
-- `g1`: First graph to merge
-- `g2`: Second graph to merge
+- `g1`, `g2`: Input graphs to merge
+- `merged_min`: Minimum nodes in merged graph (default: max(nv(g1), nv(g2)))
+- `merged_max`: Maximum nodes in merged graph (default: nv(g1) + nv(g2) - 1)
 - `merge_style`: Style of merge size control:
     * `:unconstrained`: Result can be any valid size
-    * `:exact`: Result will have exactly min_nodes vertices
-    * `:leq`: Result will have ≤ min_nodes vertices
-    * `:geq`: Result will have ≥ min_nodes vertices
-- `min_nodes`: Target number of nodes in result
+    * `:exact`: Result will have exactly `min_nodes` vertices
+    * `:leq`: Result will have ≤ `min_nodes` vertices
+    * `:geq`: Result will have ≥ `min_nodes` vertices
+- `min_nodes`: Target number of nodes in result (required for styled merges)
 
 # Returns
-- `UnitRange{Int}`: Range of valid merge counts
+`UnitRange{Int}`: Range of valid merge counts, where each value represents a possible
+number of nodes to merge between the graphs.
 
 # Examples
-```julia
-g1, g2 = path_graph(3), path_graph(4)
-choose_n_nodes_to_merge(g1, g2, :exact, 5)  # Returns nodes to merge for exact size of 5
+```jldoctest
+julia> g1, g2 = path_graph(3), path_graph(2);
+
+# Basic range computation
+julia> choose_n_nodes_to_merge_range(g1, g2)
+1:2
+
+# With size constraints
+julia> g1, g2 = path_graph(10), path_graph(5);
+julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=9)
+1:5
+julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=11)
+1:4
+
+# Using merge styles
+julia> choose_n_nodes_to_merge_range(g1, g2, :exact, 12)
+3:3
+julia> choose_n_nodes_to_merge_range(g1, g2, :leq, 12)
+3:5
+
+# Error cases
+julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=15)
+ERROR: DomainError with 15
+julia> choose_n_nodes_to_merge_range(g1, g2, merged_max=9)
+ERROR: DomainError with 9
 ```
 """
 function choose_n_nodes_to_merge_range(g1, g2, merge_style, min_nodes)
@@ -286,49 +311,6 @@ function choose_n_nodes_to_merge_range(g1, g2, merge_style, min_nodes)
     n_nodes_to_merge_range
 end
 
-"""
-    choose_n_nodes_to_merge_range(g1, g2; merged_min=nothing, merged_max=nothing)
-
-Compute valid range of nodes that can be merged between two graphs.
-
-# Arguments
-- `g1::AbstractGraph`: First graph
-- `g2::AbstractGraph`: Second graph
-- `merged_min::Union{Int,Nothing}`: Min nodes in merged graph (default: max(nv(g1), nv(g2)))
-- `merged_max::Union{Int,Nothing}`: Max nodes in merged graph (default: nv(g1) + nv(g2) - 1)
-
-# Returns
-- `UnitRange{Int}`: Range of valid merge counts
-
-# Examples
-```jldoctest
-julia> g1, g2 = path_graph(3), path_graph(2);
-
-julia> choose_n_nodes_to_merge_range(g1, g2)
-1:2
-
-julia> g1, g2 = path_graph(10), path_graph(5);
-
-julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=9)
-1:5
-
-julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=11)
-1:4
-
-julia> choose_n_nodes_to_merge_range(g1, g2, merged_min=15)
-ERROR: DomainError with 15
-
-julia> choose_n_nodes_to_merge_range(path_graph(10),path_graph(5),merged_min=10, merged_max=13)
-2:5
-
-julia> choose_n_nodes_to_merge_range(path_graph(10),path_graph(5),merged_max=9)
-ERROR: DomainError with 9:
-
-julia> choose_n_nodes_to_merge_range(path_graph(10),path_graph(5),merged_max=17)
-1:5
-
-```
-"""
 function choose_n_nodes_to_merge_range(g1, g2; merged_min=nothing, merged_max=nothing)
     nv1, nv2 = nv(g1), nv(g2)
     merged_min = isnothing(merged_min) ? maximum([nv1, nv2]) : merged_min
