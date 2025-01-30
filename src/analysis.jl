@@ -7,9 +7,8 @@ using Distributed
 @kwdef mutable struct JoinedGraphs
     id::Integer
     gs::Vector{SimpleGraph{<:Integer}}
-    n_nodes_to_merge::Union{Integer,Vector{Int},Nothing}
-    max_nodes::Union{Integer,Nothing}
-    join_by::Symbol
+    n_nodes_to_merge::Union{Integer,Vector{Int},Nothing,UnitRange}
+    p_force_largest::Real
     iterations::Union{Integer,Nothing}
     rng_seed::Integer
     gs_joined::Vector{SimpleGraph{<:Integer}}
@@ -23,14 +22,13 @@ end
 function join_iteratively_sweep(;
     gs = [[path_graph(2), path_graph(3)]],
     n_nodes_to_merge = [1,2,[1,2]],
-    max_nodes = nothing,
-    join_by = [:largest,:random],
+    p_force_largest = [1,0],
     iterations = 50,
     rng_seed = [i for i in 3141:3150],
     time_sweep = false
 )
     
-    parameters = @dict gs n_nodes_to_merge max_nodes join_by iterations rng_seed
+    parameters = @dict gs n_nodes_to_merge p_force_largest iterations rng_seed
     @show parameters
     dict_list_params = dict_list(parameters)
     
@@ -45,29 +43,28 @@ function join_iteratively_sweep(;
         n_nodes_to_merge_by_iteration = Vector{Int}()
         
         if time_sweep
-            run_time = @elapsed join_iteratively_data_collection(
+            run_time = @elapsed join_iteratively(
                         myrun[:gs],
+                        myrun[:iterations],
+                        p_force_largest=myrun[:p_force_largest],
                         n_nodes_to_merge=myrun[:n_nodes_to_merge],
-                        max_nodes=myrun[:max_nodes],
-                        join_by=myrun[:join_by],
-                        iterations=myrun[:iterations],
-                        rng=MersenneTwister(myrun[:rng_seed]))
+                        rng=MersenneTwister(myrun[:rng_seed]),
+                        collect_data=true)
         else
-            gs_joined, gs_largest_by_iteration, parents_by_iteration, n_edges_lost_by_iteration, n_nodes_to_merge_by_iteration = join_iteratively_data_collection(
+            gs_joined, gs_largest_by_iteration, parents_by_iteration, n_edges_lost_by_iteration, n_nodes_to_merge_by_iteration = join_iteratively(
                         myrun[:gs],
+                        myrun[:iterations],
+                        p_force_largest=myrun[:p_force_largest],
                         n_nodes_to_merge=myrun[:n_nodes_to_merge],
-                        max_nodes=myrun[:max_nodes],
-                        join_by=myrun[:join_by],
-                        iterations=myrun[:iterations],
-                        rng=MersenneTwister(myrun[:rng_seed]))
+                        rng=MersenneTwister(myrun[:rng_seed]),
+                        collect_data=true)
         end
 
         return JoinedGraphs(
             id = id,
             gs = myrun[:gs], 
             n_nodes_to_merge = myrun[:n_nodes_to_merge], 
-            max_nodes = myrun[:max_nodes],
-            join_by = myrun[:join_by], 
+            p_force_largest = myrun[:p_force_largest], 
             iterations = myrun[:iterations],
             rng_seed = myrun[:rng_seed], 
             gs_joined = gs_joined, 
