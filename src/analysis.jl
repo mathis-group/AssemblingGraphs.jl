@@ -130,7 +130,17 @@ function calculate_last_iteration_distributions(
     end
     calculated_results
 end
-    
+
+function spectral_gap(my_graph)
+    adj_spec = Graphs.LinAlg.adjacency_spectrum(my_graph)
+    delta = adj_spec[end] - adj_spec[end-1]
+    return delta
+end
+
+function mean_betweenness(my_graph)
+    n = nv(my_graph)
+    sum(betweenness_centrality(my_graph)) / n
+end
 
 ## Plotting helper functions, currenly in the notebook only
 
