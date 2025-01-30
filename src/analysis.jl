@@ -108,7 +108,7 @@ function calculate_common_measures(
             # d[:cc_distribution_of_gs_largest_at_last_iteration] = cc_distribution_of_gs_largest_at_last_iteration
             
             d[:spectral_gap_of_gs_largest_by_iteration] = spectral_gap(g_largest)
-            d[:mean_betweeness_of_gs_largest_by_iteration] = mean_betweenness(g_largest)
+            # d[:mean_betweeness_of_gs_largest_by_iteration] = mean_betweenness(g_largest)
 
             push!(calculated_results, d)
 
