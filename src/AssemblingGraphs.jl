@@ -408,11 +408,11 @@ function join_on_random_graphs(
     end
     # Pick graphs
     g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
-    @show nv(g1), nv(g2)
+    # @show nv(g1), nv(g2)
     # Decide the number of nodes to merge
     if isnothing(n_nodes_to_merge)
         n_nodes_to_merge = sample(rng,choose_n_nodes_to_merge_range(g1, g2, merged_max=max_nodes_after_merge))
-        @show n_nodes_to_merge
+        # @show n_nodes_to_merge
     end
 
     g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
@@ -552,7 +552,7 @@ end
 
 
 """
-    join_iteratively(gs, iterations::Integer; kwargs...)
+    (gs, iterations::Integer; kwargs...)
     join_iteratively(gs, iterations::Integer, p_join_by_largest; kwargs...)
 
 Join graphs iteratively by merging nodes based on specified criteria.
