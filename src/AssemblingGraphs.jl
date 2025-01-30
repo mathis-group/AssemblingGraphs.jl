@@ -365,7 +365,7 @@ function _join_on_random_graphs_internal(
     gs,
     p_force_largest::Real,
     rng::AbstractRNG,
-    n_nodes_to_merge::Union{Integer,Nothing}=nothing,
+    n_nodes_to_merge::Union{Integer,Nothing,Vector,UnitRange}=nothing,
     g_joined_size_limit::Union{Integer,Nothing}=nothing
 )
     # Determine join strategy
@@ -376,16 +376,20 @@ function _join_on_random_graphs_internal(
     # @show nv(g1), nv(g2)
     
     # Determine number of nodes to merge based on provided constraints
-    nodes_to_merge = if !isnothing(n_nodes_to_merge)
+    nodes_to_merge = if n_nodes_to_merge isa Integer
         n_nodes_to_merge
+    elseif n_nodes_to_merge isa Vector
+        sample(rng, n_nodes_to_merge)
+    elseif n_nodes_to_merge isa UnitRange
+        sample(rng, n_nodes_to_merge)
     elseif !isnothing(g_joined_size_limit)
         sample(rng, choose_n_nodes_to_merge_range(g1, g2, :leq, g_joined_size_limit)) #merged_max=g_joined_size_limit))
     else
         sample(rng, choose_n_nodes_to_merge_range(g1, g2))
     end
-    # @show nodes_to_merge
     
     # Join the graphs
+    @show nodes_to_merge
     g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=nodes_to_merge, rng=rng)
     
     return (g_joined=g_joined, g1=g1, g2=g2, n_nodes_to_merge=nodes_to_merge)
@@ -468,7 +472,7 @@ result = join_on_random_graphs(gs, n_nodes_to_merge=2)
 """
 function join_on_random_graphs_merge_limited(
     gs,
-    n_nodes_to_merge::Integer;
+    n_nodes_to_merge::Union{Integer,Vector,UnitRange};
     p_force_largest::Real=0,
     rng::AbstractRNG=Random.default_rng(),
     collect_data::Bool=false
