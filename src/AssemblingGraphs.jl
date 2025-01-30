@@ -373,7 +373,7 @@ function _join_on_random_graphs_internal(
     
     # Pick graphs
     g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
-    @show nv(g1), nv(g2)
+    # @show nv(g1), nv(g2)
     
     # Determine number of nodes to merge based on provided constraints
     nodes_to_merge = if !isnothing(n_nodes_to_merge)
@@ -383,7 +383,7 @@ function _join_on_random_graphs_internal(
     else
         sample(rng, choose_n_nodes_to_merge_range(g1, g2))
     end
-    @show nodes_to_merge
+    # @show nodes_to_merge
     
     # Join the graphs
     g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=nodes_to_merge, rng=rng)
