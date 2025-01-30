@@ -124,11 +124,20 @@ function calculate_last_iteration_distributions(
     calculated_results = []
     for (j, jg) in enumerate(results)
         d = Dict{Symbol,Any}()
-        degrees = degree(jg.gs_largest_by_iteration[end])
-        d[:id] =  jg.id
-        d[:node] = collect(1:length(degrees))
-        d[:deg_distribution_of_gs_largest_at_last_iteration] = degrees
-        d[:cc_distribution_of_gs_largest_at_last_iteration] = local_clustering_coefficient(jg.gs_largest_by_iteration[end])
+        last_iteration = jg.gs_largest_by_iteration[end]
+        d[:id] = jg.id
+        d[:p_force_largest] = jg.p_force_largest
+        d[:n_nodes_to_merge] = jg.n_nodes_to_merge
+
+        d[:nv_of_gs_largest_by_iteration] = nv(last_iteration)
+        d[:ne_of_gs_largest_by_iteration] = ne(last_iteration)
+
+        d[:mean_degree_of_gs_largest_by_iteration] = mean(degree(last_iteration))
+        
+        d[:global_cc_of_gs_largest] = global_clustering_coefficient(last_iteration)
+        
+        d[:spectral_gap_of_gs_largest] = spectral_gap(last_iteration)
+        
         push!(calculated_results, d)
     end
     calculated_results
