@@ -87,8 +87,17 @@ A new combined graph.
 """
 function join_on_random_nodes(g1, g2; n_nodes_to_merge=1, rng::AbstractRNG=Random.default_rng())
 
-    g1_join_nodes = sample(rng, 1:nv(g1), n_nodes_to_merge, replace=false)
-    g2_join_nodes = sample(rng, 1:nv(g2), n_nodes_to_merge, replace=false)
+    nv1, nv2 = nv(g1), nv(g2)
+
+    # Check if it's possible to merge n_nodes_to_merge
+    min_nodes = minimum([nv1,nv2])
+    if n_nodes_to_merge > min_nodes
+        @info "n_nodes_to_merge is greater than the smaller graph, setting to minimum([nv1,nv2])" n_nodes_to_merge min_nodes
+        n_nodes_to_merge = min_nodes
+    end
+
+    g1_join_nodes = sample(rng, 1:nv1, n_nodes_to_merge, replace=false)
+    g2_join_nodes = sample(rng, 1:nv2, n_nodes_to_merge, replace=false)
 
     join_node_tuples = [(g1_join_nodes[j], g2_join_nodes[j]) for j in 1:n_nodes_to_merge]
 
