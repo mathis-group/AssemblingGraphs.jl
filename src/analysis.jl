@@ -106,6 +106,9 @@ function calculate_common_measures(
             d[:global_cc_of_gs_largest_by_iteration] = global_clustering_coefficient(g_largest)
             d[:mean_of_global_cc_of_gs_joined_by_iteration] = mean([global_clustering_coefficient(g) for g in reverse(jg.gs_joined)[1:iter+2]]) # ignore starting graphs so that it's the same length as the number of iterations
             # d[:cc_distribution_of_gs_largest_at_last_iteration] = cc_distribution_of_gs_largest_at_last_iteration
+            
+            d[:spectral_gap_of_gs_largest_by_iteration] = spectral_gap(g_largest)
+            d[:mean_betweeness_of_gs_largest_by_iteration] = mean_betweenness(g_largest)
 
             push!(calculated_results, d)
 
