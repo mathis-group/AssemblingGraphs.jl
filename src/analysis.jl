@@ -92,6 +92,8 @@ function calculate_common_measures(
         for (iter, g_largest) in enumerate(jg.gs_largest_by_iteration)
             d = Dict{Symbol,Any}()
             d[:id] =  jg.id
+            d[:p_force_largest] = jg.p_force_largest
+            d[:n_nodes_to_merge] = jg.n_nodes_to_merge
 
             d[:iter] = iter
             d[:nv_of_gs_largest_by_iteration] = nv(g_largest)
