@@ -215,8 +215,13 @@ end
 
 function spectral_gap(my_graph)
     adj_spec = Graphs.LinAlg.adjacency_spectrum(my_graph)
-    delta = adj_spec[end] - adj_spec[end-1]
+    delta = (adj_spec[end] - adj_spec[end-1])/adj_spec[end]
     return delta
+end
+
+function algebraic_connectivity(my_graph)
+    l_spec = Graphs.LinAlg.laplacian_spectrum(my_graph)
+    return l_spec[2]
 end
 
 function mean_betweenness(my_graph)
