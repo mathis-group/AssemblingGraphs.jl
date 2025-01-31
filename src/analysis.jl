@@ -9,7 +9,7 @@ using Distributed
     gs::Vector{SimpleGraph{<:Integer}}
     n_nodes_to_merge::Union{Integer,Vector{Int},Nothing,UnitRange} = nothing
     steps_from_end::Union{Integer,Nothing} = nothing
-    merge_style::Union{Symbol,Nothing} = nothing
+    merge_style::Union{Integer,Vector,UnitRange,Symbol,Nothing} = nothing
     p_force_largest::Real
     iterations::Union{Integer,Nothing} = nothing
     rng_seed::Integer

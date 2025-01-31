@@ -583,7 +583,7 @@ function join_on_random_graphs_with_size_control(
     gs,
     p_force_largest::Real=0;
     rng::AbstractRNG=Random.default_rng(),
-    merge_style::Symbol=:unconstrained,
+    merge_style::Union{Integer,Vector,UnitRange,Symbol}=:unconstrained,
     min_nodes::Integer=0,  # minimum number of nodes to contain in merged graph
     collect_data = false
     )
@@ -593,29 +593,40 @@ function join_on_random_graphs_with_size_control(
     # @show min_nodes
 
     # Pick graphs based on merge_style
-    if merge_style == :unconstrained
-        # Ignores min_nodes
-        g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
-    elseif merge_style == :geq # ignores join by, but it should implicitly be consistent with the join_by in the reference graphs
-        nv1min = min_nodes - nv(largest_graphs(gs)[1]) + 1
-        g1 = sample(rng, graphs_geq(gs, nv1min))
-        nv2min = min_nodes - nv(g1) + 1
-        g2 = sample(rng, graphs_geq(gs, nv2min))
-    # elseif merge_style == :exact  # ignores join by, but it should implicitly be consistent with the join_by in the reference graphs
-    #     nv1min = min_nodes - nv(largest_graphs(gs)[1]) + 1
-    #     @show nv(largest_graphs(gs)[1]), nv1min
-    #     g1 = sample(rng, graphs_within(gs, nv1min, min_nodes))
-    #     nv2min = min_nodes - nv(g1) + 1
-    #     @show nv(g1), nv2min
-    #     g2 = sample(rng, graphs_within(gs, nv2min, min_nodes))
+    if merge_style isa Union{Vector,UnitRange,Integer}
+        g_joined, g1, g2, n_nodes_to_merge = _join_on_random_graphs_internal(
+            gs,
+            p_force_largest,
+            rng,
+            merge_style
+        )
+    elseif merge_style isa Symbol
+        
+        if merge_style == :unconstrained
+            # Ignores min_nodes
+            g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
+        elseif merge_style == :geq # ignores join by, but it should implicitly be consistent with the join_by in the reference graphs
+            nv1min = min_nodes - nv(largest_graphs(gs)[1]) + 1
+            g1 = sample(rng, graphs_geq(gs, nv1min))
+            nv2min = min_nodes - nv(g1) + 1
+            g2 = sample(rng, graphs_geq(gs, nv2min))
+        # elseif merge_style == :exact  # ignores join by, but it should implicitly be consistent with the join_by in the reference graphs
+        #     nv1min = min_nodes - nv(largest_graphs(gs)[1]) + 1
+        #     @show nv(largest_graphs(gs)[1]), nv1min
+        #     g1 = sample(rng, graphs_within(gs, nv1min, min_nodes))
+        #     nv2min = min_nodes - nv(g1) + 1
+        #     @show nv(g1), nv2min
+        #     g2 = sample(rng, graphs_within(gs, nv2min, min_nodes))
+        end
+        # g1, g2 = pick_two_graphs_with_minimum_combined_size(gs, min_nodes; join_by=join_by, rng=rng)
+        # @show nv(g1), nv(g2)
+        n_nodes_to_merge_range = choose_n_nodes_to_merge_range(g1, g2, merge_style, min_nodes)
+        n_nodes_to_merge = choose_n_nodes_to_merge(n_nodes_to_merge_range, rng=rng)
+        g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
+        # @show nv(g_joined)
+        # println("~~~~~~~~~~~~~~~~")
     end
-    # g1, g2 = pick_two_graphs_with_minimum_combined_size(gs, min_nodes; join_by=join_by, rng=rng)
-    # @show nv(g1), nv(g2)
-    n_nodes_to_merge_range = choose_n_nodes_to_merge_range(g1, g2, merge_style, min_nodes)
-    n_nodes_to_merge = choose_n_nodes_to_merge(n_nodes_to_merge_range, rng=rng)
-    g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
-    # @show nv(g_joined)
-    # println("~~~~~~~~~~~~~~~~")
+
     if collect_data
         return(
             g_joined = g_joined, 
@@ -767,7 +778,7 @@ function join_iteratively_control(
     steps_from_end; # when to diverge from gs_reference 
     p_force_largest::Real=0,
     rng::AbstractRNG = Random.default_rng(),
-    merge_style=:unconstrained,
+    merge_style::Union{Integer,Vector,UnitRange,Symbol}=:unconstrained,
     collect_data::Bool=false
 )
     gs_joined = gs_reference[1:end-steps_from_end]
