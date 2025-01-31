@@ -594,7 +594,7 @@ function join_on_random_graphs_with_size_control(
 
     # Pick graphs based on merge_style
     if merge_style isa Union{Vector,UnitRange,Integer}
-        (g_joined=g_joined, g1=g1, g2=g2, n_nodes_to_merge=nodes_to_merge) = _join_on_random_graphs_internal(
+        g_joined, g1, g2, n_nodes_to_merge = _join_on_random_graphs_internal(
             gs,
             p_force_largest,
             rng,
