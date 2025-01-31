@@ -11,6 +11,9 @@ using Combinatorics
 export join_on_nodes,
     join_on_random_nodes,
     largest_graphs,
+    graphs_leq,
+    graphs_geq,
+    graphs_within,
     pick_two_random_graphs,
     pick_two_graphs_with_minimum_combined_size,
     choose_n_nodes_to_merge_range,
@@ -108,6 +111,9 @@ end
     Return a copy of gs with only the largest graphs (by number of nodes)
 """
 largest_graphs(gs) = filter(x -> nv(x) == maximum(map(nv, gs)), gs)
+graphs_leq(gs, maxnv) = filter(x -> nv(x) <= maxnv, gs)
+graphs_geq(gs, minnv) = filter(x -> nv(x) >= minnv, gs)
+graphs_within(gs,minnv,maxnv) = filter(x -> maxnv>= nv(x) >= minnv, gs)
 
 """
     Return a copy of gs with only graphs with nv ≥ min_nv
@@ -323,11 +329,11 @@ function choose_n_nodes_to_merge_range(g1, g2, merge_style, nv_joined)
     n_nodes_to_merge_exact = nv1 + nv2 - nv_joined
     if merge_style == :exact
         if n_nodes_to_merge_exact < 1
-            throw(DomainError("No valid number of nodes for an exact merge"))
-        elseif n_nodes_to_merge_exact > nv_joined_max 
-            throw(DomainError("No valid number of nodes for an exact merge"))
+            throw(DomainError("n_nodes_to_merge_exact <1: No valid number of nodes for an exact merge"))
+        # elseif n_nodes_to_merge_exact > nv_joined_max # redundant with below condition
+        #     throw(DomainError("No valid number of nodes for an exact merge"))
         elseif n_nodes_to_merge_exact > minimum([nv1, nv2]) 
-            throw(DomainError("No valid number of nodes for an exact merge"))
+            throw(DomainError("n_nodes_to_merge_exact > minimum([nv1, nv2]): No valid number of nodes for an exact merge"))
         end 
     elseif merge_style==:leq
         nv_joined < maximum([nv1, nv2]) && throw(DomainError(nv_joined, "Merged graph can't have less nodes than the largest graph"))
@@ -584,12 +590,32 @@ function join_on_random_graphs_with_size_control(
 
     join_by = rand(rng) < p_force_largest ? :largest : :random
 
-    # Pick graphs
-    g1, g2 = pick_two_graphs_with_minimum_combined_size(gs, min_nodes; join_by=join_by, rng=rng)
+    @show min_nodes
+
+    # Pick graphs based on merge_style
+    if merge_style == :unconstrained
+        # Ignores min_nodes
+        g1, g2 = pick_two_random_graphs(gs, join_by=join_by, rng=rng)
+    elseif merge_style == :geq
+        nv1min = min_nodes - nv(largest_graphs(gs)[1]) + 1
+        g1 = sample(rng, graphs_geq(gs, nv1min))
+        nv2min = min_nodes - nv(g1) + 1
+        g2 = sample(rng, graphs_geq(gs, nv2min))
+    # elseif merge_style == :exact  # ignores join by, but it should implicitly be consistent with the join_by in the reference graphs
+    #     nv1min = min_nodes - nv(largest_graphs(gs)[1]) + 1
+    #     @show nv(largest_graphs(gs)[1]), nv1min
+    #     g1 = sample(rng, graphs_within(gs, nv1min, min_nodes))
+    #     nv2min = min_nodes - nv(g1) + 1
+    #     @show nv(g1), nv2min
+    #     g2 = sample(rng, graphs_within(gs, nv2min, min_nodes))
+    end
+    # g1, g2 = pick_two_graphs_with_minimum_combined_size(gs, min_nodes; join_by=join_by, rng=rng)
+    @show nv(g1), nv(g2)
     n_nodes_to_merge_range = choose_n_nodes_to_merge_range(g1, g2, merge_style, min_nodes)
     n_nodes_to_merge = choose_n_nodes_to_merge(n_nodes_to_merge_range, rng=rng)
     g_joined = join_on_random_nodes(g1, g2, n_nodes_to_merge=n_nodes_to_merge, rng=rng)
-    
+    @show nv(g_joined)
+    println("~~~~~~~~~~~~~~~~")
     if collect_data
         return(
             g_joined = g_joined, 
@@ -757,6 +783,7 @@ function join_iteratively_control(
 
 
     for i in 1:steps_from_end
+        @show merge_style
         println("end-$(steps_from_end-i+1)")
         
         # First get the graphs to merge and number of nodes

@@ -7,9 +7,11 @@ using Distributed
 @kwdef mutable struct JoinedGraphs
     id::Integer
     gs::Vector{SimpleGraph{<:Integer}}
-    n_nodes_to_merge::Union{Integer,Vector{Int},Nothing,UnitRange}
+    n_nodes_to_merge::Union{Integer,Vector{Int},Nothing,UnitRange} = nothing
+    steps_from_end::Union{Integer,Nothing} = nothing
+    merge_style::Union{Symbol,Nothing} = nothing
     p_force_largest::Real
-    iterations::Union{Integer,Nothing}
+    iterations::Union{Integer,Nothing} = nothing
     rng_seed::Integer
     gs_joined::Vector{SimpleGraph{<:Integer}}
     gs_largest_by_iteration::Vector{SimpleGraph{<:Integer}}
@@ -67,6 +69,74 @@ function join_iteratively_sweep(;
             p_force_largest = myrun[:p_force_largest], 
             iterations = myrun[:iterations],
             rng_seed = myrun[:rng_seed], 
+            gs_joined = gs_joined, 
+            gs_largest_by_iteration = gs_largest_by_iteration,
+            parents_by_iteration = parents_by_iteration,
+            n_edges_lost_by_iteration = n_edges_lost_by_iteration,
+            n_nodes_to_merge_by_iteration = n_nodes_to_merge_by_iteration,
+            run_time = run_time
+        )
+    end
+    
+    return results
+end
+
+# join_iteratively_control(
+#     gs_reference,
+#     steps_from_end; # when to diverge from gs_reference 
+#     p_force_largest::Real=0,
+#     rng::AbstractRNG = Random.default_rng(),
+#     merge_style=:unconstrained,
+#     collect_data::Bool=false
+
+function join_iteratively_control_sweep(;
+    gs = [[path_graph(2), path_graph(3)]],
+    steps_from_end = [5,1],
+    p_force_largest = [1,0],
+    rng_seed = [i for i in 3141:3150],
+    merge_style = [:unconstrained],
+    time_sweep = false
+)
+    
+    parameters = @dict gs steps_from_end p_force_largest rng_seed merge_style
+    @show parameters
+    dict_list_params = dict_list(parameters)
+    
+    results = pmap(1:length(dict_list_params)) do id
+        myrun = dict_list_params[id]
+        
+        run_time = nothing
+        gs_joined = Vector{SimpleGraph{Int}}()
+        gs_largest_by_iteration = Vector{SimpleGraph{Int}}()
+        parents_by_iteration = Vector{Tuple{SimpleGraph{Int}, SimpleGraph{Int}}}()
+        n_edges_lost_by_iteration = Vector{Int}()
+        n_nodes_to_merge_by_iteration = Vector{Int}()
+        
+        if time_sweep
+            run_time = @elapsed join_iteratively_control(
+                        myrun[:gs],
+                        myrun[:steps_from_end],
+                        p_force_largest=myrun[:p_force_largest],
+                        rng=MersenneTwister(myrun[:rng_seed]),
+                        merge_style=myrun[:merge_style],
+                        collect_data=true)
+        else
+            gs_joined, gs_largest_by_iteration, parents_by_iteration, n_edges_lost_by_iteration, n_nodes_to_merge_by_iteration = join_iteratively_control(
+                        myrun[:gs],
+                        myrun[:steps_from_end],
+                        p_force_largest=myrun[:p_force_largest],
+                        rng=MersenneTwister(myrun[:rng_seed]),
+                        merge_style=myrun[:merge_style],
+                        collect_data=true)
+        end
+
+        return JoinedGraphs(
+            id = id,
+            gs = myrun[:gs], 
+            steps_from_end = myrun[:steps_from_end], 
+            p_force_largest = myrun[:p_force_largest], 
+            rng_seed = myrun[:rng_seed], 
+            merge_style = myrun[:merge_style], 
             gs_joined = gs_joined, 
             gs_largest_by_iteration = gs_largest_by_iteration,
             parents_by_iteration = parents_by_iteration,
