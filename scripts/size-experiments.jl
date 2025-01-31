@@ -1,8 +1,5 @@
 using AssemblingGraphs
 using Graphs
-using Statistics
-using StatsBase
-using Distributions
 using DataFrames
 using CSV
 
