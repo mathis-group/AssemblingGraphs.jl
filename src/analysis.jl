@@ -207,7 +207,8 @@ function calculate_last_iteration_distributions(
         d[:global_cc_of_gs_largest] = global_clustering_coefficient(last_iteration)
         
         d[:spectral_gap_of_gs_largest] = spectral_gap(last_iteration)
-        
+        d[:algebraic_connectivity_of_gs_largest] = algebraic_connectivity(last_iteration)
+
         push!(calculated_results, d)
     end
     calculated_results
