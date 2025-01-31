@@ -6,8 +6,12 @@ using Statistics
 using StatsBase
 using Distributions
 using DataFrames
+using Base.Threads
+
 
 seed_1 = [path_graph(2), path_graph(3)]
+p_force_largest = 0.75
+n_nodes_to_merge = 1:3
 
 function configuration_model_connected(degree_sequence::Vector{Int})
     N = length(degree_sequence)
@@ -102,109 +106,131 @@ function get_p_val(random_data, true_data)
     return my_ecdf(true_data)
 end
 
-Ns = []
-p_vals = []
-test_stats = []
-mean_stats = []
-measures = []
-control_modes = []
-f_connected = []
-
-N_repeats = 25
-N_joins = 30
-N_controls = 50
-
-for m in 1:N_repeats
-    # Get Assembled Graph
-    my_g = join_iteratively(seed_1, N_joins, p_force_largest=0.5, n_nodes_to_merge=1:3)[end]
-    # Get Controls
+function generate_graphs(seed_1, N_joins, N_controls)
+    my_g = join_iteratively(seed_1, N_joins, p_force_largest=p_force_largest, n_nodes_to_merge=n_nodes_to_merge)[end]
     rand_configs = generate_configuration_graphs(my_g, N_controls)
     f_configs_connected = sum(is_connected.(rand_configs)) / length(rand_configs)
-    #rand_configs = getindex.(connected_components.(rand_configs),1)
+
     rand_ER = generate_ER_graphs(my_g, N_controls)
     f_er_connected = sum(is_connected.(rand_ER)) / length(rand_ER)
-    #rand_ER = getindex.(connected_components.(rand_ER), 1)
 
-    # Clustering Coefficient
-    c_configs = global_clustering_coefficient.(rand_configs)
-    c_er = global_clustering_coefficient.(rand_ER)
-    c_true = global_clustering_coefficient(my_g)
-
-    p_c_configs = get_p_val(c_configs, c_true)
-    push!(Ns, m)
-
-    push!(p_vals, p_c_configs)
-    push!(test_stats, c_true)
-    push!(mean_stats, mean(c_configs))
-    push!(measures, "Clustering Coefficient")
-    push!(control_modes, "Configuration")
-    push!(f_connected, f_configs_connected)
-    p_c_er = get_p_val(c_er, c_true)
-    push!(Ns, m)
-    push!(p_vals, p_c_er)
-    push!(test_stats, c_true)
-    push!(mean_stats, mean(c_er))
-    push!(measures, "Clustering Coefficient")
-    push!(f_connected, f_er_connected)
-    push!(control_modes, "ER")
-
-    # Betweeness Centrality 
-    b_configs = AssemblingGraphs.mean_betweenness.(rand_configs)
-    b_er = AssemblingGraphs.mean_betweenness.(rand_ER)
-    b_true = AssemblingGraphs.mean_betweenness(my_g)
-
-    p_b_configs = get_p_val(b_configs, b_true)
-    push!(Ns, m)
-    push!(p_vals, p_b_configs)
-    push!(test_stats, b_true)
-    push!(mean_stats, mean(b_configs))
-    push!(measures, "Betweeness Centrality")
-    push!(f_connected, f_configs_connected)
-
-    push!(control_modes, "Configuration")
-
-    p_b_er = get_p_val(b_er, b_true)
-    push!(Ns, m)
-    push!(p_vals, p_b_er)
-    push!(test_stats, b_true)
-    push!(mean_stats, mean(b_er))
-    push!(measures, "Betweeness Centrality")
-    push!(f_connected, f_er_connected)
-
-    push!(control_modes, "ER")
-
-    # Spectral Gap
-    f_configs = AssemblingGraphs.algebraic_connectivity.(rand_configs)
-    f_er = AssemblingGraphs.algebraic_connectivity.(rand_ER)
-    f_true = AssemblingGraphs.algebraic_connectivity(my_g)
-
-    p_f_configs = get_p_val(f_configs, f_true)
-    push!(Ns, m)
-    push!(p_vals, p_f_configs)
-    push!(mean_stats, mean(f_configs))
-    push!(test_stats, f_true)
-    push!(measures, "Connectivity")
-    push!(control_modes, "Configuration")
-    push!(f_connected, f_configs_connected)
-
-
-    p_f_er = get_p_val(f_er, f_true)
-    push!(Ns, m)
-    push!(p_vals, p_f_er)
-    push!(test_stats, f_true)
-    push!(mean_stats, mean(f_er))
-    push!(measures, "Connectivity")
-    push!(f_connected, f_er_connected)
-
-    push!(control_modes, "ER")
+    return my_g, rand_configs, rand_ER, f_configs_connected, f_er_connected
 end
 
-all_compare_data = DataFrame(N=Ns,
-    p_val=p_vals,
-    test_stat=test_stats,
-    mean_stat=mean_stats,
-    measure=measures,
-    control_model=control_modes,
-    f_connected=f_connected)
+function compute_statistics(graphs, my_g, measure_func, measure_name; full_dist::Bool=false)
+    configs, er = graphs
+    stat_configs = measure_func.(configs)
+    stat_er = measure_func.(er)
+    stat_true = measure_func(my_g)
 
-CSV.write("mixing_data.csv", all_compare_data)
+    p_configs = get_p_val(stat_configs, stat_true)
+    p_er = get_p_val(stat_er, stat_true)
+    if full_dist == false
+        return (p_configs, p_er, stat_true, mean(stat_configs), mean(stat_er), measure_name)
+    else
+        return (p_configs, p_er, stat_true, stat_configs, stat_er, measure_name)
+    end
+end
+
+function run_experiment(m, seed_1, N_joins, N_controls)
+    # Generate Graphs
+    my_g, rand_configs, rand_ER, f_configs_connected, f_er_connected = generate_graphs(seed_1, N_joins, N_controls)
+
+    # List of measures to compute
+    measures = [
+        (global_clustering_coefficient, "Clustering Coefficient"),
+        (AssemblingGraphs.mean_betweenness, "Betweenness Centrality"),
+        (AssemblingGraphs.algebraic_connectivity, "Connectivity")
+    ]
+
+    results = []
+
+    for (measure_func, measure_name) in measures
+        p_configs, p_er, stat_true, mean_configs, mean_er, measure_name = compute_statistics(
+            (rand_configs, rand_ER), my_g, measure_func, measure_name
+        )
+
+        push!(results, (m, p_configs, stat_true, mean_configs, measure_name, "Configuration", f_configs_connected))
+        push!(results, (m, p_er, stat_true, mean_er, measure_name, "ER", f_er_connected))
+    end
+
+    return results
+end
+
+function full_dist_single_experiment(m, seed_1, N_joins, N_controls)
+    # Generate Graphs
+    my_g, rand_configs, rand_ER, f_configs_connected, f_er_connected = generate_graphs(seed_1, N_joins, N_controls)
+
+    # List of measures to compute
+    measures = [
+        (global_clustering_coefficient, "Clustering Coefficient"),
+        (AssemblingGraphs.mean_betweenness, "Betweenness Centrality"),
+        (AssemblingGraphs.algebraic_connectivity, "Connectivity")
+    ]
+
+    results = []
+
+    for (measure_func, measure_name) in measures
+        p_configs, p_er, stat_true, config_dist, er_dist, measure_name = compute_statistics(
+            (rand_configs, rand_ER), my_g, measure_func, measure_name; full_dist=true
+        )
+
+        push!(results, (m, p_configs, stat_true, config_dist, measure_name, "Configuration", f_configs_connected))
+        push!(results, (m, p_er, stat_true, er_dist, measure_name, "ER", f_er_connected))
+    end
+
+    return results
+end
+
+function format_experiment_results(results)
+    expanded_results = []
+
+    for (m, p_val, stat_true, stat_dist, measure_name, control_model, f_connected) in results
+        for (replicate, stat_value) in enumerate(stat_dist)
+            push!(expanded_results, (
+                m, replicate, p_val, stat_true, stat_value, measure_name, control_model, f_connected
+            ))
+        end
+    end
+
+    # Convert to DataFrame (one row per statistic)
+    return DataFrame(
+        experiment=[r[1] for r in expanded_results],
+        replicate=[r[2] for r in expanded_results],  # Tracks which entry in the distribution
+        test_stat=[r[4] for r in expanded_results],
+        stat_value=[r[5] for r in expanded_results],  # Individual statistic from the ensemble
+        measure=[r[6] for r in expanded_results],
+        control_model=[r[7] for r in expanded_results],
+        f_connected=[r[8] for r in expanded_results]
+    )
+end
+
+
+# Parallel Execution
+N_repeats = 12*5
+N_joins = 25
+N_controls = 50
+
+res = full_dist_single_experiment(1, seed_1, 25, 1000)
+df = format_experiment_results(res)
+CSV.write("single_randomization_data.csv", df)
+
+# all_results = Vector{Tuple}()  # Collect all results
+
+# @threads for m in 1:N_repeats
+#     append!(all_results, run_experiment(m, seed_1, N_joins, N_controls))
+# end
+
+# # Convert to DataFrame
+# all_compare_data = DataFrame(
+#     N=[r[1] for r in all_results],
+#     p_val=[r[2] for r in all_results],
+#     test_stat=[r[3] for r in all_results],
+#     mean_stat=[r[4] for r in all_results],
+#     measure=[r[5] for r in all_results],
+#     control_model=[r[6] for r in all_results],
+#     f_connected=[r[7] for r in all_results]
+# )
+
+# # Save to CSV
+# CSV.write("p_val_mixing_data.csv", all_compare_data)
