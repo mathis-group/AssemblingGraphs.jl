@@ -7,6 +7,15 @@ using StatsBase
 using DrWatson
 using Distributed
 
+export JoinedGraphs,
+    join_iteratively_sweep,
+    join_iteratively_control_sweep,
+    calculate_common_measures,
+    calculate_last_iteration_distributions,
+    spectral_gap,
+    algebraic_connectivity,
+    mean_betweenness
+
 @kwdef mutable struct JoinedGraphs
     id::Integer
     gs::Vector{SimpleGraph{<:Integer}}
