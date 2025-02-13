@@ -1,8 +1,14 @@
+# ext/VisualizationExt.jl
+module VisualizationExt # Should be same name as the file (just like a normal package)
+
 using Graphs
 using Plots
 using GraphRecipes
 using NetworkLayout
 using GeometryBasics: Point2
+
+export plot_sequence,
+    plot_sequence_example
 
 """
     FixedLayout{T}
@@ -104,3 +110,5 @@ function plot_sequence_example()
     layout = compute_reference_positions(graphs)
     plot_sequence(graphs, layout)
 end
+
+end # module

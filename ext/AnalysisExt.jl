@@ -1,3 +1,6 @@
+# ext/AnalysisExt.jl
+module AnalysisExt # Should be same name as the file (just like a normal package)
+
 using Random
 using Graphs
 using StatsBase
@@ -294,3 +297,5 @@ end
 #     end
 
 # end
+
+end # module
