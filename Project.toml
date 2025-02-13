@@ -20,8 +20,5 @@ NetworkLayout = "46757867-2c16-5918-afeb-47bfcb05e46a"
 Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
 
 [extensions]
-# name of extension to the left
-# extension dependencies required to load the extension to the right
-# use a list for multiple extension dependencies
-AnalysisExt = ["Distributed","DrWatson"]
-VisualizationExt = ["GeometryBasics","GraphRecipes","NetworkLayout","Plots"]
+AnalysisExt = ["Distributed", "DrWatson"]
+VisualizationExt = ["GeometryBasics", "GraphRecipes", "NetworkLayout", "Plots"]

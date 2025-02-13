@@ -1,6 +1,7 @@
 # ext/VisualizationExt.jl
 module VisualizationExt # Should be same name as the file (just like a normal package)
 
+using AssemblingGraphs
 using Graphs
 using Plots
 using GraphRecipes
@@ -8,7 +9,8 @@ using NetworkLayout
 using GeometryBasics: Point2
 
 export plot_sequence,
-    plot_sequence_example
+    plot_sequence_example,
+    compute_reference_positions
 
 """
     FixedLayout{T}
@@ -36,7 +38,7 @@ end
     compute_reference_positions(graphs)
 Generate stable positions using largest graph as reference.
 """
-function compute_reference_positions(graphs::Vector{<:AbstractGraph})
+function AssemblingGraphs.compute_reference_positions(graphs::Vector{<:AbstractGraph})
     ref_graph = graphs[argmax(nv.(graphs))]
     
     # Convert Point2 vector to coordinate matrix

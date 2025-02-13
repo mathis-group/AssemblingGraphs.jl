@@ -27,7 +27,10 @@ export join_on_nodes,
     write_to_edge_list,
     read_from_edge_list,
     find_independent_sets,
-    find_maximal_independent_set
+    find_maximal_independent_set,
+    plot_sequence,
+    plot_sequence_example,
+    compute_reference_positions
 
 """
     join_on_nodes(g1, g2, join_node_tuples)
@@ -1131,5 +1134,7 @@ function find_independent_sets(g::AbstractGraph)
     
     return sort(maximal_sets, by=v -> (length(v), v)) # Sort by each element when length is the same
 end
+
+function compute_reference_positions end
 
 end
