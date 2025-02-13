@@ -1,8 +1,5 @@
 module AssemblingGraphs
 
-include("visualizations.jl")
-include("analysis.jl")
-
 using Random
 using Graphs
 using StatsBase
