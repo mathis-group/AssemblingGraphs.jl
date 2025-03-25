@@ -10,8 +10,8 @@ using Base.Threads
 
 
 seed_1 = [path_graph(2), path_graph(3)]
-p_force_largest = 0.75
-n_nodes_to_merge = 1:3
+p_force_largest = 0.9
+n_nodes_to_merge = 1:2
 
 function configuration_model_connected(degree_sequence::Vector{Int})
     N = length(degree_sequence)
@@ -88,7 +88,7 @@ function generate_configuration_graphs(my_graph, N)
         random_graphs[i] = configuration_model_connected(degs)
     end
 
-    return random_graphs
+    return largest_connected_component.(random_graphs)
 end
 
 function generate_ER_graphs(my_graph, N)
@@ -98,7 +98,7 @@ function generate_ER_graphs(my_graph, N)
     for i in 1:N
         random_graphs[i] = erdos_renyi(n, e)
     end
-    return random_graphs
+    return largest_connected_component.(random_graphs)
 end
 
 function get_p_val(random_data, true_data)
@@ -106,8 +106,31 @@ function get_p_val(random_data, true_data)
     return my_ecdf(true_data)
 end
 
+function mean_betweenness(my_graph)
+    N = nv(my_graph)
+    return sum(betweenness_centrality(my_graph)/N)
+end
+
+function algebraic_connectivity(my_graph)
+
+    l_spec = Graphs.LinAlg.laplacian_spectrum(my_graph)
+    return l_spec[2]
+end
+
+
+"""
+    largest_connected_component(g::Graph) -> Graph
+
+Returns the largest connected component of the given graph `g` as a new subgraph.
+"""
+function largest_connected_component(g::Graph)
+    components = connected_components(g)
+    largest_comp = findmax(length.(components))[2]  # Fix here
+    return induced_subgraph(g, components[largest_comp])[1]
+end
+
 function generate_graphs(seed_1, N_joins, N_controls)
-    my_g = join_iteratively(seed_1, N_joins, p_force_largest=p_force_largest, n_nodes_to_merge=n_nodes_to_merge)[end]
+    my_g = join_iteratively(seed_1, N_joins, p_force_largest=p_force_largest)[end]
     rand_configs = generate_configuration_graphs(my_g, N_controls)
     f_configs_connected = sum(is_connected.(rand_configs)) / length(rand_configs)
 
@@ -139,8 +162,10 @@ function run_experiment(m, seed_1, N_joins, N_controls)
     # List of measures to compute
     measures = [
         (global_clustering_coefficient, "Clustering Coefficient"),
-        (AssemblingGraphs.mean_betweenness, "Betweenness Centrality"),
-        (AssemblingGraphs.algebraic_connectivity, "Connectivity")
+        (mean_betweenness, "Betweenness Centrality"),
+        (algebraic_connectivity, "Connectivity"),
+        (diameter, "Diameter"),
+        (assortativity, "Assortativity")
     ]
 
     results = []
@@ -164,8 +189,10 @@ function full_dist_single_experiment(m, seed_1, N_joins, N_controls)
     # List of measures to compute
     measures = [
         (global_clustering_coefficient, "Clustering Coefficient"),
-        (AssemblingGraphs.mean_betweenness, "Betweenness Centrality"),
-        (AssemblingGraphs.algebraic_connectivity, "Connectivity")
+        (mean_betweenness, "Betweenness Centrality"),
+        (algebraic_connectivity, "Connectivity"),
+        (diameter, "Diameter"),
+        (assortativity, "Assortativity")
     ]
 
     results = []
@@ -207,30 +234,30 @@ end
 
 
 # Parallel Execution
-N_repeats = 12*5
+N_repeats = 12*6
 N_joins = 25
-N_controls = 50
+N_controls = 100
 
-res = full_dist_single_experiment(1, seed_1, 25, 1000)
-df = format_experiment_results(res)
-CSV.write("single_randomization_data.csv", df)
+# res = full_dist_single_experiment(1, seed_1, 25, 1000)
+# df = format_experiment_results(res)
+# CSV.write("single_randomization_data.csv", df)
 
-# all_results = Vector{Tuple}()  # Collect all results
+all_results = Vector{Tuple}()  # Collect all results
 
-# @threads for m in 1:N_repeats
-#     append!(all_results, run_experiment(m, seed_1, N_joins, N_controls))
-# end
+@threads for m in 1:N_repeats
+    append!(all_results, run_experiment(m, seed_1, N_joins, N_controls))
+end
 
-# # Convert to DataFrame
-# all_compare_data = DataFrame(
-#     N=[r[1] for r in all_results],
-#     p_val=[r[2] for r in all_results],
-#     test_stat=[r[3] for r in all_results],
-#     mean_stat=[r[4] for r in all_results],
-#     measure=[r[5] for r in all_results],
-#     control_model=[r[6] for r in all_results],
-#     f_connected=[r[7] for r in all_results]
-# )
+# Convert to DataFrame
+all_compare_data = DataFrame(
+    N=[r[1] for r in all_results],
+    p_val=[r[2] for r in all_results],
+    test_stat=[r[3] for r in all_results],
+    mean_stat=[r[4] for r in all_results],
+    measure=[r[5] for r in all_results],
+    control_model=[r[6] for r in all_results],
+    f_connected=[r[7] for r in all_results]
+)
 
-# # Save to CSV
-# CSV.write("p_val_mixing_data.csv", all_compare_data)
+# Save to CSV
+CSV.write("p_val_mixing_data.csv", all_compare_data)
