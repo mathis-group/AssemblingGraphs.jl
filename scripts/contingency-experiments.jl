@@ -2,6 +2,7 @@ using AssemblingGraphs
 using Graphs
 using DataFrames
 using CSV
+using StatsBase
 
 """
     add_tminus_one_iteration_to_control_data!(reference, sweep)
