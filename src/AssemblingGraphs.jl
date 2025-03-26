@@ -34,6 +34,11 @@ export join_on_nodes,
     plot_sequence_example,
     compute_reference_positions
 
+# Conditionally include the extension
+if Base.is_args_loaded(:AnalysisExt)
+    using .AnalysisExt
+end
+
 """
     join_on_nodes(g1, g2, join_node_tuples)
 
