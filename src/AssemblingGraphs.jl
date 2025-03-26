@@ -1278,7 +1278,7 @@ function join_iteratively_sweep(;
     n_nodes_to_merge::Union{AbstractVector{Int}, UnitRange, Int} = [1,2,[1,2], 1:3],
     p_force_largest::Union{Real, AbstractVector{<:Real}} = [1.0,0.0],
     iterations::Int = 50,
-    rng_seed::Union{Int, AbstractVector{<:Integer}, Nothing} = [i for i in 3141:3150],
+    rng_seed::Union{Int, AbstractVector{<:Integer}} = [i for i in 3141:3150],
     time_sweep::Bool = false,
 )
 println("Join Iteratively Called but AnalysisExt not loaded. Import DrWatson and Distributed and Try again.")
