@@ -227,7 +227,7 @@ function calculate_last_iteration_distributions(
     calculated_results
 end
 
-function spectral_gap(my_graph)
+function AssemblingGraphs.spectral_gap(my_graph::SimpleGraph{Int64})
     adj_spec = Graphs.LinAlg.adjacency_spectrum(my_graph)
     delta = (adj_spec[end] - adj_spec[end-1])/adj_spec[end]
     return delta
