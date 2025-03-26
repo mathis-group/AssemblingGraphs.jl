@@ -1277,6 +1277,8 @@ function join_iteratively_sweep end
 
 function join_iteratively_control_sweep end
 
+function spectral_gap end
+
 @static if isdefined(Base, :get_extension)
     println("Module loading")
     Base.get_extension(@__MODULE__, :AnalysisExt)
