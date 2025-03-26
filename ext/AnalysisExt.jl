@@ -227,18 +227,18 @@ function calculate_last_iteration_distributions(
     calculated_results
 end
 
-function AssemblingGraphs.spectral_gap(my_graph)
+function spectral_gap(my_graph)
     adj_spec = Graphs.LinAlg.adjacency_spectrum(my_graph)
     delta = (adj_spec[end] - adj_spec[end-1])/adj_spec[end]
     return delta
 end
 
-function AssemblingGraphs.algebraic_connectivity(my_graph)
+function algebraic_connectivity(my_graph)
     l_spec = Graphs.LinAlg.laplacian_spectrum(my_graph)
     return l_spec[2]
 end
 
-function AssemblingGraphs.mean_betweenness(my_graph)
+function mean_betweenness(my_graph)
     n = nv(my_graph)
     sum(betweenness_centrality(my_graph)) / n
 end
