@@ -23,6 +23,7 @@ export join_on_nodes,
     join_on_random_graphs_with_size_control,
     join_iteratively,
     join_iteratively_control,
+    join_iteratively_sweep,
     join_until,
     write_to_assembly_file,
     read_from_assembly_file,
@@ -1271,6 +1272,8 @@ function find_independent_sets(g::AbstractGraph)
 end
 
 function compute_reference_positions end
+
+function join_iteratively_sweep end
 
 @static if isdefined(Base, :get_extension)
     Base.get_extension(@__MODULE__, :AnalysisExt)
