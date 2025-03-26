@@ -102,7 +102,7 @@ end
 #     merge_style=:unconstrained,
 #     collect_data::Bool=false
 
-function join_iteratively_control_sweep(;
+function AssemblingGraphs.join_iteratively_control_sweep(;
     gs = [[path_graph(2), path_graph(3)]],
     steps_from_end = [5,1],
     p_force_largest = [1,0],
