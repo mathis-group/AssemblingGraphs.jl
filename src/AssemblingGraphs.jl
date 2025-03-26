@@ -1273,23 +1273,15 @@ end
 
 function compute_reference_positions end
 
-function join_iteratively_sweep(;
-    gs,
-    n_nodes_to_merge,
-    p_force_largest,
-    iterations,
-    rng_seed,
-    time_sweep,
-)
-println("Join Iteratively Called but AnalysisExt not loaded. Import DrWatson and Distributed and Try again.")
-end
+function join_iteratively_sweep end
+# println("Join Iteratively Called but AnalysisExt not loaded. Import DrWatson and Distributed and Try again.")
 
 function join_iteratively_control_sweep end
 
 function spectral_gap end
 
 @static if isdefined(Base, :get_extension)
-    println("Module loading")
+    # println("Module loading")
     Base.get_extension(@__MODULE__, :AnalysisExt)
 end
 
