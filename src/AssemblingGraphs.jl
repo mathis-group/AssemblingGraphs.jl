@@ -1273,6 +1273,7 @@ end
 
 function compute_reference_positions end
 
+function join_iteratively_sweep end
 # function join_iteratively_sweep(;
 #     gs::AbstractVector = [[path_graph(2), path_graph(3)]],
 #     n_nodes_to_merge::Union{AbstractVector, UnitRange, Int} = [1,2,[1,2], 1:3],

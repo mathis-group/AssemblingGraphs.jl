@@ -1,6 +1,7 @@
 # ext/AnalysisExt.jl
 module AnalysisExt # Should be same name as the file (just like a normal package)
 
+using AssemblingGraphs
 using Random
 using Graphs
 using StatsBase
