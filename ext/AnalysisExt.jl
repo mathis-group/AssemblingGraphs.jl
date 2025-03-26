@@ -35,10 +35,10 @@ end
 
 function join_iteratively_sweep(;
     gs = [[path_graph(2), path_graph(3)]],
-    n_nodes_to_merge::Union{AbstractVector{Int}, UnitRange, Int} = [1,2,[1,2], 1:3],
+    n_nodes_to_merge::Union{AbstractVector{Intger}, UnitRange, Integer} = [1,2,[1,2], 1:3],
     p_force_largest::Union{Real, AbstractVector{<:Real}} = [1.0,0.0],
     iterations::Int = 50,
-    rng_seed::Union{AbstractVector{<:Integer}, Nothing} = [i for i in 3141:3150],
+    rng_seed::Union{Intger, AbstractVector{<:Integer}, Nothing} = [i for i in 3141:3150],
     time_sweep::Bool = false,
 )
     
