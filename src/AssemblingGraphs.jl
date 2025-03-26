@@ -1274,12 +1274,12 @@ end
 function compute_reference_positions end
 
 function join_iteratively_sweep(;
-    gs::Vector{Vector{SimpleGraph{Int64}}} = [[path_graph(2), path_graph(3)]],
-    n_nodes_to_merge::Union{AbstractVector{Int}, UnitRange, Int} = [1,2,[1,2], 1:3],
-    p_force_largest::Union{Real, AbstractVector{<:Real}} = [1.0,0.0],
-    iterations::Int = 50,
-    rng_seed::Union{Int, AbstractVector{<:Integer}} = [i for i in 3141:3150],
-    time_sweep::Bool = false,
+    gs,
+    n_nodes_to_merge,
+    p_force_largest,
+    iterations,
+    rng_seed,
+    time_sweep,
 )
 println("Join Iteratively Called but AnalysisExt not loaded. Import DrWatson and Distributed and Try again.")
 end
