@@ -1,8 +1,11 @@
+using DrWatson
+using Distributed
 using AssemblingGraphs
 using Graphs
 using DataFrames
 using CSV
 using StatsBase
+
 
 """
     add_tminus_one_iteration_to_control_data!(reference, sweep)
@@ -135,7 +138,7 @@ sweep = AssemblingGraphs.join_iteratively_control_sweep(
     gs=[reference[1].gs_joined],
     steps_from_end=[5,10,15,20];
     p_force_largest=1, 
-    rng_seed = [i for i in 3121:3145],
+    rng_seed = [i for i in 3121:4122],
     merge_style=[:unconstrained,:geq, 1:3]
     )
 

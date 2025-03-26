@@ -1273,10 +1273,9 @@ end
 
 function compute_reference_positions end
 
-function join_iteratively_sweep() 
-    println("Join Iteratively Called but AnalysisExt not loaded. Import DrWatson and Distributed and Try again.")
-end
-# 
+function join_iteratively_sweep end
+# println("Join Iteratively Called but AnalysisExt not loaded. Import DrWatson and Distributed and Try again.")
+
 function join_iteratively_control_sweep end
 
 function spectral_gap end
