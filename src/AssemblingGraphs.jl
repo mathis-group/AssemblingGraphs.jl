@@ -1271,18 +1271,21 @@ function find_independent_sets(g::AbstractGraph)
     return sort(maximal_sets, by=v -> (length(v), v)) # Sort by each element when length is the same
 end
 
+function compute_reference_positions end
+
+function join_iteratively_sweep() 
+    println("Join Iteratively Called but AnalysisExt not loaded. Import DrWatson and Distributed and Try again.")
+end
+# 
+function join_iteratively_control_sweep end
+
+function spectral_gap end
+
+
 
 # Check if extention should be loaded.
 @static if isdefined(Base, :get_extension)
-    function compute_reference_positions end
-
-    function join_iteratively_sweep end
-    # println("Join Iteratively Called but AnalysisExt not loaded. Import DrWatson and Distributed and Try again.")
-
-    function join_iteratively_control_sweep end
-
-    function spectral_gap end
-
+    
     # println("Module loading")
     Base.get_extension(@__MODULE__, :AnalysisExt)
 end
