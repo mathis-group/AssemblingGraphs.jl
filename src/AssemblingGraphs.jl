@@ -1272,5 +1272,8 @@ end
 
 function compute_reference_positions end
 
-include("Extensions.jl")
+@static if isdefined(Base, :get_extension)
+    Base.get_extension(@__MODULE__, :AnalysisExt)
+end
+
 end
