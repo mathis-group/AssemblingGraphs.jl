@@ -35,7 +35,7 @@ export JoinedGraphs,
 end
 
 function AssemblingGraphs.join_iteratively_sweep(;
-    gs::Vector{Vector{Any}} = [[path_graph(2), path_graph(3)]],
+    gs::Vector{Vector{SimpleGraph{Int64}}} = [[path_graph(2), path_graph(3)]],
     n_nodes_to_merge::Union{AbstractVector{Int}, UnitRange, Int} = [1,2,[1,2], 1:3],
     p_force_largest::Union{Real, AbstractVector{<:Real}} = [1.0,0.0],
     iterations::Int = 50,
