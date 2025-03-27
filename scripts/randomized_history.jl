@@ -1,8 +1,9 @@
 using Pkg
-Pkg.activate("../.")
+Pkg.activate(".")
 using AssemblingGraphs
 using Graphs
 using Random
+using StatsBase
 using DataFrames 
 using CSV
 
@@ -38,7 +39,10 @@ function random_connected_graph(n_nodes::Int, n_edges::Int; rng::AbstractRNG=Ran
     
     # Start with a uniform random tree to ensure connectivity
     # This uses the Prüfer sequence method to generate a uniform random tree
+    @show n_nodes, n_edges
     G = uniform_tree(n_nodes, rng=rng)
+
+    println("generated uniform tree.")
     
     # Calculate how many more edges we need to add
     edges_to_add = n_edges - (n_nodes - 1)
@@ -53,6 +57,8 @@ function random_connected_graph(n_nodes::Int, n_edges::Int; rng::AbstractRNG=Ran
                 end
             end
         end
+
+        println("generated all possible edges.")
         
         # Randomly select the required number of additional edges
         shuffle!(rng, possible_edges)
@@ -67,40 +73,42 @@ function random_connected_graph(n_nodes::Int, n_edges::Int; rng::AbstractRNG=Ran
     return G
 end
 
-function randomized_history_with_tries(reference; max_tries = 100, rng::AbstractRNG=Random.default_rng())
+# function randomized_history_with_tries(reference; max_tries = 100, rng::AbstractRNG=Random.default_rng())
 
-    rs_joined = []
-    for (i, parents) in enumerate(reference.parents_by_iteration)
-        p1,p2 = parents
-        n_nodes_to_merge = reference.n_nodes_to_merge_by_iteration[i]
-        target_edges_lost = reference.n_edges_lost_by_iteration[i]
+#     rs_joined = []
+#     for (i, parents) in enumerate(reference.parents_by_iteration)
+#         p1,p2 = parents
+#         n_nodes_to_merge = reference.n_nodes_to_merge_by_iteration[i]
+#         target_edges_lost = reference.n_edges_lost_by_iteration[i]
 
-        tries = 1
-        while tries <= max_tries
-            try
-                tries += 1
+#         @show i
+#         tries = 1
+#         while tries <= max_tries
+#             try
+#                 @show tries
+#                 tries += 1
 
-                r1,r2 = random_connected_graph(nv(p1),ne(p1), rng=rng), random_connected_graph(nv(p2),ne(p2),rng=rng)
+#                 r1,r2 = random_connected_graph(nv(p1),ne(p1), rng=rng), random_connected_graph(nv(p2),ne(p2),rng=rng)
 
-                r_joined = join_on_random_nodes_with_edge_loss(
-                    r1,
-                    r2,
-                    n_nodes_to_merge=n_nodes_to_merge,
-                    target_edges_lost=target_edges_lost,
-                    rng=rng)
+#                 r_joined = join_on_random_nodes_with_edge_loss(
+#                     r1,
+#                     r2,
+#                     n_nodes_to_merge=n_nodes_to_merge,
+#                     target_edges_lost=target_edges_lost,
+#                     rng=rng)
                 
-                push!(rs_joined,r_joined)
-            catch
-            else
-                tries = max_tries+1
-            end
-        end
+#                 push!(rs_joined,r_joined)
+#             catch
+#             else
+#                 tries = max_tries+1
+#             end
+#         end
 
-    end
+#     end
 
-    rs_joined
+#     rs_joined
 
-end
+# end
 
 function randomized_history_no_edge_loss_constraint(reference; rng::AbstractRNG=Random.default_rng())
 
@@ -151,7 +159,7 @@ function main()
     rng_seed = 3141
     reference = join_iteratively(
         [path_graph(2), path_graph(3)], 
-        30, 
+        25, 
         p_force_largest=0.5, 
         rng=MersenneTwister(rng_seed), 
         collect_data=true
@@ -167,14 +175,15 @@ function main()
 
     for rng_seed in 3001:3100
 
-        id+=1
-        gs_random_constrained = randomized_history_with_tries(reference, rng=MersenneTwister(rng_seed))
-        append_results!(
-            results, 
-            gs_random_constrained, 
-            id, 
-            :random_v_e_constrainted, 
-            rng_seed)
+        @show id
+        # id+=1
+        # gs_random_constrained = randomized_history_with_tries(reference, rng=MersenneTwister(rng_seed))
+        # append_results!(
+        #     results, 
+        #     gs_random_constrained, 
+        #     id, 
+        #     :random_v_e_constrainted, 
+        #     rng_seed)
 
         id+=1
         gs_random = randomized_history_no_edge_loss_constraint(reference, rng=MersenneTwister(rng_seed))
