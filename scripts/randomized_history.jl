@@ -90,7 +90,7 @@ function randomized_history_with_tries(reference; max_tries = 100, rng::Abstract
 
                 r1,r2 = random_connected_graph(nv(p1),ne(p1), rng=rng), random_connected_graph(nv(p2),ne(p2),rng=rng)
 
-                r_joined = join_on_random_nodes_with_edge_loss_neighbor_priority(
+                r_joined = join_on_random_nodes_with_edge_loss_efficient(
                     r1,
                     r2,
                     n_nodes_to_merge=n_nodes_to_merge,
@@ -175,8 +175,8 @@ function main()
 
     for rng_seed in 3001:3100
 
-        @show id
         id+=1
+        @show id
         gs_random_constrained = randomized_history_with_tries(reference, rng=MersenneTwister(rng_seed))
         append_results!(
             results, 
