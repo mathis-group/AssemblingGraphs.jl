@@ -73,42 +73,42 @@ function random_connected_graph(n_nodes::Int, n_edges::Int; rng::AbstractRNG=Ran
     return G
 end
 
-# function randomized_history_with_tries(reference; max_tries = 100, rng::AbstractRNG=Random.default_rng())
+function randomized_history_with_tries(reference; max_tries = 100, rng::AbstractRNG=Random.default_rng())
 
-#     rs_joined = []
-#     for (i, parents) in enumerate(reference.parents_by_iteration)
-#         p1,p2 = parents
-#         n_nodes_to_merge = reference.n_nodes_to_merge_by_iteration[i]
-#         target_edges_lost = reference.n_edges_lost_by_iteration[i]
+    rs_joined = []
+    for (i, parents) in enumerate(reference.parents_by_iteration)
+        p1,p2 = parents
+        n_nodes_to_merge = reference.n_nodes_to_merge_by_iteration[i]
+        target_edges_lost = reference.n_edges_lost_by_iteration[i]
 
-#         @show i
-#         tries = 1
-#         while tries <= max_tries
-#             try
-#                 @show tries
-#                 tries += 1
+        @show i
+        tries = 1
+        while tries <= max_tries
+            try
+                @show tries
+                tries += 1
 
-#                 r1,r2 = random_connected_graph(nv(p1),ne(p1), rng=rng), random_connected_graph(nv(p2),ne(p2),rng=rng)
+                r1,r2 = random_connected_graph(nv(p1),ne(p1), rng=rng), random_connected_graph(nv(p2),ne(p2),rng=rng)
 
-#                 r_joined = join_on_random_nodes_with_edge_loss(
-#                     r1,
-#                     r2,
-#                     n_nodes_to_merge=n_nodes_to_merge,
-#                     target_edges_lost=target_edges_lost,
-#                     rng=rng)
+                r_joined = join_on_random_nodes_with_edge_loss_neighbor_priority(
+                    r1,
+                    r2,
+                    n_nodes_to_merge=n_nodes_to_merge,
+                    target_edges_lost=target_edges_lost,
+                    rng=rng)
                 
-#                 push!(rs_joined,r_joined)
-#             catch
-#             else
-#                 tries = max_tries+1
-#             end
-#         end
+                push!(rs_joined,r_joined)
+            catch
+            else
+                tries = max_tries+1
+            end
+        end
 
-#     end
+    end
 
-#     rs_joined
+    rs_joined
 
-# end
+end
 
 function randomized_history_no_edge_loss_constraint(reference; rng::AbstractRNG=Random.default_rng())
 
@@ -176,23 +176,23 @@ function main()
     for rng_seed in 3001:3100
 
         @show id
-        # id+=1
-        # gs_random_constrained = randomized_history_with_tries(reference, rng=MersenneTwister(rng_seed))
-        # append_results!(
-        #     results, 
-        #     gs_random_constrained, 
-        #     id, 
-        #     :random_v_e_constrainted, 
-        #     rng_seed)
-
         id+=1
-        gs_random = randomized_history_no_edge_loss_constraint(reference, rng=MersenneTwister(rng_seed))
+        gs_random_constrained = randomized_history_with_tries(reference, rng=MersenneTwister(rng_seed))
         append_results!(
             results, 
-            gs_random, 
+            gs_random_constrained, 
             id, 
-            :random_v_constrainted,
+            :random_v_e_constrainted, 
             rng_seed)
+
+        # id+=1
+        # gs_random = randomized_history_no_edge_loss_constraint(reference, rng=MersenneTwister(rng_seed))
+        # append_results!(
+        #     results, 
+        #     gs_random, 
+        #     id, 
+        #     :random_v_constrainted,
+        #     rng_seed)
 
     end
     results
@@ -204,4 +204,4 @@ results = main()
 df = DataFrame(results)
 
 # Write to csv, replacing nothing values (which can't be written) with missing
-CSV.write("randomized_history.csv", something.(df, missing))
+CSV.write("randomized_history_tries.csv", something.(df, missing))

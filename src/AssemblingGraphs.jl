@@ -9,6 +9,7 @@ export join_on_nodes,
     join_on_random_nodes,
     find_valid_merge_combinations,
     join_on_random_nodes_with_edge_loss,
+    join_on_random_nodes_with_edge_loss_neighbor_priority,
     largest_graphs,
     graphs_leq,
     graphs_geq,
@@ -178,7 +179,7 @@ function find_valid_merge_combinations(g1, g2, n_nodes_to_merge, target_edges_lo
     
     # Find combinations that satisfy our edge loss constraint
     valid_combinations = []
-    
+
     for g1_nodes in g1_node_combinations
         for g2_nodes in g2_node_combinations
             edges_lost = 0
@@ -207,6 +208,183 @@ function find_valid_merge_combinations(g1, g2, n_nodes_to_merge, target_edges_lo
     end
     
     return valid_combinations
+end
+
+"""
+    find_valid_merge_combinations_neighbor_priority(g1, g2, n_nodes_to_merge, target_edges_lost; rng::AbstractRNG=Random.default_rng())
+
+Find a valid combination of nodes from two graphs that, when merged, would result in exactly 
+the specified number of edges being lost. Optimized to first check combinations that are
+most likely to satisfy the edge loss constraint.
+
+# Arguments
+- `g1`: The first graph.
+- `g2`: The second graph.
+- `n_nodes_to_merge`: The number of nodes to merge from each graph.
+- `target_edges_lost`: The desired number of edges to lose during the merge.
+- `rng`: Random number generator to use. Default is `Random.default_rng()`.
+
+# Returns
+A tuple (g1_nodes, g2_nodes) representing a valid combination of nodes to merge.
+
+# Throws
+- `ArgumentError`: If the constraints cannot be satisfied.
+"""
+function find_valid_merge_combinations_neighbor_priority(g1, g2, n_nodes_to_merge, target_edges_lost; rng::AbstractRNG=Random.default_rng())
+    nv1, nv2 = nv(g1), nv(g2)
+    
+    # Validate inputs
+    min_nodes = min(nv1, nv2)
+    if n_nodes_to_merge > min_nodes
+        throw(ArgumentError("n_nodes_to_merge ($(n_nodes_to_merge)) is greater than the smaller graph's node count ($(min_nodes))"))
+    end
+    
+    if target_edges_lost < 0
+        throw(ArgumentError("target_edges_lost must be non-negative"))
+    end
+    
+    # Maximum possible edges that can be lost
+    theoretical_max_edges_lost = n_nodes_to_merge * (n_nodes_to_merge - 1) ÷ 2
+    if target_edges_lost > theoretical_max_edges_lost
+        throw(ArgumentError("target_edges_lost ($(target_edges_lost)) exceeds the maximum possible edges that can be lost ($(theoretical_max_edges_lost)) with $(n_nodes_to_merge) nodes"))
+    end
+    
+    # Special case: if we're merging just one node, no edges can be lost
+    if n_nodes_to_merge == 1 && target_edges_lost > 0
+        throw(ArgumentError("Cannot lose edges when merging only one node"))
+    end
+    
+    # Generate all possible combinations for each graph
+    g1_node_combinations = collect(combinations(1:nv1, n_nodes_to_merge))
+    g2_node_combinations = collect(combinations(1:nv2, n_nodes_to_merge))
+    
+    # Group combinations by their number of internal edges
+    g1_combinations_by_edges = Dict{Int, Vector{Vector{Int}}}()
+    for nodes in g1_node_combinations
+        edge_count = count_internal_edges(g1, nodes)
+        if !haskey(g1_combinations_by_edges, edge_count)
+            g1_combinations_by_edges[edge_count] = []
+        end
+        push!(g1_combinations_by_edges[edge_count], nodes)
+    end
+    
+    g2_combinations_by_edges = Dict{Int, Vector{Vector{Int}}}()
+    for nodes in g2_node_combinations
+        edge_count = count_internal_edges(g2, nodes)
+        if !haskey(g2_combinations_by_edges, edge_count)
+            g2_combinations_by_edges[edge_count] = []
+        end
+        push!(g2_combinations_by_edges[edge_count], nodes)
+    end
+    
+    # Shuffle each group for randomness
+    for edge_count in keys(g1_combinations_by_edges)
+        shuffle!(rng, g1_combinations_by_edges[edge_count])
+    end
+    
+    for edge_count in keys(g2_combinations_by_edges)
+        shuffle!(rng, g2_combinations_by_edges[edge_count])
+    end
+    
+    # For each potential combination of edge counts that could result in our target
+    # e.g., if target_edges_lost = 2, we might want (2,2), (3,2), (2,3), etc.
+    for g1_edge_count in 0:theoretical_max_edges_lost
+        for g2_edge_count in 0:theoretical_max_edges_lost
+            # Check if this combination of edge counts could result in our target
+            # An edge is lost only if it exists in both graphs
+            # So the maximum possible edges lost is min(g1_edge_count, g2_edge_count)
+            max_possible = min(g1_edge_count, g2_edge_count)
+            if max_possible < target_edges_lost
+                continue  # Not enough potential shared edges
+            end
+            
+            # Skip if we don't have combinations with these edge counts
+            if !haskey(g1_combinations_by_edges, g1_edge_count) || 
+               !haskey(g2_combinations_by_edges, g2_edge_count)
+                continue
+            end
+            
+            # Check combinations with these edge counts
+            for g1_nodes in g1_combinations_by_edges[g1_edge_count]
+                for g2_nodes in g2_combinations_by_edges[g2_edge_count]
+                    # Count actual edges lost when these specific nodes are merged
+                    edges_lost = 0
+                    for i in 1:n_nodes_to_merge
+                        for j in (i+1):n_nodes_to_merge
+                            # An edge is lost only if it exists in both graphs
+                            edge_in_g1 = has_edge(g1, g1_nodes[i], g1_nodes[j])
+                            edge_in_g2 = has_edge(g2, g2_nodes[i], g2_nodes[j])
+                            
+                            if edge_in_g1 && edge_in_g2
+                                edges_lost += 1
+                            end
+                        end
+                    end
+                    
+                    if edges_lost == target_edges_lost
+                        return (g1_nodes, g2_nodes)
+                    end
+                end
+            end
+        end
+    end
+    
+    throw(ArgumentError("No combination of nodes can satisfy the constraint of losing exactly $(target_edges_lost) edges"))
+end
+
+"""
+    count_internal_edges(g, nodes)
+
+Count the number of edges between the specified nodes in graph `g`.
+
+# Arguments
+- `g`: The graph to examine.
+- `nodes`: An array of node indices.
+
+# Returns
+The number of edges between the specified nodes.
+"""
+function count_internal_edges(g, nodes)
+    edges_count = 0
+    for i in 1:length(nodes)
+        for j in (i+1):length(nodes)
+            if has_edge(g, nodes[i], nodes[j])
+                edges_count += 1
+            end
+        end
+    end
+    return edges_count
+end
+
+"""
+    join_on_random_nodes_with_edge_loss(g1, g2; n_nodes_to_merge=1, target_edges_lost=0, rng::AbstractRNG=Random.default_rng())
+
+Join two graphs `g1` and `g2` by selecting nodes that, when merged, will result in exactly
+the specified number of edges being lost.
+
+# Arguments
+- `g1`: The first graph to join.
+- `g2`: The second graph to join.
+- `n_nodes_to_merge`: The number of nodes to select and merge from each graph. Default is 1.
+- `target_edges_lost`: The desired number of edges to lose during the merge. Default is 0.
+- `rng::AbstractRNG`: The random number generator to use. Default is `Random.default_rng()`.
+
+# Returns
+A new combined graph that satisfies the edge loss constraint.
+
+# Throws
+- `ArgumentError`: If the constraints cannot be satisfied.
+"""
+function join_on_random_nodes_with_edge_loss_neighbor_priority(g1, g2; n_nodes_to_merge=1, target_edges_lost=0, rng::AbstractRNG=Random.default_rng())
+    
+    # Find a valid combination of nodes to merge
+    g1_join_nodes, g2_join_nodes = find_valid_merge_combinations_neighbor_priority(g1, g2, n_nodes_to_merge, target_edges_lost; rng=rng)
+    
+    # Create join node tuples
+    join_node_tuples = [(g1_join_nodes[j], g2_join_nodes[j]) for j in 1:n_nodes_to_merge]
+    
+    # Perform the join
+    return join_on_nodes(g1, g2, join_node_tuples)
 end
 
 """
