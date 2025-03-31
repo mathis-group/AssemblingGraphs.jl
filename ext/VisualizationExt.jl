@@ -8,9 +8,9 @@ using GraphRecipes
 using NetworkLayout
 using GeometryBasics: Point2
 
-export plot_sequence,
-    plot_sequence_example,
-    compute_reference_positions
+# export plot_sequence,
+#     plot_sequence_example,
+#     compute_reference_positions
 
 """
     FixedLayout{T}
