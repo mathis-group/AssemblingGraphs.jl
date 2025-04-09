@@ -1558,7 +1558,9 @@ function find_independent_sets(g::AbstractGraph)
     return sort(maximal_sets, by=v -> (length(v), v)) # Sort by each element when length is the same
 end
 
-function compute_reference_positions end
+function compute_reference_positions(graphs)
+    error("Plots, GraphRecipes, NetworkLayout, GeometryBasics packages are required but were not loaded.")
+end
 
 function join_iteratively_sweep end
 # println("Join Iteratively Called but AnalysisExt not loaded. Import DrWatson and Distributed and Try again.")
@@ -1568,12 +1570,30 @@ function join_iteratively_control_sweep end
 function spectral_gap end
 
 
+# function __init__()
+#     # Check if extention should be loaded.
+#     @static if isdefined(Base, :get_extension)
+        
+#         # println("AnalysisExt loading")
+#         # Base.get_extension(@__MODULE__, :AnalysisExt)
 
-# Check if extention should be loaded.
-@static if isdefined(Base, :get_extension)
-    
-    # println("Module loading")
-    Base.get_extension(@__MODULE__, :AnalysisExt)
+#         println("VisualizationExt loading")
+#         Base.get_extension(@__MODULE__, :VisualizationExt)
+#     end
+# end
+
+# Load extension files if the corresponding packages are available
+function __init__()
+    @static if isdefined(Base.Experimental, :register_error_hint)
+        Base.Experimental.register_error_hint(MethodError) do io, exc, argtypes, kwargs
+            if exc.f === compute_reference_positions 
+                print(io, "\nDid you forget to load Graphs, Plots, GraphRecipes, NetworkLayout, GeometryBasics?")
+            end
+            if exc.f === join_iteratively_sweep
+                print(io, "\nDid you forget to load Random, Graphs, StatsBase, DrWatson, Distributed?")
+            end
+        end
+    end
 end
 
 end
