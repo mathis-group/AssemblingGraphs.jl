@@ -1,5 +1,5 @@
-# ext/AnalysisExt.jl
-module AnalysisExt # Should be same name as the file (just like a normal package)
+# ext/Analysis.jl
+module Analysis # Should be same name as the file (just like a normal package)
 
 using AssemblingGraphs
 using Random
@@ -7,6 +7,9 @@ using Graphs
 using StatsBase
 using DrWatson
 using Distributed
+using GraphIO 
+using CodecZlib
+using ParserCombinator
 
 export JoinedGraphs,
     join_iteratively_sweep,

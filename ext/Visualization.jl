@@ -1,5 +1,5 @@
-# ext/VisualizationExt.jl
-module VisualizationExt # Should be same name as the file (just like a normal package)
+# ext/Visualization.jl
+module Visualization # Should be same name as the file (just like a normal package)
 
 using AssemblingGraphs
 using Graphs
