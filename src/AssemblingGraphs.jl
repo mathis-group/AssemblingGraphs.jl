@@ -32,11 +32,7 @@ export join_on_nodes,
     write_to_edge_list,
     read_from_edge_list,
     find_independent_sets,
-    find_maximal_independent_set,
-    plot_sequence,
-    plot_sequence_example,
-    compute_reference_positions
-
+    find_maximal_independent_set
 
 """
     join_on_nodes(g1, g2, join_node_tuples)
