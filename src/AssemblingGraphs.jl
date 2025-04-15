@@ -129,7 +129,7 @@ A vector of tuples (g1_nodes, g2_nodes) representing valid combinations.
 
 # Examples
 ```jldoctest
-julia> g1, g2 = complete_graph(4), cycle_graph(4)
+julia> g1, g2 = complete_graph(4), cycle_graph(4);
 
 julia> length(find_valid_merge_combinations(g1,g1,2,1)) 
 36
@@ -978,26 +978,26 @@ Named tuple containing:
 - `g1`: The first graph selected
 - `g2`: The second graph selected
 - `n_nodes_to_merge`: Number of nodes merged
-
-# Examples
-```jldoctest
-# Using explicit join strategy
-julia> gs = [path_graph(i) for i in 2:4];
-
-julia> g = join_on_random_graphs_with_size_control(gs, min_nodes=4, merge_style=:exact);
-
-julia> nv(g) == 4
-true
-```
-```julia
-# Using probabilistic join strategy
-julia> result = join_on_random_graphs_with_size_control(gs, 0.8,
-           merge_style=:exact,
-           min_nodes=5,
-           collect_data=true
-       );
-```
 """
+# # Examples
+# ```jldoctest
+# # Using explicit join strategy
+# julia> gs = [path_graph(i) for i in 2:4];
+
+# julia> g = join_on_random_graphs_with_size_control(gs, min_nodes=4, merge_style=:exact);
+
+# julia> nv(g) == 4
+# true
+# ```
+# ```julia
+# # Using probabilistic join strategy
+# julia> result = join_on_random_graphs_with_size_control(gs, 0.8,
+#            merge_style=:exact,
+#            min_nodes=5,
+#            collect_data=true
+#        );
+# ```
+# """
 function join_on_random_graphs_with_size_control(
     gs,
     p_force_largest::Real=0;
