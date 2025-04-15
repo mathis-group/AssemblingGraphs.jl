@@ -98,7 +98,7 @@ function plot_sequence(
         layout = (nrows, ncols),
         legend = false,
         size = (200ncols, 200nrows),
-        margin = 10Plots.px,  # Explicit margin control
+        margin = 0Plots.px,  # Explicit margin control
         link = :all  # Link axes across subplots
     )
 end
