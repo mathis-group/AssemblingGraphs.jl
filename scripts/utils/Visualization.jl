@@ -7,10 +7,11 @@ using Plots
 using GraphRecipes
 using NetworkLayout
 using GeometryBasics: Point2
+using Statistics: mean
 
-# export plot_sequence,
-#     plot_sequence_example,
-#     compute_reference_positions
+export plot_sequence,
+    plot_sequence_example,
+    compute_reference_positions
 
 """
     FixedLayout{T}
@@ -38,7 +39,7 @@ end
     compute_reference_positions(graphs)
 Generate stable positions using largest graph as reference.
 """
-function AssemblingGraphs.compute_reference_positions(graphs::Vector{<:AbstractGraph})
+function compute_reference_positions(graphs::Vector{<:AbstractGraph})
     ref_graph = graphs[argmax(nv.(graphs))]
     
     # Convert Point2 vector to coordinate matrix
@@ -83,7 +84,7 @@ function plot_sequence(
             nodecolor,
             edgecolor,
             markersize,
-            names = show_labels ? (1:nv_g) : nothing,
+            names = show_labels ? (1:nv_g) : "",
             curves = false,
             axis = nothing,
             grid = false,
