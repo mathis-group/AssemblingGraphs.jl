@@ -3,8 +3,6 @@
 ## Graph Assembly Functions
 
 ```@docs
-join_on_nodes
-join_on_random_nodes
 join_on_random_graphs
 join_on_random_graphs_merge_limited
 join_on_random_graphs_size_limited
@@ -27,6 +25,12 @@ largest_graphs
 ```@docs
 choose_n_nodes_to_merge
 choose_n_nodes_to_merge_range
+find_valid_merge_combinations
+join_on_nodes
+join_on_random_nodes
+join_on_random_nodes_with_edge_loss
+join_on_random_nodes_with_edge_loss_neighbor_priority
+join_on_random_nodes_with_edge_loss_efficient
 ```
 
 ## File I/O Functions

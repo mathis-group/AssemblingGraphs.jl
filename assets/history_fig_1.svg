@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="600" viewBox="0 0 3200 2400">
+<defs>
+  <clipPath id="clip390">
+    <rect x="0" y="0" width="3200" height="2400"/>
+  </clipPath>
+</defs>
+<path clip-path="url(#clip390)" d="M0 2400 L3200 2400 L3200 0 L0 0  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip391">
+    <rect x="640" y="0" width="2241" height="2241"/>
+  </clipPath>
+</defs>
+<path clip-path="url(#clip390)" d="M114.193 768.504 L685.807 768.504 L685.807 31.4961 L114.193 31.4961  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip392">
+    <rect x="114" y="31" width="573" height="738"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip392)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="219.48,663.217 580.52,136.783 "/>
+<path clip-path="url(#clip392)" d="M313.141 663.217 L266.311 582.104 L172.649 582.104 L125.819 663.217 L172.649 744.33 L266.311 744.33 L313.141 663.217 L313.141 663.217  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip392)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="313.141,663.217 266.311,582.104 172.649,582.104 125.819,663.217 172.649,744.33 266.311,744.33 313.141,663.217 "/>
+<path clip-path="url(#clip392)" d="M674.181 136.783 L627.351 55.6699 L533.689 55.6699 L486.859 136.783 L533.689 217.896 L627.351 217.896 L674.181 136.783 L674.181 136.783  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip392)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="674.181,136.783 627.351,55.6699 533.689,55.6699 486.859,136.783 533.689,217.896 627.351,217.896 674.181,136.783 "/>
+<circle clip-path="url(#clip392)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="219.48" cy="663.217" r="2"/>
+<circle clip-path="url(#clip392)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="580.52" cy="136.783" r="2"/>
+<path clip-path="url(#clip390)" d="M913.957 768.504 L1486.04 768.504 L1486.04 31.4961 L913.957 31.4961  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip393">
+    <rect x="913" y="31" width="573" height="738"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip393)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1019.24,663.217 1227.55,359.491 "/>
+<polyline clip-path="url(#clip393)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1227.55,359.491 1380.76,136.783 "/>
+<path clip-path="url(#clip393)" d="M1058.27 663.217 L1038.76 629.419 L999.73 629.419 L980.216 663.217 L999.73 697.016 L1038.76 697.016 L1058.27 663.217 L1058.27 663.217  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip393)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1058.27,663.217 1038.76,629.419 999.73,629.419 980.216,663.217 999.73,697.016 1038.76,697.016 1058.27,663.217 "/>
+<path clip-path="url(#clip393)" d="M1266.57 359.491 L1247.06 325.693 L1208.03 325.693 L1188.52 359.491 L1208.03 393.29 L1247.06 393.29 L1266.57 359.491 L1266.57 359.491  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip393)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1266.57,359.491 1247.06,325.693 1208.03,325.693 1188.52,359.491 1208.03,393.29 1247.06,393.29 1266.57,359.491 "/>
+<path clip-path="url(#clip393)" d="M1419.78 136.783 L1400.27 102.984 L1361.24 102.984 L1341.73 136.783 L1361.24 170.581 L1400.27 170.581 L1419.78 136.783 L1419.78 136.783  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip393)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1419.78,136.783 1400.27,102.984 1361.24,102.984 1341.73,136.783 1361.24,170.581 1400.27,170.581 1419.78,136.783 "/>
+<circle clip-path="url(#clip393)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1019.24" cy="663.217" r="2"/>
+<circle clip-path="url(#clip393)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1227.55" cy="359.491" r="2"/>
+<circle clip-path="url(#clip393)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1380.76" cy="136.783" r="2"/>
+<path clip-path="url(#clip390)" d="M1649.74 768.504 L2350.26 768.504 L2350.26 31.4961 L1649.74 31.4961  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip394">
+    <rect x="1649" y="31" width="702" height="738"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip394)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1963,547.403 2125.47,310.496 "/>
+<polyline clip-path="url(#clip394)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1963,547.403 1755.02,663.217 "/>
+<polyline clip-path="url(#clip394)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2125.47,310.496 2244.98,136.783 "/>
+<path clip-path="url(#clip394)" d="M1987.58 547.403 L1975.29 526.11 L1950.7 526.11 L1938.41 547.403 L1950.7 568.697 L1975.29 568.697 L1987.58 547.403 L1987.58 547.403  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip394)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1987.58,547.403 1975.29,526.11 1950.7,526.11 1938.41,547.403 1950.7,568.697 1975.29,568.697 1987.58,547.403 "/>
+<path clip-path="url(#clip394)" d="M2150.06 310.496 L2137.77 289.203 L2113.18 289.203 L2100.88 310.496 L2113.18 331.79 L2137.77 331.79 L2150.06 310.496 L2150.06 310.496  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip394)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2150.06,310.496 2137.77,289.203 2113.18,289.203 2100.88,310.496 2113.18,331.79 2137.77,331.79 2150.06,310.496 "/>
+<path clip-path="url(#clip394)" d="M2269.56 136.783 L2257.27 115.49 L2232.68 115.49 L2220.39 136.783 L2232.68 158.076 L2257.27 158.076 L2269.56 136.783 L2269.56 136.783  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip394)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2269.56,136.783 2257.27,115.49 2232.68,115.49 2220.39,136.783 2232.68,158.076 2257.27,158.076 2269.56,136.783 "/>
+<path clip-path="url(#clip394)" d="M1779.61 663.217 L1767.32 641.924 L1742.73 641.924 L1730.44 663.217 L1742.73 684.51 L1767.32 684.51 L1779.61 663.217 L1779.61 663.217  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip394)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1779.61,663.217 1767.32,641.924 1742.73,641.924 1730.44,663.217 1742.73,684.51 1767.32,684.51 1779.61,663.217 "/>
+<circle clip-path="url(#clip394)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1963" cy="547.403" r="2"/>
+<circle clip-path="url(#clip394)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2125.47" cy="310.496" r="2"/>
+<circle clip-path="url(#clip394)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2244.98" cy="136.783" r="2"/>
+<circle clip-path="url(#clip394)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1755.02" cy="663.217" r="2"/>
+<path clip-path="url(#clip390)" d="M2431.5 660.347 L3168.5 660.347 L3168.5 139.653 L2431.5 139.653  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip395">
+    <rect x="2431" y="139" width="738" height="522"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip395)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2897.1,486.835 2992.82,347.274 "/>
+<polyline clip-path="url(#clip395)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2897.1,486.835 2774.59,555.06 "/>
+<polyline clip-path="url(#clip395)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2992.82,347.274 3063.22,244.94 "/>
+<polyline clip-path="url(#clip395)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2992.82,347.274 2646.33,443.889 "/>
+<polyline clip-path="url(#clip395)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2646.33,443.889 2536.78,374.642 "/>
+<path clip-path="url(#clip395)" d="M2908.14 486.835 L2902.62 477.277 L2891.59 477.277 L2886.07 486.835 L2891.59 496.392 L2902.62 496.392 L2908.14 486.835 L2908.14 486.835  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip395)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2908.14,486.835 2902.62,477.277 2891.59,477.277 2886.07,486.835 2891.59,496.392 2902.62,496.392 2908.14,486.835 "/>
+<path clip-path="url(#clip395)" d="M3003.85 347.274 L2998.34 337.717 L2987.3 337.717 L2981.78 347.274 L2987.3 356.831 L2998.34 356.831 L3003.85 347.274 L3003.85 347.274  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip395)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3003.85,347.274 2998.34,337.717 2987.3,337.717 2981.78,347.274 2987.3,356.831 2998.34,356.831 3003.85,347.274 "/>
+<path clip-path="url(#clip395)" d="M3074.25 244.94 L3068.73 235.383 L3057.7 235.383 L3052.18 244.94 L3057.7 254.497 L3068.73 254.497 L3074.25 244.94 L3074.25 244.94  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip395)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3074.25,244.94 3068.73,235.383 3057.7,235.383 3052.18,244.94 3057.7,254.497 3068.73,254.497 3074.25,244.94 "/>
+<path clip-path="url(#clip395)" d="M2785.62 555.06 L2780.11 545.503 L2769.07 545.503 L2763.55 555.06 L2769.07 564.617 L2780.11 564.617 L2785.62 555.06 L2785.62 555.06  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip395)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2785.62,555.06 2780.11,545.503 2769.07,545.503 2763.55,555.06 2769.07,564.617 2780.11,564.617 2785.62,555.06 "/>
+<path clip-path="url(#clip395)" d="M2657.37 443.889 L2651.85 434.332 L2640.82 434.332 L2635.3 443.889 L2640.82 453.446 L2651.85 453.446 L2657.37 443.889 L2657.37 443.889  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip395)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2657.37,443.889 2651.85,434.332 2640.82,434.332 2635.3,443.889 2640.82,453.446 2651.85,453.446 2657.37,443.889 "/>
+<path clip-path="url(#clip395)" d="M2547.82 374.642 L2542.3 365.085 L2531.27 365.085 L2525.75 374.642 L2531.27 384.199 L2542.3 384.199 L2547.82 374.642 L2547.82 374.642  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip395)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2547.82,374.642 2542.3,365.085 2531.27,365.085 2525.75,374.642 2531.27,384.199 2542.3,384.199 2547.82,374.642 "/>
+<circle clip-path="url(#clip395)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2897.1" cy="486.835" r="2"/>
+<circle clip-path="url(#clip395)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2992.82" cy="347.274" r="2"/>
+<circle clip-path="url(#clip395)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="3063.22" cy="244.94" r="2"/>
+<circle clip-path="url(#clip395)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2774.59" cy="555.06" r="2"/>
+<circle clip-path="url(#clip395)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2646.33" cy="443.889" r="2"/>
+<circle clip-path="url(#clip395)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2536.78" cy="374.642" r="2"/>
+<path clip-path="url(#clip390)" d="M31.4961 1510.32 L768.504 1510.32 L768.504 889.676 L31.4961 889.676  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip396">
+    <rect x="31" y="889" width="738" height="622"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip396)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="497.104,1236.86 592.817,1097.3 "/>
+<polyline clip-path="url(#clip396)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="497.104,1236.86 374.588,1305.08 "/>
+<polyline clip-path="url(#clip396)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="592.817,1097.3 663.217,994.963 "/>
+<polyline clip-path="url(#clip396)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="592.817,1097.3 246.333,1193.91 "/>
+<polyline clip-path="url(#clip396)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="374.588,1305.08 431.711,1405.04 "/>
+<polyline clip-path="url(#clip396)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="246.333,1193.91 136.783,1124.66 "/>
+<path clip-path="url(#clip396)" d="M507.154 1236.86 L502.129 1228.15 L492.078 1228.15 L487.053 1236.86 L492.078 1245.56 L502.129 1245.56 L507.154 1236.86 L507.154 1236.86  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip396)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="507.154,1236.86 502.129,1228.15 492.078,1228.15 487.053,1236.86 492.078,1245.56 502.129,1245.56 507.154,1236.86 "/>
+<path clip-path="url(#clip396)" d="M602.868 1097.3 L597.842 1088.59 L587.792 1088.59 L582.767 1097.3 L587.792 1106 L597.842 1106 L602.868 1097.3 L602.868 1097.3  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip396)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="602.868,1097.3 597.842,1088.59 587.792,1088.59 582.767,1097.3 587.792,1106 597.842,1106 602.868,1097.3 "/>
+<path clip-path="url(#clip396)" d="M673.267 994.963 L668.242 986.259 L658.192 986.259 L653.167 994.963 L658.192 1003.67 L668.242 1003.67 L673.267 994.963 L673.267 994.963  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip396)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="673.267,994.963 668.242,986.259 658.192,986.259 653.167,994.963 658.192,1003.67 668.242,1003.67 673.267,994.963 "/>
+<path clip-path="url(#clip396)" d="M384.639 1305.08 L379.613 1296.38 L369.563 1296.38 L364.538 1305.08 L369.563 1313.79 L379.613 1313.79 L384.639 1305.08 L384.639 1305.08  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip396)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="384.639,1305.08 379.613,1296.38 369.563,1296.38 364.538,1305.08 369.563,1313.79 379.613,1313.79 384.639,1305.08 "/>
+<path clip-path="url(#clip396)" d="M256.383 1193.91 L251.358 1185.21 L241.308 1185.21 L236.283 1193.91 L241.308 1202.62 L251.358 1202.62 L256.383 1193.91 L256.383 1193.91  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip396)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="256.383,1193.91 251.358,1185.21 241.308,1185.21 236.283,1193.91 241.308,1202.62 251.358,1202.62 256.383,1193.91 "/>
+<path clip-path="url(#clip396)" d="M146.833 1124.66 L141.808 1115.96 L131.758 1115.96 L126.733 1124.66 L131.758 1133.37 L141.808 1133.37 L146.833 1124.66 L146.833 1124.66  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip396)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="146.833,1124.66 141.808,1115.96 131.758,1115.96 126.733,1124.66 131.758,1133.37 141.808,1133.37 146.833,1124.66 "/>
+<path clip-path="url(#clip396)" d="M441.761 1405.04 L436.736 1396.33 L426.685 1396.33 L421.66 1405.04 L426.685 1413.74 L436.736 1413.74 L441.761 1405.04 L441.761 1405.04  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip396)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="441.761,1405.04 436.736,1396.33 426.685,1396.33 421.66,1405.04 426.685,1413.74 436.736,1413.74 441.761,1405.04 "/>
+<circle clip-path="url(#clip396)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="497.104" cy="1236.86" r="2"/>
+<circle clip-path="url(#clip396)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="592.817" cy="1097.3" r="2"/>
+<circle clip-path="url(#clip396)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="663.217" cy="994.963" r="2"/>
+<circle clip-path="url(#clip396)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="374.588" cy="1305.08" r="2"/>
+<circle clip-path="url(#clip396)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="246.333" cy="1193.91" r="2"/>
+<circle clip-path="url(#clip396)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="136.783" cy="1124.66" r="2"/>
+<circle clip-path="url(#clip396)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="431.711" cy="1405.04" r="2"/>
+<path clip-path="url(#clip390)" d="M831.496 1460.35 L1568.5 1460.35 L1568.5 939.653 L831.496 939.653  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip397">
+    <rect x="831" y="939" width="738" height="522"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip397)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1297.1,1286.83 1392.82,1147.27 "/>
+<polyline clip-path="url(#clip397)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1297.1,1286.83 1174.59,1355.06 "/>
+<polyline clip-path="url(#clip397)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1392.82,1147.27 1463.22,1044.94 "/>
+<polyline clip-path="url(#clip397)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1392.82,1147.27 1046.33,1243.89 "/>
+<polyline clip-path="url(#clip397)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1046.33,1243.89 936.783,1174.64 "/>
+<path clip-path="url(#clip397)" d="M1308.14 1286.83 L1302.62 1277.28 L1291.59 1277.28 L1286.07 1286.83 L1291.59 1296.39 L1302.62 1296.39 L1308.14 1286.83 L1308.14 1286.83  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip397)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1308.14,1286.83 1302.62,1277.28 1291.59,1277.28 1286.07,1286.83 1291.59,1296.39 1302.62,1296.39 1308.14,1286.83 "/>
+<path clip-path="url(#clip397)" d="M1403.85 1147.27 L1398.34 1137.72 L1387.3 1137.72 L1381.78 1147.27 L1387.3 1156.83 L1398.34 1156.83 L1403.85 1147.27 L1403.85 1147.27  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip397)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1403.85,1147.27 1398.34,1137.72 1387.3,1137.72 1381.78,1147.27 1387.3,1156.83 1398.34,1156.83 1403.85,1147.27 "/>
+<path clip-path="url(#clip397)" d="M1474.25 1044.94 L1468.73 1035.38 L1457.7 1035.38 L1452.18 1044.94 L1457.7 1054.5 L1468.73 1054.5 L1474.25 1044.94 L1474.25 1044.94  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip397)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1474.25,1044.94 1468.73,1035.38 1457.7,1035.38 1452.18,1044.94 1457.7,1054.5 1468.73,1054.5 1474.25,1044.94 "/>
+<path clip-path="url(#clip397)" d="M1185.62 1355.06 L1180.11 1345.5 L1169.07 1345.5 L1163.55 1355.06 L1169.07 1364.62 L1180.11 1364.62 L1185.62 1355.06 L1185.62 1355.06  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip397)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1185.62,1355.06 1180.11,1345.5 1169.07,1345.5 1163.55,1355.06 1169.07,1364.62 1180.11,1364.62 1185.62,1355.06 "/>
+<path clip-path="url(#clip397)" d="M1057.37 1243.89 L1051.85 1234.33 L1040.82 1234.33 L1035.3 1243.89 L1040.82 1253.45 L1051.85 1253.45 L1057.37 1243.89 L1057.37 1243.89  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip397)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1057.37,1243.89 1051.85,1234.33 1040.82,1234.33 1035.3,1243.89 1040.82,1253.45 1051.85,1253.45 1057.37,1243.89 "/>
+<path clip-path="url(#clip397)" d="M947.819 1174.64 L942.301 1165.09 L931.265 1165.09 L925.747 1174.64 L931.265 1184.2 L942.301 1184.2 L947.819 1174.64 L947.819 1174.64  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip397)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="947.819,1174.64 942.301,1165.09 931.265,1165.09 925.747,1174.64 931.265,1184.2 942.301,1184.2 947.819,1174.64 "/>
+<circle clip-path="url(#clip397)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1297.1" cy="1286.83" r="2"/>
+<circle clip-path="url(#clip397)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1392.82" cy="1147.27" r="2"/>
+<circle clip-path="url(#clip397)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1463.22" cy="1044.94" r="2"/>
+<circle clip-path="url(#clip397)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1174.59" cy="1355.06" r="2"/>
+<circle clip-path="url(#clip397)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1046.33" cy="1243.89" r="2"/>
+<circle clip-path="url(#clip397)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="936.783" cy="1174.64" r="2"/>
+<path clip-path="url(#clip390)" d="M1631.5 1546.55 L2368.5 1546.55 L2368.5 853.451 L1631.5 853.451  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip398">
+    <rect x="1631" y="853" width="738" height="694"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip398)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2097.1,1200.63 2192.82,1061.07 "/>
+<polyline clip-path="url(#clip398)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2097.1,1200.63 1974.59,1268.86 "/>
+<polyline clip-path="url(#clip398)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2192.82,1061.07 2263.22,958.738 "/>
+<polyline clip-path="url(#clip398)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2192.82,1061.07 1846.33,1157.69 "/>
+<polyline clip-path="url(#clip398)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2192.82,1061.07 2031.71,1368.81 "/>
+<polyline clip-path="url(#clip398)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2192.82,1061.07 2046.11,1441.26 "/>
+<polyline clip-path="url(#clip398)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1846.33,1157.69 1736.78,1088.44 "/>
+<polyline clip-path="url(#clip398)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1736.78,1088.44 2031.71,1368.81 "/>
+<polyline clip-path="url(#clip398)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1736.78,1088.44 2022.08,1198.05 "/>
+<polyline clip-path="url(#clip398)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2031.71,1368.81 1929.02,1134.32 "/>
+<path clip-path="url(#clip398)" d="M2105.38 1200.63 L2101.24 1193.46 L2092.97 1193.46 L2088.83 1200.63 L2092.97 1207.8 L2101.24 1207.8 L2105.38 1200.63 L2105.38 1200.63  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip398)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2105.38,1200.63 2101.24,1193.46 2092.97,1193.46 2088.83,1200.63 2092.97,1207.8 2101.24,1207.8 2105.38,1200.63 "/>
+<path clip-path="url(#clip398)" d="M2201.09 1061.07 L2196.96 1053.9 L2188.68 1053.9 L2184.54 1061.07 L2188.68 1068.24 L2196.96 1068.24 L2201.09 1061.07 L2201.09 1061.07  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip398)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2201.09,1061.07 2196.96,1053.9 2188.68,1053.9 2184.54,1061.07 2188.68,1068.24 2196.96,1068.24 2201.09,1061.07 "/>
+<path clip-path="url(#clip398)" d="M2271.49 958.738 L2267.36 951.571 L2259.08 951.571 L2254.94 958.738 L2259.08 965.906 L2267.36 965.906 L2271.49 958.738 L2271.49 958.738  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip398)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2271.49,958.738 2267.36,951.571 2259.08,951.571 2254.94,958.738 2259.08,965.906 2267.36,965.906 2271.49,958.738 "/>
+<path clip-path="url(#clip398)" d="M1982.86 1268.86 L1978.73 1261.69 L1970.45 1261.69 L1966.31 1268.86 L1970.45 1276.03 L1978.73 1276.03 L1982.86 1268.86 L1982.86 1268.86  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip398)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1982.86,1268.86 1978.73,1261.69 1970.45,1261.69 1966.31,1268.86 1970.45,1276.03 1978.73,1276.03 1982.86,1268.86 "/>
+<path clip-path="url(#clip398)" d="M1854.61 1157.69 L1850.47 1150.52 L1842.19 1150.52 L1838.06 1157.69 L1842.19 1164.86 L1850.47 1164.86 L1854.61 1157.69 L1854.61 1157.69  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip398)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1854.61,1157.69 1850.47,1150.52 1842.19,1150.52 1838.06,1157.69 1842.19,1164.86 1850.47,1164.86 1854.61,1157.69 "/>
+<path clip-path="url(#clip398)" d="M1745.06 1088.44 L1740.92 1081.27 L1732.64 1081.27 L1728.51 1088.44 L1732.64 1095.61 L1740.92 1095.61 L1745.06 1088.44 L1745.06 1088.44  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip398)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1745.06,1088.44 1740.92,1081.27 1732.64,1081.27 1728.51,1088.44 1732.64,1095.61 1740.92,1095.61 1745.06,1088.44 "/>
+<path clip-path="url(#clip398)" d="M2039.99 1368.81 L2035.85 1361.64 L2027.57 1361.64 L2023.43 1368.81 L2027.57 1375.98 L2035.85 1375.98 L2039.99 1368.81 L2039.99 1368.81  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip398)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2039.99,1368.81 2035.85,1361.64 2027.57,1361.64 2023.43,1368.81 2027.57,1375.98 2035.85,1375.98 2039.99,1368.81 "/>
+<path clip-path="url(#clip398)" d="M1937.29 1134.32 L1933.16 1127.15 L1924.88 1127.15 L1920.74 1134.32 L1924.88 1141.49 L1933.16 1141.49 L1937.29 1134.32 L1937.29 1134.32  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip398)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1937.29,1134.32 1933.16,1127.15 1924.88,1127.15 1920.74,1134.32 1924.88,1141.49 1933.16,1141.49 1937.29,1134.32 "/>
+<path clip-path="url(#clip398)" d="M2030.36 1198.05 L2026.22 1190.88 L2017.94 1190.88 L2013.8 1198.05 L2017.94 1205.22 L2026.22 1205.22 L2030.36 1198.05 L2030.36 1198.05  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip398)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2030.36,1198.05 2026.22,1190.88 2017.94,1190.88 2013.8,1198.05 2017.94,1205.22 2026.22,1205.22 2030.36,1198.05 "/>
+<path clip-path="url(#clip398)" d="M2054.38 1441.26 L2050.24 1434.09 L2041.97 1434.09 L2037.83 1441.26 L2041.97 1448.43 L2050.24 1448.43 L2054.38 1441.26 L2054.38 1441.26  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip398)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2054.38,1441.26 2050.24,1434.09 2041.97,1434.09 2037.83,1441.26 2041.97,1448.43 2050.24,1448.43 2054.38,1441.26 "/>
+<circle clip-path="url(#clip398)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2097.1" cy="1200.63" r="2"/>
+<circle clip-path="url(#clip398)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2192.82" cy="1061.07" r="2"/>
+<circle clip-path="url(#clip398)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2263.22" cy="958.738" r="2"/>
+<circle clip-path="url(#clip398)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1974.59" cy="1268.86" r="2"/>
+<circle clip-path="url(#clip398)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1846.33" cy="1157.69" r="2"/>
+<circle clip-path="url(#clip398)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1736.78" cy="1088.44" r="2"/>
+<circle clip-path="url(#clip398)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2031.71" cy="1368.81" r="2"/>
+<circle clip-path="url(#clip398)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1929.02" cy="1134.32" r="2"/>
+<circle clip-path="url(#clip398)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2022.08" cy="1198.05" r="2"/>
+<circle clip-path="url(#clip398)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2046.11" cy="1441.26" r="2"/>
+<path clip-path="url(#clip390)" d="M2431.5 1554.44 L3168.5 1554.44 L3168.5 845.563 L2431.5 845.563  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip399">
+    <rect x="2431" y="845" width="738" height="710"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2897.1,1192.74 2992.82,1053.18 "/>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2897.1,1192.74 2774.59,1260.97 "/>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2992.82,1053.18 3063.22,950.85 "/>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2992.82,1053.18 2646.33,1149.8 "/>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2992.82,1053.18 2831.71,1360.92 "/>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2992.82,1053.18 2846.11,1433.37 "/>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2992.82,1053.18 2892,1317.68 "/>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2992.82,1053.18 2714.29,1346.45 "/>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2646.33,1149.8 2536.78,1080.55 "/>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2536.78,1080.55 2831.71,1360.92 "/>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2536.78,1080.55 2822.08,1190.16 "/>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2831.71,1360.92 2729.02,1126.43 "/>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2822.08,1190.16 2784.07,1211.17 "/>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2892,1317.68 2950.32,1449.15 "/>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2950.32,1449.15 2765.35,1380.08 "/>
+<polyline clip-path="url(#clip399)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2950.32,1449.15 2784.07,1211.17 "/>
+<path clip-path="url(#clip399)" d="M2904 1192.74 L2900.55 1186.77 L2893.65 1186.77 L2890.21 1192.74 L2893.65 1198.72 L2900.55 1198.72 L2904 1192.74 L2904 1192.74  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip399)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2904,1192.74 2900.55,1186.77 2893.65,1186.77 2890.21,1192.74 2893.65,1198.72 2900.55,1198.72 2904,1192.74 "/>
+<path clip-path="url(#clip399)" d="M2999.71 1053.18 L2996.27 1047.21 L2989.37 1047.21 L2985.92 1053.18 L2989.37 1059.16 L2996.27 1059.16 L2999.71 1053.18 L2999.71 1053.18  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip399)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2999.71,1053.18 2996.27,1047.21 2989.37,1047.21 2985.92,1053.18 2989.37,1059.16 2996.27,1059.16 2999.71,1053.18 "/>
+<path clip-path="url(#clip399)" d="M3070.11 950.85 L3066.67 944.876 L3059.77 944.876 L3056.32 950.85 L3059.77 956.823 L3066.67 956.823 L3070.11 950.85 L3070.11 950.85  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip399)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3070.11,950.85 3066.67,944.876 3059.77,944.876 3056.32,950.85 3059.77,956.823 3066.67,956.823 3070.11,950.85 "/>
+<path clip-path="url(#clip399)" d="M2781.49 1260.97 L2778.04 1255 L2771.14 1255 L2767.69 1260.97 L2771.14 1266.94 L2778.04 1266.94 L2781.49 1260.97 L2781.49 1260.97  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip399)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2781.49,1260.97 2778.04,1255 2771.14,1255 2767.69,1260.97 2771.14,1266.94 2778.04,1266.94 2781.49,1260.97 "/>
+<path clip-path="url(#clip399)" d="M2653.23 1149.8 L2649.78 1143.83 L2642.88 1143.83 L2639.44 1149.8 L2642.88 1155.77 L2649.78 1155.77 L2653.23 1149.8 L2653.23 1149.8  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip399)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2653.23,1149.8 2649.78,1143.83 2642.88,1143.83 2639.44,1149.8 2642.88,1155.77 2649.78,1155.77 2653.23,1149.8 "/>
+<path clip-path="url(#clip399)" d="M2543.68 1080.55 L2540.23 1074.58 L2533.33 1074.58 L2529.89 1080.55 L2533.33 1086.52 L2540.23 1086.52 L2543.68 1080.55 L2543.68 1080.55  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip399)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2543.68,1080.55 2540.23,1074.58 2533.33,1074.58 2529.89,1080.55 2533.33,1086.52 2540.23,1086.52 2543.68,1080.55 "/>
+<path clip-path="url(#clip399)" d="M2838.61 1360.92 L2835.16 1354.95 L2828.26 1354.95 L2824.81 1360.92 L2828.26 1366.9 L2835.16 1366.9 L2838.61 1360.92 L2838.61 1360.92  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip399)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2838.61,1360.92 2835.16,1354.95 2828.26,1354.95 2824.81,1360.92 2828.26,1366.9 2835.16,1366.9 2838.61,1360.92 "/>
+<path clip-path="url(#clip399)" d="M2735.92 1126.43 L2732.47 1120.46 L2725.57 1120.46 L2722.12 1126.43 L2725.57 1132.4 L2732.47 1132.4 L2735.92 1126.43 L2735.92 1126.43  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip399)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2735.92,1126.43 2732.47,1120.46 2725.57,1120.46 2722.12,1126.43 2725.57,1132.4 2732.47,1132.4 2735.92,1126.43 "/>
+<path clip-path="url(#clip399)" d="M2828.98 1190.16 L2825.53 1184.19 L2818.63 1184.19 L2815.18 1190.16 L2818.63 1196.13 L2825.53 1196.13 L2828.98 1190.16 L2828.98 1190.16  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip399)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2828.98,1190.16 2825.53,1184.19 2818.63,1184.19 2815.18,1190.16 2818.63,1196.13 2825.53,1196.13 2828.98,1190.16 "/>
+<path clip-path="url(#clip399)" d="M2853 1433.37 L2849.56 1427.4 L2842.66 1427.4 L2839.21 1433.37 L2842.66 1439.35 L2849.56 1439.35 L2853 1433.37 L2853 1433.37  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip399)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2853,1433.37 2849.56,1427.4 2842.66,1427.4 2839.21,1433.37 2842.66,1439.35 2849.56,1439.35 2853,1433.37 "/>
+<path clip-path="url(#clip399)" d="M2898.89 1317.68 L2895.45 1311.71 L2888.55 1311.71 L2885.1 1317.68 L2888.55 1323.65 L2895.45 1323.65 L2898.89 1317.68 L2898.89 1317.68  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip399)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2898.89,1317.68 2895.45,1311.71 2888.55,1311.71 2885.1,1317.68 2888.55,1323.65 2895.45,1323.65 2898.89,1317.68 "/>
+<path clip-path="url(#clip399)" d="M2957.21 1449.15 L2953.77 1443.18 L2946.87 1443.18 L2943.42 1449.15 L2946.87 1455.12 L2953.77 1455.12 L2957.21 1449.15 L2957.21 1449.15  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip399)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2957.21,1449.15 2953.77,1443.18 2946.87,1443.18 2943.42,1449.15 2946.87,1455.12 2953.77,1455.12 2957.21,1449.15 "/>
+<path clip-path="url(#clip399)" d="M2772.25 1380.08 L2768.8 1374.1 L2761.9 1374.1 L2758.45 1380.08 L2761.9 1386.05 L2768.8 1386.05 L2772.25 1380.08 L2772.25 1380.08  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip399)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2772.25,1380.08 2768.8,1374.1 2761.9,1374.1 2758.45,1380.08 2761.9,1386.05 2768.8,1386.05 2772.25,1380.08 "/>
+<path clip-path="url(#clip399)" d="M2790.97 1211.17 L2787.52 1205.2 L2780.62 1205.2 L2777.18 1211.17 L2780.62 1217.15 L2787.52 1217.15 L2790.97 1211.17 L2790.97 1211.17  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip399)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2790.97,1211.17 2787.52,1205.2 2780.62,1205.2 2777.18,1211.17 2780.62,1217.15 2787.52,1217.15 2790.97,1211.17 "/>
+<path clip-path="url(#clip399)" d="M2721.19 1346.45 L2717.74 1340.48 L2710.84 1340.48 L2707.4 1346.45 L2710.84 1352.42 L2717.74 1352.42 L2721.19 1346.45 L2721.19 1346.45  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip399)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2721.19,1346.45 2717.74,1340.48 2710.84,1340.48 2707.4,1346.45 2710.84,1352.42 2717.74,1352.42 2721.19,1346.45 "/>
+<circle clip-path="url(#clip399)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2897.1" cy="1192.74" r="2"/>
+<circle clip-path="url(#clip399)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2992.82" cy="1053.18" r="2"/>
+<circle clip-path="url(#clip399)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="3063.22" cy="950.85" r="2"/>
+<circle clip-path="url(#clip399)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2774.59" cy="1260.97" r="2"/>
+<circle clip-path="url(#clip399)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2646.33" cy="1149.8" r="2"/>
+<circle clip-path="url(#clip399)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2536.78" cy="1080.55" r="2"/>
+<circle clip-path="url(#clip399)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2831.71" cy="1360.92" r="2"/>
+<circle clip-path="url(#clip399)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2729.02" cy="1126.43" r="2"/>
+<circle clip-path="url(#clip399)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2822.08" cy="1190.16" r="2"/>
+<circle clip-path="url(#clip399)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2846.11" cy="1433.37" r="2"/>
+<circle clip-path="url(#clip399)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2892" cy="1317.68" r="2"/>
+<circle clip-path="url(#clip399)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2950.32" cy="1449.15" r="2"/>
+<circle clip-path="url(#clip399)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2765.35" cy="1380.08" r="2"/>
+<circle clip-path="url(#clip399)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2784.07" cy="1211.17" r="2"/>
+<circle clip-path="url(#clip399)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2714.29" cy="1346.45" r="2"/>
+<path clip-path="url(#clip390)" d="M42.4801 2368.5 L757.52 2368.5 L757.52 1631.5 L42.4801 1631.5  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip3910">
+    <rect x="42" y="1631" width="716" height="738"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="493.051,1968.58 584.771,1834.85 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="493.051,1968.58 375.649,2033.96 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="493.051,1968.58 147.767,1861.07 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="493.051,1968.58 544.044,2214.29 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="493.051,1968.58 366.795,2148.1 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="584.771,1834.85 652.233,1736.78 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="584.771,1834.85 252.745,1927.43 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="375.649,2033.96 430.387,2129.74 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="375.649,2033.96 317.87,2115.87 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="375.649,2033.96 489.137,2049.15 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="375.649,2033.96 537.007,2151.59 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="252.745,1927.43 147.767,1861.07 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="252.745,1927.43 544.044,2214.29 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="147.767,1861.07 421.159,1966.11 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="331.98,1905.04 421.159,1966.11 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="331.98,1905.04 488.158,2088.3 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="421.159,1966.11 444.183,2199.17 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="421.159,1966.11 544.044,2214.29 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="421.159,1966.11 384.738,1986.24 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="421.159,1966.11 317.87,2115.87 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="421.159,1966.11 373.168,2263.22 "/>
+<polyline clip-path="url(#clip3910)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="366.795,2148.1 537.007,2151.59 "/>
+<path clip-path="url(#clip3910)" d="M499.22 1968.58 L496.136 1963.24 L489.967 1963.24 L486.883 1968.58 L489.967 1973.93 L496.136 1973.93 L499.22 1968.58 L499.22 1968.58  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="499.22,1968.58 496.136,1963.24 489.967,1963.24 486.883,1968.58 489.967,1973.93 496.136,1973.93 499.22,1968.58 "/>
+<path clip-path="url(#clip3910)" d="M590.94 1834.85 L587.855 1829.5 L581.687 1829.5 L578.602 1834.85 L581.687 1840.19 L587.855 1840.19 L590.94 1834.85 L590.94 1834.85  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="590.94,1834.85 587.855,1829.5 581.687,1829.5 578.602,1834.85 581.687,1840.19 587.855,1840.19 590.94,1834.85 "/>
+<path clip-path="url(#clip3910)" d="M658.402 1736.78 L655.318 1731.44 L649.149 1731.44 L646.064 1736.78 L649.149 1742.13 L655.318 1742.13 L658.402 1736.78 L658.402 1736.78  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="658.402,1736.78 655.318,1731.44 649.149,1731.44 646.064,1736.78 649.149,1742.13 655.318,1742.13 658.402,1736.78 "/>
+<path clip-path="url(#clip3910)" d="M381.817 2033.96 L378.733 2028.62 L372.564 2028.62 L369.48 2033.96 L372.564 2039.3 L378.733 2039.3 L381.817 2033.96 L381.817 2033.96  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="381.817,2033.96 378.733,2028.62 372.564,2028.62 369.48,2033.96 372.564,2039.3 378.733,2039.3 381.817,2033.96 "/>
+<path clip-path="url(#clip3910)" d="M258.914 1927.43 L255.83 1922.09 L249.661 1922.09 L246.577 1927.43 L249.661 1932.77 L255.83 1932.77 L258.914 1927.43 L258.914 1927.43  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="258.914,1927.43 255.83,1922.09 249.661,1922.09 246.577,1927.43 249.661,1932.77 255.83,1932.77 258.914,1927.43 "/>
+<path clip-path="url(#clip3910)" d="M153.936 1861.07 L150.851 1855.73 L144.682 1855.73 L141.598 1861.07 L144.682 1866.41 L150.851 1866.41 L153.936 1861.07 L153.936 1861.07  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="153.936,1861.07 150.851,1855.73 144.682,1855.73 141.598,1861.07 144.682,1866.41 150.851,1866.41 153.936,1861.07 "/>
+<path clip-path="url(#clip3910)" d="M436.556 2129.74 L433.472 2124.4 L427.303 2124.4 L424.219 2129.74 L427.303 2135.09 L433.472 2135.09 L436.556 2129.74 L436.556 2129.74  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="436.556,2129.74 433.472,2124.4 427.303,2124.4 424.219,2129.74 427.303,2135.09 433.472,2135.09 436.556,2129.74 "/>
+<path clip-path="url(#clip3910)" d="M338.149 1905.04 L335.064 1899.7 L328.896 1899.7 L325.811 1905.04 L328.896 1910.38 L335.064 1910.38 L338.149 1905.04 L338.149 1905.04  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="338.149,1905.04 335.064,1899.7 328.896,1899.7 325.811,1905.04 328.896,1910.38 335.064,1910.38 338.149,1905.04 "/>
+<path clip-path="url(#clip3910)" d="M427.328 1966.11 L424.243 1960.77 L418.075 1960.77 L414.99 1966.11 L418.075 1971.45 L424.243 1971.45 L427.328 1966.11 L427.328 1966.11  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="427.328,1966.11 424.243,1960.77 418.075,1960.77 414.99,1966.11 418.075,1971.45 424.243,1971.45 427.328,1966.11 "/>
+<path clip-path="url(#clip3910)" d="M450.351 2199.17 L447.267 2193.83 L441.098 2193.83 L438.014 2199.17 L441.098 2204.51 L447.267 2204.51 L450.351 2199.17 L450.351 2199.17  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="450.351,2199.17 447.267,2193.83 441.098,2193.83 438.014,2199.17 441.098,2204.51 447.267,2204.51 450.351,2199.17 "/>
+<path clip-path="url(#clip3910)" d="M494.326 2088.3 L491.242 2082.96 L485.073 2082.96 L481.989 2088.3 L485.073 2093.65 L491.242 2093.65 L494.326 2088.3 L494.326 2088.3  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="494.326,2088.3 491.242,2082.96 485.073,2082.96 481.989,2088.3 485.073,2093.65 491.242,2093.65 494.326,2088.3 "/>
+<path clip-path="url(#clip3910)" d="M550.213 2214.29 L547.128 2208.95 L540.959 2208.95 L537.875 2214.29 L540.959 2219.63 L547.128 2219.63 L550.213 2214.29 L550.213 2214.29  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="550.213,2214.29 547.128,2208.95 540.959,2208.95 537.875,2214.29 540.959,2219.63 547.128,2219.63 550.213,2214.29 "/>
+<path clip-path="url(#clip3910)" d="M372.964 2148.1 L369.879 2142.75 L363.711 2142.75 L360.626 2148.1 L363.711 2153.44 L369.879 2153.44 L372.964 2148.1 L372.964 2148.1  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="372.964,2148.1 369.879,2142.75 363.711,2142.75 360.626,2148.1 363.711,2153.44 369.879,2153.44 372.964,2148.1 "/>
+<path clip-path="url(#clip3910)" d="M390.907 1986.24 L387.823 1980.9 L381.654 1980.9 L378.569 1986.24 L381.654 1991.59 L387.823 1991.59 L390.907 1986.24 L390.907 1986.24  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="390.907,1986.24 387.823,1980.9 381.654,1980.9 378.569,1986.24 381.654,1991.59 387.823,1991.59 390.907,1986.24 "/>
+<path clip-path="url(#clip3910)" d="M324.039 2115.87 L320.954 2110.53 L314.786 2110.53 L311.701 2115.87 L314.786 2121.22 L320.954 2121.22 L324.039 2115.87 L324.039 2115.87  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="324.039,2115.87 320.954,2110.53 314.786,2110.53 311.701,2115.87 314.786,2121.22 320.954,2121.22 324.039,2115.87 "/>
+<path clip-path="url(#clip3910)" d="M495.305 2049.15 L492.221 2043.81 L486.052 2043.81 L482.968 2049.15 L486.052 2054.5 L492.221 2054.5 L495.305 2049.15 L495.305 2049.15  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="495.305,2049.15 492.221,2043.81 486.052,2043.81 482.968,2049.15 486.052,2054.5 492.221,2054.5 495.305,2049.15 "/>
+<path clip-path="url(#clip3910)" d="M543.176 2151.59 L540.091 2146.25 L533.922 2146.25 L530.838 2151.59 L533.922 2156.94 L540.091 2156.94 L543.176 2151.59 L543.176 2151.59  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="543.176,2151.59 540.091,2146.25 533.922,2146.25 530.838,2151.59 533.922,2156.94 540.091,2156.94 543.176,2151.59 "/>
+<path clip-path="url(#clip3910)" d="M379.337 2263.22 L376.253 2257.87 L370.084 2257.87 L366.999 2263.22 L370.084 2268.56 L376.253 2268.56 L379.337 2263.22 L379.337 2263.22  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3910)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="379.337,2263.22 376.253,2257.87 370.084,2257.87 366.999,2263.22 370.084,2268.56 376.253,2268.56 379.337,2263.22 "/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="493.051" cy="1968.58" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="584.771" cy="1834.85" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="652.233" cy="1736.78" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="375.649" cy="2033.96" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="252.745" cy="1927.43" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="147.767" cy="1861.07" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="430.387" cy="2129.74" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="331.98" cy="1905.04" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="421.159" cy="1966.11" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="444.183" cy="2199.17" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="488.158" cy="2088.3" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="544.044" cy="2214.29" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="366.795" cy="2148.1" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="384.738" cy="1986.24" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="317.87" cy="2115.87" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="489.137" cy="2049.15" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="537.007" cy="2151.59" r="2"/>
+<circle clip-path="url(#clip3910)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="373.168" cy="2263.22" r="2"/>
+<path clip-path="url(#clip390)" d="M842.48 2368.5 L1557.52 2368.5 L1557.52 1631.5 L842.48 1631.5  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip3911">
+    <rect x="842" y="1631" width="716" height="738"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1293.05,1968.58 1384.77,1834.85 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1293.05,1968.58 1175.65,2033.96 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1293.05,1968.58 947.767,1861.07 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1293.05,1968.58 1230.39,2129.74 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1293.05,1968.58 1288.16,2088.3 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1293.05,1968.58 1344.04,2214.29 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1293.05,1968.58 1166.8,2148.1 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1293.05,1968.58 1184.74,1986.24 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1384.77,1834.85 1452.23,1736.78 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1384.77,1834.85 1052.75,1927.43 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1175.65,2033.96 1230.39,2129.74 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1175.65,2033.96 1244.18,2199.17 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1175.65,2033.96 1166.8,2148.1 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1175.65,2033.96 1184.74,1986.24 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1175.65,2033.96 1117.87,2115.87 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1175.65,2033.96 1289.14,2049.15 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1175.65,2033.96 1337.01,2151.59 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1052.75,1927.43 947.767,1861.07 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1052.75,1927.43 1344.04,2214.29 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="947.767,1861.07 1221.16,1966.11 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1131.98,1905.04 1221.16,1966.11 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1131.98,1905.04 1288.16,2088.3 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1221.16,1966.11 1244.18,2199.17 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1221.16,1966.11 1344.04,2214.29 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1221.16,1966.11 1184.74,1986.24 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1221.16,1966.11 1117.87,2115.87 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1221.16,1966.11 1173.17,2263.22 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1244.18,2199.17 1110,2190.58 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1166.8,2148.1 1337.01,2151.59 "/>
+<polyline clip-path="url(#clip3911)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1184.74,1986.24 1173.17,2263.22 "/>
+<path clip-path="url(#clip3911)" d="M1299.1 1968.58 L1296.08 1963.34 L1290.03 1963.34 L1287 1968.58 L1290.03 1973.82 L1296.08 1973.82 L1299.1 1968.58 L1299.1 1968.58  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1299.1,1968.58 1296.08,1963.34 1290.03,1963.34 1287,1968.58 1290.03,1973.82 1296.08,1973.82 1299.1,1968.58 "/>
+<path clip-path="url(#clip3911)" d="M1390.82 1834.85 L1387.8 1829.6 L1381.74 1829.6 L1378.72 1834.85 L1381.74 1840.09 L1387.8 1840.09 L1390.82 1834.85 L1390.82 1834.85  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1390.82,1834.85 1387.8,1829.6 1381.74,1829.6 1378.72,1834.85 1381.74,1840.09 1387.8,1840.09 1390.82,1834.85 "/>
+<path clip-path="url(#clip3911)" d="M1458.29 1736.78 L1455.26 1731.54 L1449.21 1731.54 L1446.18 1736.78 L1449.21 1742.02 L1455.26 1742.02 L1458.29 1736.78 L1458.29 1736.78  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1458.29,1736.78 1455.26,1731.54 1449.21,1731.54 1446.18,1736.78 1449.21,1742.02 1455.26,1742.02 1458.29,1736.78 "/>
+<path clip-path="url(#clip3911)" d="M1181.7 2033.96 L1178.68 2028.72 L1172.62 2028.72 L1169.6 2033.96 L1172.62 2039.2 L1178.68 2039.2 L1181.7 2033.96 L1181.7 2033.96  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1181.7,2033.96 1178.68,2028.72 1172.62,2028.72 1169.6,2033.96 1172.62,2039.2 1178.68,2039.2 1181.7,2033.96 "/>
+<path clip-path="url(#clip3911)" d="M1058.8 1927.43 L1055.77 1922.19 L1049.72 1922.19 L1046.69 1927.43 L1049.72 1932.67 L1055.77 1932.67 L1058.8 1927.43 L1058.8 1927.43  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1058.8,1927.43 1055.77,1922.19 1049.72,1922.19 1046.69,1927.43 1049.72,1932.67 1055.77,1932.67 1058.8,1927.43 "/>
+<path clip-path="url(#clip3911)" d="M953.82 1861.07 L950.793 1855.83 L944.74 1855.83 L941.714 1861.07 L944.74 1866.31 L950.793 1866.31 L953.82 1861.07 L953.82 1861.07  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="953.82,1861.07 950.793,1855.83 944.74,1855.83 941.714,1861.07 944.74,1866.31 950.793,1866.31 953.82,1861.07 "/>
+<path clip-path="url(#clip3911)" d="M1236.44 2129.74 L1233.41 2124.5 L1227.36 2124.5 L1224.33 2129.74 L1227.36 2134.99 L1233.41 2134.99 L1236.44 2129.74 L1236.44 2129.74  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1236.44,2129.74 1233.41,2124.5 1227.36,2124.5 1224.33,2129.74 1227.36,2134.99 1233.41,2134.99 1236.44,2129.74 "/>
+<path clip-path="url(#clip3911)" d="M1138.03 1905.04 L1135.01 1899.8 L1128.95 1899.8 L1125.93 1905.04 L1128.95 1910.28 L1135.01 1910.28 L1138.03 1905.04 L1138.03 1905.04  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1138.03,1905.04 1135.01,1899.8 1128.95,1899.8 1125.93,1905.04 1128.95,1910.28 1135.01,1910.28 1138.03,1905.04 "/>
+<path clip-path="url(#clip3911)" d="M1227.21 1966.11 L1224.19 1960.87 L1218.13 1960.87 L1215.11 1966.11 L1218.13 1971.35 L1224.19 1971.35 L1227.21 1966.11 L1227.21 1966.11  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1227.21,1966.11 1224.19,1960.87 1218.13,1960.87 1215.11,1966.11 1218.13,1971.35 1224.19,1971.35 1227.21,1966.11 "/>
+<path clip-path="url(#clip3911)" d="M1250.24 2199.17 L1247.21 2193.93 L1241.16 2193.93 L1238.13 2199.17 L1241.16 2204.41 L1247.21 2204.41 L1250.24 2199.17 L1250.24 2199.17  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1250.24,2199.17 1247.21,2193.93 1241.16,2193.93 1238.13,2199.17 1241.16,2204.41 1247.21,2204.41 1250.24,2199.17 "/>
+<path clip-path="url(#clip3911)" d="M1294.21 2088.3 L1291.18 2083.06 L1285.13 2083.06 L1282.1 2088.3 L1285.13 2093.55 L1291.18 2093.55 L1294.21 2088.3 L1294.21 2088.3  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1294.21,2088.3 1291.18,2083.06 1285.13,2083.06 1282.1,2088.3 1285.13,2093.55 1291.18,2093.55 1294.21,2088.3 "/>
+<path clip-path="url(#clip3911)" d="M1350.1 2214.29 L1347.07 2209.05 L1341.02 2209.05 L1337.99 2214.29 L1341.02 2219.53 L1347.07 2219.53 L1350.1 2214.29 L1350.1 2214.29  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1350.1,2214.29 1347.07,2209.05 1341.02,2209.05 1337.99,2214.29 1341.02,2219.53 1347.07,2219.53 1350.1,2214.29 "/>
+<path clip-path="url(#clip3911)" d="M1172.85 2148.1 L1169.82 2142.86 L1163.77 2142.86 L1160.74 2148.1 L1163.77 2153.34 L1169.82 2153.34 L1172.85 2148.1 L1172.85 2148.1  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1172.85,2148.1 1169.82,2142.86 1163.77,2142.86 1160.74,2148.1 1163.77,2153.34 1169.82,2153.34 1172.85,2148.1 "/>
+<path clip-path="url(#clip3911)" d="M1190.79 1986.24 L1187.76 1981 L1181.71 1981 L1178.69 1986.24 L1181.71 1991.48 L1187.76 1991.48 L1190.79 1986.24 L1190.79 1986.24  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1190.79,1986.24 1187.76,1981 1181.71,1981 1178.69,1986.24 1181.71,1991.48 1187.76,1991.48 1190.79,1986.24 "/>
+<path clip-path="url(#clip3911)" d="M1123.92 2115.87 L1120.9 2110.63 L1114.84 2110.63 L1111.82 2115.87 L1114.84 2121.12 L1120.9 2121.12 L1123.92 2115.87 L1123.92 2115.87  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1123.92,2115.87 1120.9,2110.63 1114.84,2110.63 1111.82,2115.87 1114.84,2121.12 1120.9,2121.12 1123.92,2115.87 "/>
+<path clip-path="url(#clip3911)" d="M1295.19 2049.15 L1292.16 2043.91 L1286.11 2043.91 L1283.08 2049.15 L1286.11 2054.4 L1292.16 2054.4 L1295.19 2049.15 L1295.19 2049.15  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1295.19,2049.15 1292.16,2043.91 1286.11,2043.91 1283.08,2049.15 1286.11,2054.4 1292.16,2054.4 1295.19,2049.15 "/>
+<path clip-path="url(#clip3911)" d="M1343.06 2151.59 L1340.03 2146.35 L1333.98 2146.35 L1330.95 2151.59 L1333.98 2156.84 L1340.03 2156.84 L1343.06 2151.59 L1343.06 2151.59  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1343.06,2151.59 1340.03,2146.35 1333.98,2146.35 1330.95,2151.59 1333.98,2156.84 1340.03,2156.84 1343.06,2151.59 "/>
+<path clip-path="url(#clip3911)" d="M1179.22 2263.22 L1176.19 2257.98 L1170.14 2257.98 L1167.12 2263.22 L1170.14 2268.46 L1176.19 2268.46 L1179.22 2263.22 L1179.22 2263.22  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1179.22,2263.22 1176.19,2257.98 1170.14,2257.98 1167.12,2263.22 1170.14,2268.46 1176.19,2268.46 1179.22,2263.22 "/>
+<path clip-path="url(#clip3911)" d="M1116.05 2190.58 L1113.02 2185.34 L1106.97 2185.34 L1103.94 2190.58 L1106.97 2195.83 L1113.02 2195.83 L1116.05 2190.58 L1116.05 2190.58  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3911)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1116.05,2190.58 1113.02,2185.34 1106.97,2185.34 1103.94,2190.58 1106.97,2195.83 1113.02,2195.83 1116.05,2190.58 "/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1293.05" cy="1968.58" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1384.77" cy="1834.85" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1452.23" cy="1736.78" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1175.65" cy="2033.96" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1052.75" cy="1927.43" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="947.767" cy="1861.07" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1230.39" cy="2129.74" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1131.98" cy="1905.04" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1221.16" cy="1966.11" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1244.18" cy="2199.17" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1288.16" cy="2088.3" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1344.04" cy="2214.29" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1166.8" cy="2148.1" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1184.74" cy="1986.24" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1117.87" cy="2115.87" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1289.14" cy="2049.15" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1337.01" cy="2151.59" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1173.17" cy="2263.22" r="2"/>
+<circle clip-path="url(#clip3911)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1110" cy="2190.58" r="2"/>
+<path clip-path="url(#clip390)" d="M1631.5 2346.55 L2368.5 2346.55 L2368.5 1653.45 L1631.5 1653.45  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip3912">
+    <rect x="1631" y="1653" width="738" height="694"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip3912)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2097.1,2000.63 2192.82,1861.07 "/>
+<polyline clip-path="url(#clip3912)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2097.1,2000.63 1974.59,2068.86 "/>
+<polyline clip-path="url(#clip3912)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2192.82,1861.07 2263.22,1758.74 "/>
+<polyline clip-path="url(#clip3912)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2192.82,1861.07 1846.33,1957.69 "/>
+<polyline clip-path="url(#clip3912)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2192.82,1861.07 2031.71,2168.81 "/>
+<polyline clip-path="url(#clip3912)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2192.82,1861.07 2022.08,1998.05 "/>
+<polyline clip-path="url(#clip3912)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2192.82,1861.07 2046.11,2241.26 "/>
+<polyline clip-path="url(#clip3912)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1846.33,1957.69 1736.78,1888.44 "/>
+<polyline clip-path="url(#clip3912)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1736.78,1888.44 2031.71,2168.81 "/>
+<polyline clip-path="url(#clip3912)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1736.78,1888.44 2022.08,1998.05 "/>
+<polyline clip-path="url(#clip3912)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2031.71,2168.81 1929.02,1934.32 "/>
+<polyline clip-path="url(#clip3912)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2031.71,2168.81 2022.08,1998.05 "/>
+<polyline clip-path="url(#clip3912)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2022.08,1998.05 2046.11,2241.26 "/>
+<path clip-path="url(#clip3912)" d="M2105.38 2000.63 L2101.24 1993.46 L2092.97 1993.46 L2088.83 2000.63 L2092.97 2007.8 L2101.24 2007.8 L2105.38 2000.63 L2105.38 2000.63  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3912)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2105.38,2000.63 2101.24,1993.46 2092.97,1993.46 2088.83,2000.63 2092.97,2007.8 2101.24,2007.8 2105.38,2000.63 "/>
+<path clip-path="url(#clip3912)" d="M2201.09 1861.07 L2196.96 1853.9 L2188.68 1853.9 L2184.54 1861.07 L2188.68 1868.24 L2196.96 1868.24 L2201.09 1861.07 L2201.09 1861.07  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3912)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2201.09,1861.07 2196.96,1853.9 2188.68,1853.9 2184.54,1861.07 2188.68,1868.24 2196.96,1868.24 2201.09,1861.07 "/>
+<path clip-path="url(#clip3912)" d="M2271.49 1758.74 L2267.36 1751.57 L2259.08 1751.57 L2254.94 1758.74 L2259.08 1765.91 L2267.36 1765.91 L2271.49 1758.74 L2271.49 1758.74  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3912)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2271.49,1758.74 2267.36,1751.57 2259.08,1751.57 2254.94,1758.74 2259.08,1765.91 2267.36,1765.91 2271.49,1758.74 "/>
+<path clip-path="url(#clip3912)" d="M1982.86 2068.86 L1978.73 2061.69 L1970.45 2061.69 L1966.31 2068.86 L1970.45 2076.03 L1978.73 2076.03 L1982.86 2068.86 L1982.86 2068.86  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3912)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1982.86,2068.86 1978.73,2061.69 1970.45,2061.69 1966.31,2068.86 1970.45,2076.03 1978.73,2076.03 1982.86,2068.86 "/>
+<path clip-path="url(#clip3912)" d="M1854.61 1957.69 L1850.47 1950.52 L1842.19 1950.52 L1838.06 1957.69 L1842.19 1964.86 L1850.47 1964.86 L1854.61 1957.69 L1854.61 1957.69  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3912)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1854.61,1957.69 1850.47,1950.52 1842.19,1950.52 1838.06,1957.69 1842.19,1964.86 1850.47,1964.86 1854.61,1957.69 "/>
+<path clip-path="url(#clip3912)" d="M1745.06 1888.44 L1740.92 1881.27 L1732.64 1881.27 L1728.51 1888.44 L1732.64 1895.61 L1740.92 1895.61 L1745.06 1888.44 L1745.06 1888.44  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3912)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1745.06,1888.44 1740.92,1881.27 1732.64,1881.27 1728.51,1888.44 1732.64,1895.61 1740.92,1895.61 1745.06,1888.44 "/>
+<path clip-path="url(#clip3912)" d="M2039.99 2168.81 L2035.85 2161.64 L2027.57 2161.64 L2023.43 2168.81 L2027.57 2175.98 L2035.85 2175.98 L2039.99 2168.81 L2039.99 2168.81  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3912)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2039.99,2168.81 2035.85,2161.64 2027.57,2161.64 2023.43,2168.81 2027.57,2175.98 2035.85,2175.98 2039.99,2168.81 "/>
+<path clip-path="url(#clip3912)" d="M1937.29 1934.32 L1933.16 1927.15 L1924.88 1927.15 L1920.74 1934.32 L1924.88 1941.49 L1933.16 1941.49 L1937.29 1934.32 L1937.29 1934.32  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3912)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="1937.29,1934.32 1933.16,1927.15 1924.88,1927.15 1920.74,1934.32 1924.88,1941.49 1933.16,1941.49 1937.29,1934.32 "/>
+<path clip-path="url(#clip3912)" d="M2030.36 1998.05 L2026.22 1990.88 L2017.94 1990.88 L2013.8 1998.05 L2017.94 2005.22 L2026.22 2005.22 L2030.36 1998.05 L2030.36 1998.05  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3912)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2030.36,1998.05 2026.22,1990.88 2017.94,1990.88 2013.8,1998.05 2017.94,2005.22 2026.22,2005.22 2030.36,1998.05 "/>
+<path clip-path="url(#clip3912)" d="M2054.38 2241.26 L2050.24 2234.09 L2041.97 2234.09 L2037.83 2241.26 L2041.97 2248.43 L2050.24 2248.43 L2054.38 2241.26 L2054.38 2241.26  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3912)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2054.38,2241.26 2050.24,2234.09 2041.97,2234.09 2037.83,2241.26 2041.97,2248.43 2050.24,2248.43 2054.38,2241.26 "/>
+<circle clip-path="url(#clip3912)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2097.1" cy="2000.63" r="2"/>
+<circle clip-path="url(#clip3912)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2192.82" cy="1861.07" r="2"/>
+<circle clip-path="url(#clip3912)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2263.22" cy="1758.74" r="2"/>
+<circle clip-path="url(#clip3912)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1974.59" cy="2068.86" r="2"/>
+<circle clip-path="url(#clip3912)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1846.33" cy="1957.69" r="2"/>
+<circle clip-path="url(#clip3912)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1736.78" cy="1888.44" r="2"/>
+<circle clip-path="url(#clip3912)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2031.71" cy="2168.81" r="2"/>
+<circle clip-path="url(#clip3912)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="1929.02" cy="1934.32" r="2"/>
+<circle clip-path="url(#clip3912)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2022.08" cy="1998.05" r="2"/>
+<circle clip-path="url(#clip3912)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2046.11" cy="2241.26" r="2"/>
+<path clip-path="url(#clip390)" d="M2463.61 2368.5 L3136.39 2368.5 L3136.39 1631.5 L2463.61 1631.5  Z" fill="#ffffff" fill-rule="evenodd" fill-opacity="1"/>
+<defs>
+  <clipPath id="clip3913">
+    <rect x="2463" y="1631" width="674" height="738"/>
+  </clipPath>
+</defs>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2885.26,1949.16 2969.29,1826.63 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2885.26,1949.16 2777.69,2009.06 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2885.26,1949.16 2827.84,2096.82 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2969.29,1826.63 3031.1,1736.78 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2777.69,2009.06 2665.08,1911.46 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2777.69,2009.06 2827.84,2096.82 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2777.69,2009.06 2819.39,1946.89 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2777.69,2009.06 2769.58,2113.63 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2777.69,2009.06 2786.02,1965.34 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2777.69,2009.06 2724.75,2084.11 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2777.69,2009.06 2881.67,2022.98 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2665.08,1911.46 2568.9,1850.66 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2665.08,1911.46 2737.68,1890.94 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2827.84,2096.82 2931.97,2174.28 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2827.84,2096.82 2724.75,2084.11 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2827.84,2096.82 2881.67,2022.98 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2827.84,2096.82 2925.53,2116.84 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2827.84,2096.82 2775.42,2219.11 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2827.84,2096.82 2717.54,2152.56 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2737.68,1890.94 2819.39,1946.89 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2737.68,1890.94 2786.02,1965.34 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2819.39,1946.89 2880.77,2058.85 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2840.48,2160.43 2880.77,2058.85 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2840.48,2160.43 2769.58,2113.63 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2880.77,2058.85 2931.97,2174.28 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2880.77,2058.85 2786.02,1965.34 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2880.77,2058.85 2881.67,2022.98 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2880.77,2058.85 2925.53,2116.84 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2880.77,2058.85 2969.98,2026.78 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2931.97,2174.28 3007.1,2263.22 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2724.75,2084.11 2717.54,2152.56 "/>
+<polyline clip-path="url(#clip3913)" style="stroke:#808080; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2881.67,2022.98 2969.98,2026.78 "/>
+<path clip-path="url(#clip3913)" d="M2890.62 1949.16 L2887.94 1944.52 L2882.57 1944.52 L2879.89 1949.16 L2882.57 1953.81 L2887.94 1953.81 L2890.62 1949.16 L2890.62 1949.16  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2890.62,1949.16 2887.94,1944.52 2882.57,1944.52 2879.89,1949.16 2882.57,1953.81 2887.94,1953.81 2890.62,1949.16 "/>
+<path clip-path="url(#clip3913)" d="M2974.65 1826.63 L2971.97 1821.98 L2966.61 1821.98 L2963.93 1826.63 L2966.61 1831.27 L2971.97 1831.27 L2974.65 1826.63 L2974.65 1826.63  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2974.65,1826.63 2971.97,1821.98 2966.61,1821.98 2963.93,1826.63 2966.61,1831.27 2971.97,1831.27 2974.65,1826.63 "/>
+<path clip-path="url(#clip3913)" d="M3036.46 1736.78 L3033.78 1732.14 L3028.42 1732.14 L3025.74 1736.78 L3028.42 1741.43 L3033.78 1741.43 L3036.46 1736.78 L3036.46 1736.78  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3036.46,1736.78 3033.78,1732.14 3028.42,1732.14 3025.74,1736.78 3028.42,1741.43 3033.78,1741.43 3036.46,1736.78 "/>
+<path clip-path="url(#clip3913)" d="M2783.05 2009.06 L2780.37 2004.42 L2775.01 2004.42 L2772.33 2009.06 L2775.01 2013.71 L2780.37 2013.71 L2783.05 2009.06 L2783.05 2009.06  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2783.05,2009.06 2780.37,2004.42 2775.01,2004.42 2772.33,2009.06 2775.01,2013.71 2780.37,2013.71 2783.05,2009.06 "/>
+<path clip-path="url(#clip3913)" d="M2670.45 1911.46 L2667.77 1906.81 L2662.4 1906.81 L2659.72 1911.46 L2662.4 1916.1 L2667.77 1916.1 L2670.45 1911.46 L2670.45 1911.46  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2670.45,1911.46 2667.77,1906.81 2662.4,1906.81 2659.72,1911.46 2662.4,1916.1 2667.77,1916.1 2670.45,1911.46 "/>
+<path clip-path="url(#clip3913)" d="M2574.26 1850.66 L2571.58 1846.01 L2566.22 1846.01 L2563.54 1850.66 L2566.22 1855.3 L2571.58 1855.3 L2574.26 1850.66 L2574.26 1850.66  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2574.26,1850.66 2571.58,1846.01 2566.22,1846.01 2563.54,1850.66 2566.22,1855.3 2571.58,1855.3 2574.26,1850.66 "/>
+<path clip-path="url(#clip3913)" d="M2833.2 2096.82 L2830.52 2092.17 L2825.16 2092.17 L2822.48 2096.82 L2825.16 2101.46 L2830.52 2101.46 L2833.2 2096.82 L2833.2 2096.82  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2833.2,2096.82 2830.52,2092.17 2825.16,2092.17 2822.48,2096.82 2825.16,2101.46 2830.52,2101.46 2833.2,2096.82 "/>
+<path clip-path="url(#clip3913)" d="M2743.04 1890.94 L2740.36 1886.3 L2735 1886.3 L2732.32 1890.94 L2735 1895.59 L2740.36 1895.59 L2743.04 1890.94 L2743.04 1890.94  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2743.04,1890.94 2740.36,1886.3 2735,1886.3 2732.32,1890.94 2735,1895.59 2740.36,1895.59 2743.04,1890.94 "/>
+<path clip-path="url(#clip3913)" d="M2824.75 1946.89 L2822.07 1942.25 L2816.7 1942.25 L2814.02 1946.89 L2816.7 1951.54 L2822.07 1951.54 L2824.75 1946.89 L2824.75 1946.89  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2824.75,1946.89 2822.07,1942.25 2816.7,1942.25 2814.02,1946.89 2816.7,1951.54 2822.07,1951.54 2824.75,1946.89 "/>
+<path clip-path="url(#clip3913)" d="M2845.84 2160.43 L2843.16 2155.78 L2837.8 2155.78 L2835.12 2160.43 L2837.8 2165.07 L2843.16 2165.07 L2845.84 2160.43 L2845.84 2160.43  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2845.84,2160.43 2843.16,2155.78 2837.8,2155.78 2835.12,2160.43 2837.8,2165.07 2843.16,2165.07 2845.84,2160.43 "/>
+<path clip-path="url(#clip3913)" d="M2886.13 2058.85 L2883.45 2054.21 L2878.09 2054.21 L2875.41 2058.85 L2878.09 2063.5 L2883.45 2063.5 L2886.13 2058.85 L2886.13 2058.85  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2886.13,2058.85 2883.45,2054.21 2878.09,2054.21 2875.41,2058.85 2878.09,2063.5 2883.45,2063.5 2886.13,2058.85 "/>
+<path clip-path="url(#clip3913)" d="M2937.34 2174.28 L2934.66 2169.64 L2929.29 2169.64 L2926.61 2174.28 L2929.29 2178.93 L2934.66 2178.93 L2937.34 2174.28 L2937.34 2174.28  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2937.34,2174.28 2934.66,2169.64 2929.29,2169.64 2926.61,2174.28 2929.29,2178.93 2934.66,2178.93 2937.34,2174.28 "/>
+<path clip-path="url(#clip3913)" d="M2774.94 2113.63 L2772.26 2108.99 L2766.9 2108.99 L2764.21 2113.63 L2766.9 2118.28 L2772.26 2118.28 L2774.94 2113.63 L2774.94 2113.63  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2774.94,2113.63 2772.26,2108.99 2766.9,2108.99 2764.21,2113.63 2766.9,2118.28 2772.26,2118.28 2774.94,2113.63 "/>
+<path clip-path="url(#clip3913)" d="M2791.38 1965.34 L2788.7 1960.7 L2783.34 1960.7 L2780.65 1965.34 L2783.34 1969.99 L2788.7 1969.99 L2791.38 1965.34 L2791.38 1965.34  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2791.38,1965.34 2788.7,1960.7 2783.34,1960.7 2780.65,1965.34 2783.34,1969.99 2788.7,1969.99 2791.38,1965.34 "/>
+<path clip-path="url(#clip3913)" d="M2730.11 2084.11 L2727.43 2079.47 L2722.07 2079.47 L2719.39 2084.11 L2722.07 2088.76 L2727.43 2088.76 L2730.11 2084.11 L2730.11 2084.11  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2730.11,2084.11 2727.43,2079.47 2722.07,2079.47 2719.39,2084.11 2722.07,2088.76 2727.43,2088.76 2730.11,2084.11 "/>
+<path clip-path="url(#clip3913)" d="M2887.03 2022.98 L2884.35 2018.34 L2878.99 2018.34 L2876.3 2022.98 L2878.99 2027.63 L2884.35 2027.63 L2887.03 2022.98 L2887.03 2022.98  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2887.03,2022.98 2884.35,2018.34 2878.99,2018.34 2876.3,2022.98 2878.99,2027.63 2884.35,2027.63 2887.03,2022.98 "/>
+<path clip-path="url(#clip3913)" d="M2930.89 2116.84 L2928.21 2112.19 L2922.85 2112.19 L2920.16 2116.84 L2922.85 2121.48 L2928.21 2121.48 L2930.89 2116.84 L2930.89 2116.84  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2930.89,2116.84 2928.21,2112.19 2922.85,2112.19 2920.16,2116.84 2922.85,2121.48 2928.21,2121.48 2930.89,2116.84 "/>
+<path clip-path="url(#clip3913)" d="M2780.78 2219.11 L2778.1 2214.46 L2772.73 2214.46 L2770.05 2219.11 L2772.73 2223.75 L2778.1 2223.75 L2780.78 2219.11 L2780.78 2219.11  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2780.78,2219.11 2778.1,2214.46 2772.73,2214.46 2770.05,2219.11 2772.73,2223.75 2778.1,2223.75 2780.78,2219.11 "/>
+<path clip-path="url(#clip3913)" d="M2722.9 2152.56 L2720.22 2147.92 L2714.86 2147.92 L2712.17 2152.56 L2714.86 2157.21 L2720.22 2157.21 L2722.9 2152.56 L2722.9 2152.56  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2722.9,2152.56 2720.22,2147.92 2714.86,2147.92 2712.17,2152.56 2714.86,2157.21 2720.22,2157.21 2722.9,2152.56 "/>
+<path clip-path="url(#clip3913)" d="M2975.35 2026.78 L2972.66 2022.13 L2967.3 2022.13 L2964.62 2026.78 L2967.3 2031.42 L2972.66 2031.42 L2975.35 2026.78 L2975.35 2026.78  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="2975.35,2026.78 2972.66,2022.13 2967.3,2022.13 2964.62,2026.78 2967.3,2031.42 2972.66,2031.42 2975.35,2026.78 "/>
+<path clip-path="url(#clip3913)" d="M3012.46 2263.22 L3009.78 2258.57 L3004.42 2258.57 L3001.74 2263.22 L3004.42 2267.86 L3009.78 2267.86 L3012.46 2263.22 L3012.46 2263.22  Z" fill="#add8e6" fill-rule="evenodd" fill-opacity="1"/>
+<polyline clip-path="url(#clip3913)" style="stroke:#000000; stroke-linecap:round; stroke-linejoin:round; stroke-width:4; stroke-opacity:1; fill:none" points="3012.46,2263.22 3009.78,2258.57 3004.42,2258.57 3001.74,2263.22 3004.42,2267.86 3009.78,2267.86 3012.46,2263.22 "/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2885.26" cy="1949.16" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2969.29" cy="1826.63" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="3031.1" cy="1736.78" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2777.69" cy="2009.06" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2665.08" cy="1911.46" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2568.9" cy="1850.66" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2827.84" cy="2096.82" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2737.68" cy="1890.94" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2819.39" cy="1946.89" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2840.48" cy="2160.43" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2880.77" cy="2058.85" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2931.97" cy="2174.28" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2769.58" cy="2113.63" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2786.02" cy="1965.34" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2724.75" cy="2084.11" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2881.67" cy="2022.98" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2925.53" cy="2116.84" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2775.42" cy="2219.11" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2717.54" cy="2152.56" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="2969.98" cy="2026.78" r="2"/>
+<circle clip-path="url(#clip3913)" style="fill:#add8e6; stroke:none; fill-opacity:0" cx="3007.1" cy="2263.22" r="2"/>
+</svg>
