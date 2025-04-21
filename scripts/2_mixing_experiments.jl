@@ -1,3 +1,5 @@
+using Pkg
+Pkg.activate(".")
 using AssemblingGraphs
 using Graphs
 using Random
@@ -8,10 +10,11 @@ using Distributions
 using DataFrames
 using Base.Threads
 
+Random.seed!(137)
 
 seed_1 = [path_graph(2), path_graph(3)]
-p_force_largest = 0.9
-n_nodes_to_merge = 1:2
+p_force_largest = 0.5
+n_nodes_to_merge = 1:3
 
 function configuration_model_connected(degree_sequence::Vector{Int})
     N = length(degree_sequence)
@@ -102,6 +105,7 @@ function generate_ER_graphs(my_graph, N)
 end
 
 function get_p_val(random_data, true_data)
+    # @show random_data
     my_ecdf = ecdf(random_data)
     return my_ecdf(true_data)
 end
@@ -165,7 +169,7 @@ function run_experiment(m, seed_1, N_joins, N_controls)
         (mean_betweenness, "Betweenness Centrality"),
         (algebraic_connectivity, "Connectivity"),
         (diameter, "Diameter"),
-        (assortativity, "Assortativity")
+        #(assortativity, "Assortativity")
     ]
 
     results = []
@@ -178,7 +182,7 @@ function run_experiment(m, seed_1, N_joins, N_controls)
         push!(results, (m, p_configs, stat_true, mean_configs, measure_name, "Configuration", f_configs_connected))
         push!(results, (m, p_er, stat_true, mean_er, measure_name, "ER", f_er_connected))
     end
-
+    @show "Returning Result"
     return results
 end
 
@@ -192,7 +196,7 @@ function full_dist_single_experiment(m, seed_1, N_joins, N_controls)
         (mean_betweenness, "Betweenness Centrality"),
         (algebraic_connectivity, "Connectivity"),
         (diameter, "Diameter"),
-        (assortativity, "Assortativity")
+        #(assortativity, "Assortativity")
     ]
 
     results = []
@@ -234,13 +238,13 @@ end
 
 
 # Parallel Execution
-N_repeats = 12*6
+N_repeats = 1000
 N_joins = 25
-N_controls = 100
+N_controls = 1000
 
-# res = full_dist_single_experiment(1, seed_1, 25, 1000)
-# df = format_experiment_results(res)
-# CSV.write("single_randomization_data.csv", df)
+res = full_dist_single_experiment(1, seed_1, 25, 1000)
+df = format_experiment_results(res)
+CSV.write("single_randomization_data.csv", df)
 
 all_results = Vector{Tuple}()  # Collect all results
 

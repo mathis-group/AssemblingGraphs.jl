@@ -37,9 +37,9 @@ export JoinedGraphs,
     run_time = nothing
 end
 
-function AssemblingGraphs.join_iteratively_sweep(;
+function join_iteratively_sweep(;
     gs::Vector{Vector{SimpleGraph{Int64}}} = [[path_graph(2), path_graph(3)]],
-    n_nodes_to_merge::Union{AbstractVector{Int}, UnitRange, Int} = [1,2,[1,2], 1:3],
+    n_nodes_to_merge::Union{AbstractVector{Int}, UnitRange, Vector{UnitRange{Int}}, Int} = [1,2,[1,2], 1:3],
     p_force_largest::Union{Real, AbstractVector{<:Real}} = [1.0,0.0],
     iterations::Int = 50,
     rng_seed::Union{Int, AbstractVector{<:Integer}, Nothing} = [i for i in 3141:3150],
@@ -105,7 +105,7 @@ end
 #     merge_style=:unconstrained,
 #     collect_data::Bool=false
 
-function AssemblingGraphs.join_iteratively_control_sweep(;
+function join_iteratively_control_sweep(;
     gs = [[path_graph(2), path_graph(3)]],
     steps_from_end = [5,1],
     p_force_largest = [1,0],
@@ -230,7 +230,7 @@ function calculate_last_iteration_distributions(
     calculated_results
 end
 
-function AssemblingGraphs.spectral_gap(my_graph::SimpleGraph{Int64})
+function spectral_gap(my_graph::SimpleGraph{Int64})
     adj_spec = Graphs.LinAlg.adjacency_spectrum(my_graph)
     delta = (adj_spec[end] - adj_spec[end-1])/adj_spec[end]
     return delta
