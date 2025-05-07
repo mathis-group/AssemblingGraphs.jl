@@ -205,4 +205,4 @@ results = main()
 df = DataFrame(results)
 
 # Write to csv, replacing nothing values (which can't be written) with missing
-CSV.write("../notebooks/output/randomized_history_1k_refs.csv", something.(df, missing))
+CSV.write("randomized_history_1k_refs.csv", something.(df, missing))
