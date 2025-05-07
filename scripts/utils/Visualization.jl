@@ -66,8 +66,8 @@ function plot_sequence(
 ) where {G<:AbstractGraph, T<:AbstractFloat}
     
     n = length(graphs)
-    ncols = ceil(Int, √n)
-    nrows = ceil(Int, (n + ncols - 1) ÷ ncols)
+    ncols = 4# ceil(Int, √n)
+    nrows = 3#ceil(Int, (n + ncols - 1) ÷ ncols)
     
     plots = map(graphs) do g
         nv_g = nv(g)
