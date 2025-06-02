@@ -59,6 +59,7 @@ Plot graphs maintaining node positions from reference layout.
 function plot_sequence(
     graphs::Vector{G}, 
     layout::FixedLayout{T};
+    nodeshape::Symbol = :circle,
     nodecolor::Symbol = :lightblue,
     edgecolor::Symbol = :grey,
     show_labels::Bool = true,
@@ -81,6 +82,7 @@ function plot_sequence(
         graphplot(g;
             x = pos[1, :],
             y = pos[2, :],
+            nodeshape,
             nodecolor,
             edgecolor,
             markersize,
