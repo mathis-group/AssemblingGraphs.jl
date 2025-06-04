@@ -13,8 +13,8 @@ using Base.Threads
 Random.seed!(137)
 
 seed_1 = [path_graph(2), path_graph(3)]
-p_force_largest = 0.5
-n_nodes_to_merge = 1:3
+p_force_largest = 0.75
+n_nodes_to_merge = 1:2
 
 function configuration_model_connected(degree_sequence::Vector{Int})
     N = length(degree_sequence)
@@ -153,7 +153,7 @@ function compute_statistics(graphs, my_g, measure_func, measure_name; full_dist:
     p_configs = get_p_val(stat_configs, stat_true)
     p_er = get_p_val(stat_er, stat_true)
     if full_dist == false
-        return (p_configs, p_er, stat_true, mean(stat_configs), mean(stat_er), measure_name)
+        return (p_configs, p_er, stat_true, mean(stat_configs), std(stat_configs), mean(stat_er), std(stat_er), measure_name)
     else
         return (p_configs, p_er, stat_true, stat_configs, stat_er, measure_name)
     end
@@ -175,12 +175,12 @@ function run_experiment(m, seed_1, N_joins, N_controls)
     results = []
 
     for (measure_func, measure_name) in measures
-        p_configs, p_er, stat_true, mean_configs, mean_er, measure_name = compute_statistics(
+        p_configs, p_er, stat_true, mean_configs, std_configs, mean_er, std_er, measure_name = compute_statistics(
             (rand_configs, rand_ER), my_g, measure_func, measure_name
         )
 
-        push!(results, (m, p_configs, stat_true, mean_configs, measure_name, "Configuration", f_configs_connected))
-        push!(results, (m, p_er, stat_true, mean_er, measure_name, "ER", f_er_connected))
+        push!(results, (m, p_configs, stat_true, mean_configs, std_configs, measure_name, "Configuration", f_configs_connected))
+        push!(results, (m, p_er, stat_true, mean_er, std_er, measure_name, "ER", f_er_connected))
     end
     @show "Returning Result"
     return results
@@ -238,13 +238,13 @@ end
 
 
 # Parallel Execution
-N_repeats = 1000
+N_repeats = 100
 N_joins = 25
-N_controls = 1000
+N_controls = 100
 
-res = full_dist_single_experiment(1, seed_1, 25, 1000)
-df = format_experiment_results(res)
-CSV.write("single_randomization_data.csv", df)
+# res = full_dist_single_experiment(1, seed_1, 25, 1000)
+# df = format_experiment_results(res)
+# CSV.write("single_randomization_data.csv", df)
 
 all_results = Vector{Tuple}()  # Collect all results
 
@@ -258,9 +258,10 @@ all_compare_data = DataFrame(
     p_val=[r[2] for r in all_results],
     test_stat=[r[3] for r in all_results],
     mean_stat=[r[4] for r in all_results],
-    measure=[r[5] for r in all_results],
-    control_model=[r[6] for r in all_results],
-    f_connected=[r[7] for r in all_results]
+    std_stat = [r[5] for r in all_results],
+    measure=[r[6] for r in all_results],
+    control_model=[r[7] for r in all_results],
+    f_connected=[r[8] for r in all_results]
 )
 
 # Save to CSV
