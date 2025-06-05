@@ -238,31 +238,33 @@ end
 
 
 # Parallel Execution
-N_repeats = 100
+N_repeats = 1000
 N_joins = 25
-N_controls = 100
+N_controls = 1000
 
-# res = full_dist_single_experiment(1, seed_1, 25, 1000)
-# df = format_experiment_results(res)
-# CSV.write("single_randomization_data.csv", df)
+res = full_dist_single_experiment(1, seed_1, 25, 1000)
+df = format_experiment_results(res)
+CSV.write("single_randomization_data.csv", df)
 
-all_results = Vector{Tuple}()  # Collect all results
+# @time begin
+# all_results = Vector{Tuple}()  # Collect all results
 
-@threads for m in 1:N_repeats
-    append!(all_results, run_experiment(m, seed_1, N_joins, N_controls))
-end
+# @threads :greedy for m in 1:N_repeats
+#     append!(all_results, run_experiment(m, seed_1, N_joins, N_controls))
+# end
 
-# Convert to DataFrame
-all_compare_data = DataFrame(
-    N=[r[1] for r in all_results],
-    p_val=[r[2] for r in all_results],
-    test_stat=[r[3] for r in all_results],
-    mean_stat=[r[4] for r in all_results],
-    std_stat = [r[5] for r in all_results],
-    measure=[r[6] for r in all_results],
-    control_model=[r[7] for r in all_results],
-    f_connected=[r[8] for r in all_results]
-)
+# # Convert to DataFrame
+# all_compare_data = DataFrame(
+#     N=[r[1] for r in all_results],
+#     p_val=[r[2] for r in all_results],
+#     test_stat=[r[3] for r in all_results],
+#     mean_stat=[r[4] for r in all_results],
+#     std_stat = [r[5] for r in all_results],
+#     measure=[r[6] for r in all_results],
+#     control_model=[r[7] for r in all_results],
+#     f_connected=[r[8] for r in all_results]
+# )
+# CSV.write("p_val_mixing_data.csv", all_compare_data)
+# end
+# # Save to CSV
 
-# Save to CSV
-CSV.write("p_val_mixing_data.csv", all_compare_data)
