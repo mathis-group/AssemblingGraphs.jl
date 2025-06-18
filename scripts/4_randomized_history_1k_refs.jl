@@ -1,5 +1,6 @@
 using Pkg
 Pkg.activate(".")
+include("utils/Analysis.jl")
 using AssemblingGraphs
 using Graphs
 using Random
@@ -144,8 +145,8 @@ function append_results!(results, gs, id, gtype, rng_seed)
         d[:mean_degree_of_gs_largest_by_iteration] = mean(degree(g_largest))
         d[:global_cc_of_gs_largest_by_iteration] = global_clustering_coefficient(g_largest)
         d[:diameter_of_gs_largest_by_iteration] = diameter(g_largest)
-        # d[:spectral_gap_of_gs_largest_by_iteration] = spectral_gap(g_largest)
-        # d[:algebraic_connectivity_of_gs_largest_by_iteration] = algebraic_connectivity(g_largest)
+        d[:betweenness_centrality_of_gs_largest_by_iteration] = Analysis.mean_betweenness(g_largest)
+        d[:algebraic_connectivity_of_gs_largest_by_iteration] = Analysis.algebraic_connectivity(g_largest)
         push!(results, d)
     end
     results
@@ -164,6 +165,7 @@ function main()
         reference = join_iteratively(
             [path_graph(2), path_graph(3)], 
             25, 
+            n_nodes_to_merge = 1:2,
             p_force_largest=0.5, 
             rng=MersenneTwister(rng_seed), 
             collect_data=true
