@@ -28,3 +28,4 @@ Manifest.toml
 
 # Any file in one of the output directories
 notebooks/output*
+scripts/output*
