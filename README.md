@@ -1,5 +1,7 @@
 # AssemblingGraphs.jl
 
+[![Documentation](https://img.shields.io/badge/docs-github%20pages-blue)](https://github.com/colemathis/AssemblingGraphs.jl/tree/submission-cleanup/docs/build)
+
 A Julia library for generating graphs through a stochastic process inspired by assembly theory. This approach models graph growth by iteratively merging components from a seed set, simulating generative histories of complex structures.
 
 # Build docs
