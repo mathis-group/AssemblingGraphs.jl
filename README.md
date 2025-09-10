@@ -90,3 +90,6 @@ An array of graphs after performing the iterative joining.
 For more details on the theoretical motivation behind this approach, refer to the accompanying manuscript and prior work on assembly theory.
 
 ## Reproducing the results of Mathis & Smith 2025
+
+The results from [_Historical Contingencies Steer the Topology of Randomly Assembled Graphs_, Mathis & Smith 2025](https://arxiv.org/abs/2507.00335) can be generated using the files in `scripts` and the corresponding figures can be generated with the assocaited jupyter notebooks. 
+
